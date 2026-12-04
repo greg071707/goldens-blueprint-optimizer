@@ -37,7 +37,12 @@ jobs:
       # The dedicated server downloads anonymously and carries the game's own block definitions.
       - name: Download vanilla block definitions
         run: |
-          ~/steamcmd/steamcmd.sh +@sSteamCmdForcePlatformType windows +force_install_dir "$HOME/seds" +login anonymous +app_update 298740 +quit || true
+          # SteamCMD often fails the first time with "Missing configuration"; retry.
+          for i in 1 2 3 4; do
+            ~/steamcmd/steamcmd.sh +@sSteamCmdForcePlatformType windows +force_install_dir "$HOME/seds" +login anonymous +app_update 298740 validate +quit || true
+            [ -d "$HOME/seds/Content/Data/CubeBlocks" ] && break
+            sleep 10
+          done
           test -d "$HOME/seds/Content/Data/CubeBlocks"
           echo "VANILLA_DIR=$HOME/seds/Content/Data" >> "$GITHUB_ENV"
 
