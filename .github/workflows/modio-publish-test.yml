@@ -1,0 +1,29 @@
+name: Optimizer upload test
+
+on:
+  workflow_dispatch:
+    inputs:
+      link:
+        description: "Public mod.io blueprint link to re-upload as a hidden TEST copy"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MODIO_API_KEY: ${{ secrets.MODIO_API_KEY }}
+      MODIO_WRITE_TOKEN: ${{ secrets.MODIO_WRITE_TOKEN }}
+      MODIO_API_BASE: ${{ vars.MODIO_API_BASE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: node tools/modio-publish-test.mjs "$LINK"
+        env:
+          LINK: ${{ inputs.link }}
