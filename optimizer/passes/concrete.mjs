@@ -47,3 +47,10 @@ export function convertConcrete(grid, data, variant, map = concreteMap(data, var
   }
   return { changed };
 }
+
+/** Platform rule for the chosen concrete: flat sheets of its block → its Thick panels, 5x5 then 3x3. */
+export function concretePanelRule(variant) {
+  const v = CONCRETE_VARIANTS[variant];
+  if (!v) return null;
+  return { from: [`CubeBlock/${v.lg}Block`], to: [`CubeBlock/${v.br}PanelThickID_1x5`, `CubeBlock/${v.br}PanelThickID_1x3`] };
+}
