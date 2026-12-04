@@ -7,7 +7,7 @@ import { armorPairs, convertArmor, massRange, fitMass } from "./passes/armor.mjs
 import { placePlatforms } from "./passes/platforms.mjs";
 import { mergeCombo } from "./passes/combo.mjs";
 import { mergeConveyors } from "./passes/conveyors.mjs";
-import { convertConcrete, concreteMap, CONCRETE_VARIANTS } from "./passes/concrete.mjs";
+import { convertConcrete, concreteMap, concretePanelRule, CONCRETE_VARIANTS } from "./passes/concrete.mjs";
 
 function totals(grids, data) {
   let blocks = 0, pcu = 0, mass = 0;
@@ -38,7 +38,13 @@ export function optimize(xml, opts, blockdata, rules) {
     stats.perPass.armor = grids.reduce((s, g) => ({ changed: s.changed + convertArmor(g, opts.armor, pairs).changed }), { changed: 0 });
   }
   // 2) platforms / floor slabs
-  if (opts.platforms) stats.perPass.platforms = grids.reduce((s, g) => sumUp(s, placePlatforms(g, data, rules)), { replaced: 0, added: 0 });
+  //    (with concrete chosen: flat concrete → that concrete's Thick panels, large grid)
+  if (opts.platforms) {
+    const concrete = stats.perPass.concrete ? concretePanelRule(opts.concrete) : null;
+    const prules = concrete ? { ...rules, platforms: { ...rules.platforms, Large: concrete } } : rules;
+    stats.perPass.platforms = grids.reduce((s, g) => sumUp(s, placePlatforms(g, data, prules)), { replaced: 0, added: 0 });
+    if (concrete) stats.perPass.platforms.kind = "concrete";
+  }
   // 3) Golden's 1x2 combo block
   if (goldens && opts.combo) stats.perPass.combo = grids.reduce((s, g) => sumUp(s, mergeCombo(g, data, rules.combo1x2)), { replaced: 0, added: 0 });
   // 4) 3-long conveyors
