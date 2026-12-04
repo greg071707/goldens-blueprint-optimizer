@@ -47,7 +47,7 @@ export default {
     const gh = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/optimize.yml/dispatches`, {
       method: "POST",
       headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "goldens-wasteland-optimizer-relay", "Content-Type": "application/json" },
-      body: JSON.stringify({ ref: "main", inputs: { link, player, options, publish: action === "publish", request_id: action === "publish" ? `${id}-pub` : id } }),
+      body: JSON.stringify({ ref: "main", inputs: { link, player, options, publish: action === "publish" ? "true" : "false", request_id: action === "publish" ? `${id}-pub` : id } }),
     });
     if (gh.status !== 204) {
       console.log("GitHub said", gh.status, await gh.text());
