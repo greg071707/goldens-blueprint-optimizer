@@ -1,0 +1,13 @@
+{
+ "id": "8H6NXLE1",
+ "time": "2026-12-04T04:20:31.694Z",
+ "player": "Admin test",
+ "options": {
+  "mode": "vanilla",
+  "conveyors": true,
+  "platforms": true,
+  "combo": false
+ },
+ "status": "failed",
+ "error": "Couldn't find that blueprint on mod.io. It's probably set to private or hidden, or mod.io hasn't approved it yet. Set it to Public on mod.io, then send the request again."
+}
