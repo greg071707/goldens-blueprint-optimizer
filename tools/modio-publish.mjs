@@ -1,5 +1,6 @@
 // Publishes an optimized blueprint to mod.io under the bot account, crediting the original.
 import JSZip from "jszip";
+import { CONCRETE_VARIANTS } from "../optimizer/passes/concrete.mjs";
 
 const BASE = (process.env.MODIO_API_BASE || "https://g-264.modapi.io/v1").replace(/\/+$/, "");
 const GAME = 264;
@@ -23,6 +24,7 @@ export function changeLines(stats) {
   if (p.platforms?.added) out.push(`${n(p.platforms.replaced)} light armor blocks → ${n(p.platforms.added)} platforms/floor slabs`);
   if (p.combo?.added) out.push(`${n(p.combo.replaced)} blocks → ${n(p.combo.added)} Golden's 1x2 blocks`);
   if (p.armor?.changed) out.push(`${n(p.armor.changed)} armor blocks converted (light ↔ heavy)`);
+  if (p.concrete?.changed) out.push(`${n(p.concrete.changed)} armor blocks → ${CONCRETE_VARIANTS[p.concrete.variant]?.label || "concrete"} (AQD Concrete mod)`);
   if (p.targetMass?.changed) out.push(`${n(p.targetMass.changed)} armor blocks converted to reach a target weight`);
   return out;
 }
@@ -35,8 +37,9 @@ export function descriptionHtml(original, requester, stats) {
     `<p><b>Original build:</b> <a href="${esc(original.url)}">${esc(original.name)}</a> by <b>${esc(original.author)}</b>. All credit for the design goes to them.</p>`,
     `<p><b>Changes:</b></p><ul>${changes}</ul>`,
     `<p>Blocks ${n(b.blocks)} → ${n(a.blocks)}, PCU ${n(b.pcu)} → ${n(a.pcu)}, mass ${n(b.mass)} kg → ${n(a.mass)} kg.</p>`,
+    stats.perPass?.concrete?.changed ? `<p><b>Concrete:</b> Concrete is for large grids only and works best on stations. It needs the AQD Concrete mod (Golden's take) to load; small grids were left as they were.</p>` : "",
     `<p><i>Disclaimer: automated conversion, use at your own risk. Check conveyors and subgrids before relying on it. Mode: ${stats.mode === "goldens" ? "Golden's mods" : "Vanilla"}.</i></p>`,
-  ].join("\n");
+  ].filter(Boolean).join("\n");
 }
 
 async function call(fetchImpl, url, token, form) {
