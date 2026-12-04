@@ -1,0 +1,53 @@
+name: Update block data
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [server/Sandbox_config.sbc]
+  schedule:
+    - cron: "41 9 * * 1"   # Mondays, picks up game and mod updates
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blockdata
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      MODIO_API_KEY: ${{ secrets.MODIO_API_KEY }}
+      MODIO_API_BASE: https://g-264.modapi.io/v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+
+      - name: Install SteamCMD
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lib32gcc-s1
+          mkdir -p ~/steamcmd && curl -sSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz | tar -xz -C ~/steamcmd
+          ~/steamcmd/steamcmd.sh +quit || true
+
+      # The dedicated server downloads anonymously and carries the game's own block definitions.
+      - name: Download vanilla block definitions
+        run: |
+          ~/steamcmd/steamcmd.sh +@sSteamCmdForcePlatformType windows +force_install_dir "$HOME/seds" +login anonymous +app_update 298740 +quit || true
+          test -d "$HOME/seds/Content/Data/CubeBlocks"
+          echo "VANILLA_DIR=$HOME/seds/Content/Data" >> "$GITHUB_ENV"
+
+      - name: Build blockdata.json
+        run: node tools/build-blockdata.mjs
+
+      - name: Commit
+        run: |
+          git config user.name "optimizer-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blockdata.json
+          git commit -m "Update block data" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
