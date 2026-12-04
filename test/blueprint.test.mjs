@@ -1,0 +1,43 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { parseBlueprint, serializeBlueprint, removeBlock, addBlock } from "../optimizer/blueprint.mjs";
+
+const xml = fs.readFileSync(new URL("./fixtures/small.sbc", import.meta.url), "utf8");
+
+test("finds every grid with its size", () => {
+  const bp = parseBlueprint(xml);
+  assert.deepEqual(bp.grids.map((g) => g.size), ["Large", "Small"]);
+});
+
+test("reads block id, position, orientation, color and skin with defaults", () => {
+  const [g] = parseBlueprint(xml).grids;
+  const [a, s, p] = g.blocks;
+  assert.equal(a.id, "CubeBlock/LargeBlockArmorBlock");
+  assert.deepEqual(a.min, [0, 0, 0]);
+  assert.deepEqual(a.orient, { fwd: "Forward", up: "Up" });
+  assert.equal(a.color, "0,-0.8,0.55");
+  assert.equal(a.skin, "Clean_Armor");
+  assert.deepEqual(s.min, [1, 0, -2]);
+  assert.deepEqual(s.orient, { fwd: "Down", up: "Left" });
+  assert.equal(s.skin, "");
+  assert.equal(p.id, "TerminalBlock/ControlPanel");
+});
+
+test("round-trips unchanged when nothing is edited", () => {
+  const out = serializeBlueprint(parseBlueprint(xml));
+  const norm = (s) => s.replace(/\s+/g, " ").replace(/ \/>/g, "/>").trim();
+  assert.equal(norm(out), norm(xml));
+});
+
+test("removeBlock and addBlock edit the serialized grid", () => {
+  const bp = parseBlueprint(xml);
+  const g = bp.grids[1];
+  removeBlock(g, g.blocks[0]);
+  addBlock(g, { type: "ConveyorConnector", subtype: "ConveyorTubeSmall3X", min: [0, 0, 1], orient: { fwd: "Left", up: "Up" }, color: "0,-0.8,0.55", skin: "" });
+  const again = parseBlueprint(serializeBlueprint(bp)).grids[1];
+  assert.equal(again.blocks.length, 1);
+  assert.equal(again.blocks[0].id, "ConveyorConnector/ConveyorTubeSmall3X");
+  assert.deepEqual(again.blocks[0].min, [0, 0, 1]);
+  assert.deepEqual(again.blocks[0].orient, { fwd: "Left", up: "Up" });
+});
