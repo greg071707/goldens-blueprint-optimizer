@@ -1,0 +1,58 @@
+name: Optimize blueprint
+
+on:
+  workflow_dispatch:
+    inputs:
+      link:
+        description: "mod.io blueprint link"
+        required: true
+      player:
+        description: "Who asked for it (in-game name)"
+        required: true
+      options:
+        description: 'Options JSON, e.g. {"mode":"vanilla","conveyors":true,"platforms":true,"armor":"toHeavy","targetKg":0}'
+        required: true
+        default: '{"mode":"vanilla","conveyors":true,"platforms":true}'
+      publish:
+        description: "Publish the optimized copy to mod.io"
+        type: boolean
+        default: false
+      request_id:
+        description: "Request number (set by the website; leave blank)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: optimize-${{ inputs.request_id || github.run_id }}
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODIO_API_KEY: ${{ secrets.MODIO_API_KEY }}
+      MODIO_WRITE_TOKEN: ${{ secrets.MODIO_WRITE_TOKEN }}
+      MODIO_API_BASE: https://g-264.modapi.io/v1
+      LINK: ${{ inputs.link }}
+      PLAYER: ${{ inputs.player }}
+      OPTIONS: ${{ inputs.options }}
+      PUBLISH: ${{ inputs.publish }}
+      REQUEST_ID: ${{ inputs.request_id || github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - name: Optimize
+        run: node tools/optimize-request.mjs
+      - name: Save result
+        if: always()
+        run: |
+          git config user.name "optimizer-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add optimize/
+          git commit -m "Optimizer request $REQUEST_ID" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
