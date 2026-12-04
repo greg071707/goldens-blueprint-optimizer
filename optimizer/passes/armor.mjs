@@ -20,6 +20,15 @@ export function armorPairs(data, extra = {}) {
     ];
     for (const t of tries) if (t !== sub && data.has(`${type}/${t}`)) { add(id, `${type}/${t}`); break; }
   }
+  // the game's BlockPairName: LightX ↔ HeavyX on the same grid size (word order can differ)
+  const words = (s) => s.replace(/^(Light|Heavy)/, "").split(/(?=[A-Z0-9])/).sort().join(" ");
+  const heavyByPair = new Map();
+  for (const [id, b] of Object.entries(data.blocks)) if (/^Heavy/.test(b.pair || "")) heavyByPair.set(`${b.cube}|${words(b.pair)}`, id);
+  for (const [id, b] of Object.entries(data.blocks)) {
+    if (toHeavy[id] || !/^Light/.test(b.pair || "")) continue;
+    const h = heavyByPair.get(`${b.cube}|${words(b.pair)}`);
+    if (h) add(id, h);
+  }
   for (const [l, h] of Object.entries(extra)) add(l, h);
   return { toHeavy, toLight };
 }
