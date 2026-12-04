@@ -1,0 +1,44 @@
+{
+ "id": "8A6H9W5R",
+ "time": "2026-12-04T01:04:33.813Z",
+ "player": "Admin test",
+ "options": {
+  "mode": "vanilla",
+  "conveyors": true,
+  "platforms": true,
+  "combo": false
+ },
+ "status": "preview",
+ "title": "(P.W.S) The mcfarlane MK 4",
+ "author": "PhantomWolf105",
+ "link": "https://mod.io/g/spaceengineers/m/pws-the-mcfarlane-mk-4",
+ "stats": {
+  "mode": "vanilla",
+  "before": {
+   "blocks": 10819,
+   "pcu": 59509,
+   "mass": 15414304.800000034
+  },
+  "perPass": {
+   "platforms": {
+    "replaced": 600,
+    "added": 56
+   },
+   "conveyors": {
+    "replaced": 144,
+    "added": 48
+   }
+  },
+  "warnings": [],
+  "massRange": {
+   "min": 7893918.800000038,
+   "current": 15414304.800000038,
+   "max": 23375410.800000038
+  },
+  "after": {
+   "blocks": 10179,
+   "pcu": 58005,
+   "mass": 15337504.800000032
+  }
+ }
+}
