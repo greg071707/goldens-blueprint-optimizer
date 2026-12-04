@@ -69,3 +69,11 @@ test("publish creates the mod, then uploads a zip holding bp.sbc", async () => {
   const zip = await JSZip.loadAsync(Buffer.from(await file.arrayBuffer()));
   assert.equal(await zip.file("bp.sbc").async("string"), "<Definitions/>");
 });
+
+test("a concrete conversion is listed and carries the large-grid / stations disclaimer", () => {
+  const s = { ...stats, mode: "goldens", perPass: { concrete: { variant: "reinforced", changed: 900 } } };
+  assert.deepEqual(changeLines(s), ["900 armor blocks → Reinforced Concrete (AQD Concrete mod)"]);
+  const d = descriptionHtml(original, "Greg", s);
+  assert.match(d, /Concrete is for large grids only and works best on stations/);
+  assert.match(d, /AQD Concrete mod/);
+});

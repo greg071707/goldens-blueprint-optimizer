@@ -65,3 +65,20 @@ test("stats count PCU and mass", () => {
   assert.equal(r.stats.before.pcu, 9 + 30 + 1 + 2);
   assert.equal(r.stats.before.mass, 9 * 500 + 3 * 48 + 20);
 });
+
+test("Golden's mode concrete option converts large-grid armor and warns about small grids", () => {
+  const bd = { ...blockdata, blocks: { ...blockdata.blocks, "CubeBlock/AQD_LG_ReinforcedConcrete_Block": { size: [1, 1, 1], comps: { SteelPlate: 1 }, pcu: 1, mounts: [] } } };
+  const smallGrid = `<CubeGrid><GridSizeEnum>Small</GridSizeEnum><CubeBlocks>${blk("CubeBlock", "LargeBlockArmorBlock", [0, 0, 0])}</CubeBlocks></CubeGrid>`;
+  const two = xml.replace("</CubeGrids>", smallGrid + "</CubeGrids>");
+  const r = optimize(two, { mode: "goldens", concrete: "reinforced", platforms: true }, bd, rules);
+  const grids = parseBlueprint(r.xml).grids;
+  assert.equal(grids[0].blocks.filter((b) => b.subtype === "AQD_LG_ReinforcedConcrete_Block").length, 9);
+  assert.equal(grids[1].blocks[0].subtype, "LargeBlockArmorBlock");
+  assert.equal(r.stats.perPass.concrete.changed, 9);
+  assert.ok(r.stats.warnings.some((w) => /small grid/i.test(w)));
+});
+
+test("concrete is ignored in vanilla mode", () => {
+  const r = optimize(xml, { mode: "vanilla", concrete: "concrete" }, blockdata, rules);
+  assert.equal(r.stats.perPass.concrete, undefined);
+});
