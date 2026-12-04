@@ -74,3 +74,19 @@ test("fitMass clamps a target below the all-light minimum and warns", () => {
   assert.equal(r.achievedKg, 500);
   assert.match(r.warning, /lightest/i);
 });
+
+test("armorPairs uses the game's block pair names (LightX ↔ HeavyX, same grid size) when names differ", () => {
+  const d = new BlockData({
+    blocks: {
+      "CubeBlock/LargeRoundArmor_Slope": { size: [1, 1, 1], comps: {}, mounts: [], pair: "LightRoundArmorSlope", cube: "Large" },
+      "CubeBlock/LargeHeavyBlockArmorRoundSlope": { size: [1, 1, 1], comps: {}, mounts: [], pair: "HeavyArmorRoundSlope", cube: "Large" },
+      "CubeBlock/SmallHeavyBlockArmorRoundSlope": { size: [1, 1, 1], comps: {}, mounts: [], pair: "HeavyArmorRoundSlope", cube: "Small" },
+      "CubeBlock/LargeBlockArmorCornerSquare": { size: [1, 1, 1], comps: {}, mounts: [], pair: "LightArmorCornerSquare", cube: "Large" },
+      "CubeBlock/LargeBlockHeavyArmorCornerSquare": { size: [1, 1, 1], comps: {}, mounts: [], pair: "HeavyArmorCornerSquare", cube: "Large" },
+    },
+    compMass: {},
+  });
+  const p = armorPairs(d);
+  assert.equal(p.toHeavy["CubeBlock/LargeRoundArmor_Slope"], "CubeBlock/LargeHeavyBlockArmorRoundSlope");
+  assert.equal(p.toHeavy["CubeBlock/LargeBlockArmorCornerSquare"], "CubeBlock/LargeBlockHeavyArmorCornerSquare");
+});

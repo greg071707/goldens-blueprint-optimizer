@@ -8,11 +8,13 @@ const data = new BlockData({
   blocks: {
     "CubeBlock/LargeBlockArmorBlock": { size: [1, 1, 1], comps: {}, mounts: [] },
     "CubeBlock/LargeBlockArmorSlope": { size: [1, 1, 1], comps: {}, mounts: [] },
-    "CubeBlock/LargeBlockStructural_Platform": { size: [3, 1, 3], comps: {}, mounts: [] },
+    "CubeBlock/LargeBlockStructural_Platform": { size: [5, 1, 5], comps: {}, mounts: [] },
+    "CubeBlock/LargeBlockFloorSlab": { size: [3, 1, 3], comps: {}, mounts: [] },
   },
   compMass: {},
 });
-const rules = { platforms: { Large: { from: ["CubeBlock/LargeBlockArmorBlock"], to: "CubeBlock/LargeBlockStructural_Platform" } } };
+// real game sizes: the large platform is 5x5, the large floor slab 3x3; biggest first
+const rules = { platforms: { Large: { from: ["CubeBlock/LargeBlockArmorBlock"], to: ["CubeBlock/LargeBlockStructural_Platform", "CubeBlock/LargeBlockFloorSlab"] } } };
 
 function grid(cells, extra = () => ({})) {
   const g = { size: "Large", blocks: cells.map((min) => ({ type: "CubeBlock", subtype: "LargeBlockArmorBlock", id: "CubeBlock/LargeBlockArmorBlock", min, orient: { fwd: "Forward", up: "Up" }, color: "", skin: "", ...extra(min) })) };
@@ -21,28 +23,38 @@ function grid(cells, extra = () => ({})) {
   return g;
 }
 const sheet = (n, y = 0) => { const c = []; for (let x = 0; x < n; x++) for (let z = 0; z < n; z++) c.push([x, y, z]); return c; };
-const plats = (g) => g.blocks.filter((b) => b.subtype === "LargeBlockStructural_Platform");
+const plats = (g) => g.blocks.filter((b) => b.subtype === "LargeBlockStructural_Platform" || b.subtype === "LargeBlockFloorSlab");
+const big = (g) => g.blocks.filter((b) => b.subtype === "LargeBlockStructural_Platform");
 
-test("a flat 3x3 sheet of light armor cubes becomes one platform lying flat", () => {
+test("a flat 3x3 sheet of light armor cubes becomes one 3x3 floor slab lying flat", () => {
   const g = grid(sheet(3));
   assert.deepEqual(placePlatforms(g, data, rules), { replaced: 9, added: 1 });
   const [p] = plats(g);
+  assert.equal(p.subtype, "LargeBlockFloorSlab");
   assert.deepEqual(p.min, [0, 0, 0]);
   assert.deepEqual(footprint([3, 1, 3], p.orient), [3, 1, 3]);
   assert.equal(g.blocks.length, 1);
 });
 
-test("a 5x5 sheet takes one 3x3 platform and keeps the rest as armor (no 5x5 block exists)", () => {
+test("a 5x5 sheet becomes one 5x5 platform", () => {
   const g = grid(sheet(5));
-  placePlatforms(g, data, rules);
-  assert.equal(plats(g).length, 1);
-  assert.equal(g.blocks.length, 1 + 25 - 9);
+  assert.deepEqual(placePlatforms(g, data, rules), { replaced: 25, added: 1 });
+  assert.equal(big(g).length, 1);
+  assert.equal(g.blocks.length, 1);
 });
 
-test("a 6x6 sheet takes four platforms", () => {
+test("an 8x5 sheet becomes one 5x5 platform plus one 3x3 floor slab, 6 cubes left", () => {
+  const c = []; for (let x = 0; x < 8; x++) for (let z = 0; z < 5; z++) c.push([x, 0, z]);
+  const g = grid(c);
+  placePlatforms(g, data, rules);
+  assert.equal(big(g).length, 1);
+  assert.equal(plats(g).length, 2);
+  assert.equal(g.blocks.length, 2 + 40 - 25 - 9);
+});
+
+test("a 6x6 sheet takes four 3x3 slabs when that saves more blocks than one 5x5", () => {
   const g = grid(sheet(6));
   placePlatforms(g, data, rules);
-  assert.equal(plats(g).length, 4);
   assert.equal(g.blocks.length, 4);
 });
 
@@ -51,6 +63,7 @@ test("a vertical 3x3 wall gets a platform standing on its edge", () => {
   const g = grid(cells);
   placePlatforms(g, data, rules);
   const [p] = plats(g);
+  assert.equal(p.subtype, "LargeBlockFloorSlab");
   assert.deepEqual(footprint([3, 1, 3], p.orient), [3, 3, 1]);
   assert.deepEqual(p.min, [0, 0, 7]);
 });
