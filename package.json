@@ -1,0 +1,15 @@
+{
+  "name": "goldens-blueprint-optimizer",
+  "private": true,
+  "description": "Golden's Wasteland Blueprint Optimizer: re-optimizes mod.io Space Engineers blueprints and publishes them for console players",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "publish-test": "node tools/modio-publish-test.mjs"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "0.8.10",
+    "jszip": "3.10.1"
+  },
+  "engines": { "node": ">=20" }
+}
