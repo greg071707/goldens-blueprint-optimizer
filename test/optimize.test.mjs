@@ -82,3 +82,19 @@ test("concrete is ignored in vanilla mode", () => {
   const r = optimize(xml, { mode: "vanilla", concrete: "concrete" }, blockdata, rules);
   assert.equal(r.stats.perPass.concrete, undefined);
 });
+
+test("with concrete chosen, platforms use the concrete's Thick panels (5x5 first, then 3x3)", () => {
+  const sq = (n) => ({ size: [n, 1, n], comps: {}, pcu: 1, mounts: [] });
+  const bd = { ...blockdata, blocks: { ...blockdata.blocks,
+    "CubeBlock/AQD_LG_Concrete_Block": { size: [1, 1, 1], comps: {}, pcu: 1, mounts: [] },
+    "CubeBlock/AQD_BR_Concrete_PanelThickID_1x5": sq(5),
+    "CubeBlock/AQD_BR_Concrete_PanelThickID_1x3": sq(3),
+  } };
+  const big = []; for (let x = 0; x < 8; x++) for (let z = 0; z < 5; z++) big.push(blk("CubeBlock", "LargeBlockArmorBlock", [x, 0, z]));
+  const r = optimize(bp(big), { mode: "goldens", concrete: "concrete", platforms: true }, bd, rules);
+  const subs = parseBlueprint(r.xml).grids[0].blocks.map((b) => b.subtype);
+  assert.equal(subs.filter((s) => s === "AQD_BR_Concrete_PanelThickID_1x5").length, 1);
+  assert.equal(subs.filter((s) => s === "AQD_BR_Concrete_PanelThickID_1x3").length, 1);
+  assert.equal(subs.filter((s) => s === "AQD_LG_Concrete_Block").length, 40 - 25 - 9);
+  assert.equal(r.stats.perPass.platforms.kind, "concrete");
+});

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BlockData } from "../optimizer/blockdata.mjs";
-import { concreteMap, convertConcrete, CONCRETE_VARIANTS } from "../optimizer/passes/concrete.mjs";
+import { concreteMap, convertConcrete, concretePanelRule, CONCRETE_VARIANTS } from "../optimizer/passes/concrete.mjs";
 
 const one = { size: [1, 1, 1], comps: {}, mounts: [], cube: "Large" };
 const ids = [
@@ -51,4 +51,13 @@ test("convertConcrete changes large grids only", () => {
   assert.deepEqual(convertConcrete(big, data, "concrete"), { changed: 1 });
   assert.deepEqual(convertConcrete(small, data, "concrete"), { changed: 0 });
   assert.deepEqual(big.blocks.map((b) => b.subtype), ["AQD_LG_Concrete_Block", "LargeBlockArmorRoundSlope"]);
+});
+
+test("concretePanelRule turns flat sheets of the chosen concrete into its Thick 5x5 then 3x3 panels", () => {
+  assert.deepEqual(concretePanelRule("reinforced"), {
+    from: ["CubeBlock/AQD_LG_ReinforcedConcrete_Block"],
+    to: ["CubeBlock/AQD_BR_Reinforced_PanelThickID_1x5", "CubeBlock/AQD_BR_Reinforced_PanelThickID_1x3"],
+  });
+  assert.deepEqual(concretePanelRule("condensed").to, ["CubeBlock/AQD_BR_Condensed_PanelThickID_1x5", "CubeBlock/AQD_BR_Condensed_PanelThickID_1x3"]);
+  assert.equal(concretePanelRule("lava"), null);
 });

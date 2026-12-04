@@ -77,3 +77,8 @@ test("a concrete conversion is listed and carries the large-grid / stations disc
   assert.match(d, /Concrete is for large grids only and works best on stations/);
   assert.match(d, /AQD Concrete mod/);
 });
+
+test("concrete panels are described as concrete panels, not armor platforms", () => {
+  const s = { ...stats, perPass: { platforms: { replaced: 34, added: 2, kind: "concrete" } } };
+  assert.deepEqual(changeLines(s), ["34 concrete blocks → 2 Thick concrete panels (5x5 and 3x3)"]);
+});
