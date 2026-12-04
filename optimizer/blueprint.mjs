@@ -35,7 +35,11 @@ export function parseBlueprint(xml) {
   const grids = [];
   for (const g of Array.from(doc.getElementsByTagName("CubeGrid"))) {
     const list = kid(g, "CubeBlocks");
-    grids.push({ size: text(g, "GridSizeEnum") || "Large", el: g, list, blocks: list ? kids(list).map(readBlock) : [] });
+    const grid = { size: text(g, "GridSizeEnum") || "Large", el: g, list, blocks: list ? kids(list).map(readBlock) : [] };
+    grid.add = (b) => addBlock(grid, b);
+    grid.remove = (b) => removeBlock(grid, b);
+    grid.rename = (b, id) => renameBlock(b, id);
+    grids.push(grid);
   }
   return { doc, grids };
 }
@@ -78,4 +82,15 @@ export function addBlock(grid, b) {
   const block = readBlock(el);
   grid.blocks.push(block);
   return block;
+}
+
+/** Changes a block to another subtype of the same type (e.g. light → heavy armor), in place. */
+export function renameBlock(block, id) {
+  const [type, subtype] = id.split("/");
+  if (type !== block.type) throw new Error(`rename across types: ${block.id} → ${id}`);
+  const el = kid(block.el, "SubtypeName");
+  while (el.firstChild) el.removeChild(el.firstChild);
+  el.appendChild(el.ownerDocument.createTextNode(subtype));
+  block.subtype = subtype;
+  block.id = id;
 }
