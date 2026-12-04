@@ -4,31 +4,163 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Golden's Wasteland Blueprint Optimizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3efe6;--ink:#1d1b18;--red:#b3261e;--muted:#6b665d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
-header{background:var(--ink);color:var(--bg);padding:28px max(5vw,16px)}
-header a{color:var(--bg)}h1{margin:0 0 4px;font-size:clamp(26px,5vw,40px);letter-spacing:.5px}
-main{max-width:760px;margin:0 auto;padding:28px max(5vw,16px)}
-.tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:2px 10px;border-radius:4px;font-size:14px}
-ul{padding-left:1.2em}.muted{color:var(--muted)}
+:root{--bg:#f3efe6;--card:#fffdf8;--ink:#1d1b18;--red:#b3261e;--muted:#6b665d;--line:#d9d2c3;--ok:#2e6b34}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--ink);color:var(--bg);padding:24px max(5vw,16px)}header a{color:var(--bg)}
+h1,h2{font-family:"Saira Condensed",sans-serif;letter-spacing:.4px;margin:0}h1{font-size:clamp(28px,5vw,42px)}h2{font-size:24px;margin-bottom:8px}
+main{max-width:760px;margin:0 auto;padding:20px max(4vw,14px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=url],input[type=number],input[type=password],select{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.opt:first-of-type{border-top:0}.opt input{margin-top:5px;width:18px;height:18px}.opt small{display:block;color:var(--muted)}
+.seg{display:flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden}.seg label{flex:1;margin:0;text-align:center;padding:10px;cursor:pointer;font-weight:600}.seg input{display:none}.seg input:checked+span{color:#fff}.seg label:has(input:checked){background:var(--ink);color:#fff}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:8px;padding:12px 20px;font:700 18px "Saira Condensed",sans-serif;cursor:pointer;min-height:44px}.btn[disabled]{opacity:.5;cursor:default}.btn.alt{background:var(--ink)}
+.muted{color:var(--muted)}.err{color:var(--red);font-weight:600}.good{color:var(--ok);font-weight:600}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.warn{background:#fff3cd;border:1px solid #e0c56b;border-radius:6px;padding:10px;margin-top:10px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes s{to{transform:rotate(1turn)}}
 </style>
 </head>
 <body>
 <header>
  <h1>Blueprint Optimizer</h1>
- <div>Golden's Wasteland · <a href="https://greg071707.github.io/goldens-wasteland-component-trade/">← Back to Component Trade</a></div>
+ <div>Golden's Wasteland · <a href="https://greg071707.github.io/goldens-wasteland-component-trade/">← Component Trade</a></div>
 </header>
 <main>
- <p><span class="tag">Coming soon</span></p>
- <p>Paste a mod.io blueprint link, choose what to optimize, preview the before/after, and get an optimized copy on mod.io you can subscribe to and load on Xbox, PlayStation or PC.</p>
- <ul>
-  <li>3 single conveyors in a row → one 3-long conveyor</li>
-  <li>Flat 3x3 and 5x5 light-armor areas → platforms (large grid) or floor slabs (small grid)</li>
-  <li>Full light ↔ heavy armor conversion, or pick a target weight</li>
-  <li>Golden's 1x2 combo block (Golden's mods mode)</li>
- </ul>
- <p class="muted">Every optimized copy credits the original creator, links the original build, and names the player who asked for it.</p>
+ <p id="off" class="warn" hidden>The optimizer isn't switched on yet. Check back soon.</p>
+
+ <section class="card">
+  <h2>1. Your blueprint</h2>
+  <label for="link">mod.io blueprint link</label>
+  <input id="link" type="url" placeholder="https://mod.io/g/spaceengineers/m/your-blueprint">
+  <p class="muted" style="margin:4px 0 0">The blueprint must be set to <b>Public</b> on mod.io.</p>
+  <label for="player">Your in-game name</label>
+  <input id="player" type="text" maxlength="40" placeholder="Shown on the optimized copy as the person who asked for it">
+  <div id="passBox" hidden><label for="pass">Server password</label><input id="pass" type="password" placeholder="Pinned in the Discord"></div>
+ </section>
+
+ <section class="card">
+  <h2>2. What to optimize</h2>
+  <div class="seg" role="radiogroup" aria-label="Method">
+   <label><input type="radio" name="mode" value="vanilla" checked><span>Vanilla blocks</span></label>
+   <label><input type="radio" name="mode" value="goldens"><span>Golden's mods</span></label>
+  </div>
+  <p class="muted" id="modeHelp"></p>
+  <div class="opt"><input type="checkbox" id="o_conv" checked><label for="o_conv" style="margin:0">3-long conveyors<small>3 single conveyors in a straight line → one 3-long conveyor.</small></label></div>
+  <div class="opt"><input type="checkbox" id="o_plat" checked><label for="o_plat" style="margin:0">Platforms<small>Flat 3x3 and 5x5 areas of light armor → platforms (large grid) or 3x3 floor slabs (small grid).</small></label></div>
+  <div class="opt" id="comboRow"><input type="checkbox" id="o_combo"><label for="o_combo" style="margin:0">Golden's 1x2 block<small>Golden's mods only. Two neighbouring blocks → one 1x2 block.</small></label></div>
+  <label for="armor">Armor</label>
+  <select id="armor">
+   <option value="">Leave as it is</option>
+   <option value="toHeavy">Convert everything to heavy armor</option>
+   <option value="toLight">Convert everything to light armor</option>
+   <option value="target">Hit a target weight</option>
+  </select>
+  <div id="targetBox" hidden><label for="target">Target weight (tonnes)</label><input id="target" type="number" min="0" step="0.1" placeholder="e.g. 450"><p class="muted" style="margin:4px 0 0">Armor is swapped light ↔ heavy from the outside in until the build is as close as it can get without going over. Preview first to see the lightest and heaviest it can be.</p></div>
+  <p style="margin-top:16px"><button class="btn" id="go">Preview</button> <span id="msg"></span></p>
+ </section>
+
+ <section class="card" id="result" hidden>
+  <h2>3. Result</h2>
+  <div id="resBody"></div>
+  <div id="pubBox" hidden>
+   <p>Happy with it? Publishing puts an optimized copy on mod.io that credits the original creator, links the original build and names you as the one who asked for it.</p>
+   <p><button class="btn alt" id="pub">Publish to mod.io</button> <span id="pubMsg"></span></p>
+  </div>
+ </section>
 </main>
+<script>
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Math.round(n).toLocaleString();
+const t = (kg) => (kg / 1000).toLocaleString(undefined, { maximumFractionDigits: 1 }) + " t";
+let cfg = { relayUrl: "", relayNeedsPass: false }, last = null;
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+
+fetch("config.json?" + Date.now()).then((r) => r.json()).then((c) => { cfg = c; $("off").hidden = /^https:\/\//.test(cfg.relayUrl); $("passBox").hidden = !cfg.relayNeedsPass; }).catch(() => ($("off").hidden = false));
+try { $("player").value = localStorage.getItem("gwo_player") || ""; } catch {}
+
+const mode = () => document.querySelector("input[name=mode]:checked").value;
+const syncMode = () => {
+  const g = mode() === "goldens";
+  $("o_combo").disabled = !g; if (!g) $("o_combo").checked = false;
+  $("comboRow").style.opacity = g ? 1 : 0.5;
+  $("modeHelp").textContent = g ? "Uses blocks from Golden's mods too (1x2 block, brass armor). Only works on the Golden's Wasteland server." : "Only uses vanilla blocks, so the copy works on any server.";
+};
+document.querySelectorAll("input[name=mode]").forEach((r) => r.addEventListener("change", syncMode)); syncMode();
+$("armor").addEventListener("change", () => ($("targetBox").hidden = $("armor").value !== "target"));
+
+function options() {
+  const o = { mode: mode(), conveyors: $("o_conv").checked, platforms: $("o_plat").checked, combo: $("o_combo").checked };
+  if ($("armor").value === "target") o.targetKg = Number($("target").value) * 1000; else if ($("armor").value) o.armor = $("armor").value;
+  return o;
+}
+
+async function relay(body) {
+  const r = await fetch(cfg.relayUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, password: $("pass").value }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || "Couldn't reach the optimizer.");
+  return j.id;
+}
+async function poll(id, want, show) {
+  for (let i = 0; i < 60; i++) {
+    await new Promise((r) => setTimeout(r, i ? 10000 : 25000));
+    show(`Working… (${Math.round((25 + i * 10) / 60 * 10) / 10} min) — usually 1–3 minutes`);
+    const r = await fetch(`optimize/${encodeURIComponent(id)}.json?${Date.now()}`).catch(() => null);
+    if (r && r.ok) { const j = await r.json(); if (j.status === "failed" || want.includes(j.status)) return j; }
+  }
+  throw new Error("This is taking too long. Try again later.");
+}
+const busy = (node, text) => { node.replaceChildren(el("span", null, "spin"), document.createTextNode(text)); };
+
+$("go").addEventListener("click", async () => {
+  const link = $("link").value.trim(), player = $("player").value.trim();
+  if (!/^https:\/\/(www\.)?mod\.io\/g\/[\w-]+\/m\/[\w-]+/i.test(link)) return $("msg").replaceChildren(el("span", "Paste a mod.io blueprint link.", "err"));
+  if (!player) return $("msg").replaceChildren(el("span", "Add your in-game name.", "err"));
+  if ($("armor").value === "target" && !(Number($("target").value) > 0)) return $("msg").replaceChildren(el("span", "Enter a target weight.", "err"));
+  try { localStorage.setItem("gwo_player", player); } catch {}
+  $("go").disabled = true; $("result").hidden = true; busy($("msg"), "Starting…");
+  try {
+    const opts = options();
+    const id = await relay({ action: "preview", link, player, options: opts });
+    const j = await poll(id, ["preview"], (s) => busy($("msg"), s));
+    last = { id, link, player, options: opts };
+    $("msg").textContent = ""; showResult(j);
+  } catch (e) { $("msg").replaceChildren(el("span", e.message, "err")); }
+  $("go").disabled = false;
+});
+
+function showResult(j) {
+  const body = $("resBody"); body.replaceChildren(); $("result").hidden = false; $("pubBox").hidden = true;
+  if (j.status === "failed") { body.append(el("p", j.error || "Something went wrong.", "err")); return; }
+  const s = j.stats;
+  body.append(el("p", `${j.title} by ${j.author}`));
+  const tb = el("table"); tb.innerHTML = "<thead><tr><th></th><th class=n>Before</th><th class=n>After</th></tr></thead>";
+  const tbody = el("tbody");
+  for (const [name, a, b] of [["Blocks", fmt(s.before.blocks), fmt(s.after.blocks)], ["PCU", fmt(s.before.pcu), fmt(s.after.pcu)], ["Weight", t(s.before.mass), t(s.after.mass)]]) {
+    const tr = el("tr"); tr.append(el("td", name), el("td", a, "n"), el("td", b, "n")); tbody.append(tr);
+  }
+  tb.append(tbody); body.append(tb);
+  const saved = s.before.blocks - s.after.blocks;
+  body.append(el("p", saved > 0 ? `${fmt(saved)} fewer blocks (${Math.round((saved / s.before.blocks) * 100)}%).` : "No fewer blocks.", saved > 0 ? "good" : "muted"));
+  body.append(el("p", `This build can weigh between ${t(s.massRange.min)} (all light armor) and ${t(s.massRange.max)} (all heavy armor).`, "muted"));
+  for (const w of s.warnings || []) body.append(el("p", w, "warn"));
+  const changed = Object.values(s.perPass).some((p) => p.changed || p.added);
+  $("pubBox").hidden = !changed;
+  if (!changed) body.append(el("p", "Nothing to change with these options, so there's nothing to publish.", "muted"));
+}
+
+$("pub").addEventListener("click", async () => {
+  if (!last) return;
+  $("pub").disabled = true; busy($("pubMsg"), "Publishing…");
+  try {
+    const id = await relay({ action: "publish", id: last.id, link: last.link, player: last.player, options: last.options });
+    const j = await poll(id, ["published"], (s) => busy($("pubMsg"), s));
+    if (j.status === "failed") throw new Error(j.error || "Publishing failed.");
+    const a = el("a", "Open it on mod.io"); a.href = j.url; a.target = "_blank"; a.rel = "noopener";
+    $("pubMsg").replaceChildren(el("span", "Published! ", "good"), a, el("span", " — subscribe to it there, then find it in your blueprints in game.", "muted"));
+  } catch (e) { $("pubMsg").replaceChildren(el("span", e.message, "err")); $("pub").disabled = false; }
+});
+</script>
 </body>
 </html>
