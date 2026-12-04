@@ -1,11 +1,13 @@
 // optimize(xml, options, blockdata, rules) → {xml, stats}
-// options: {mode: "vanilla"|"goldens", conveyors, platforms, combo, armor: "toHeavy"|"toLight"|undefined, targetKg}
+// options: {mode: "vanilla"|"goldens", conveyors, platforms, combo, armor: "toHeavy"|"toLight"|undefined, targetKg,
+//           concrete: "concrete"|"reinforced"|"condensed"|undefined (Golden's mode, large grids only)}
 import { parseBlueprint, serializeBlueprint } from "./blueprint.mjs";
 import { BlockData } from "./blockdata.mjs";
 import { armorPairs, convertArmor, massRange, fitMass } from "./passes/armor.mjs";
 import { placePlatforms } from "./passes/platforms.mjs";
 import { mergeCombo } from "./passes/combo.mjs";
 import { mergeConveyors } from "./passes/conveyors.mjs";
+import { convertConcrete, concreteMap, CONCRETE_VARIANTS } from "./passes/concrete.mjs";
 
 function totals(grids, data) {
   let blocks = 0, pcu = 0, mass = 0;
@@ -24,7 +26,11 @@ export function optimize(xml, opts, blockdata, rules) {
   stats.massRange = massRange(grids, data, pairs);
 
   // 1) armor first, so platforms and combos see the final armor type
-  if (typeof opts.targetKg === "number" && opts.targetKg > 0) {
+  if (goldens && CONCRETE_VARIANTS[opts.concrete]) {
+    const map = concreteMap(data, opts.concrete);
+    stats.perPass.concrete = { variant: opts.concrete, changed: grids.reduce((n, g) => n + convertConcrete(g, data, opts.concrete, map).changed, 0) };
+    if (grids.some((g) => g.size !== "Large")) stats.warnings.push("Concrete is large grid only, so small grids (rotors, turrets, small ships) were left as they are.");
+  } else if (typeof opts.targetKg === "number" && opts.targetKg > 0) {
     const r = fitMass(grids, opts.targetKg, data, pairs);
     stats.perPass.targetMass = { changed: r.changed, achievedKg: r.achievedKg };
     if (r.warning) stats.warnings.push(r.warning);
