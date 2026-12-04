@@ -1,0 +1,71 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import JSZip from "jszip";
+import { descriptionHtml, summaryText, publishName, changeLines, publish } from "../tools/modio-publish.mjs";
+
+const original = { name: "Dune Crawler Mk2", author: "PhantomWolf105", url: "https://mod.io/g/spaceengineers/m/dune-crawler-mk2", tags: ["Blueprint", "Ship", "Large_Grid"], logoUrl: "https://img/logo.png" };
+const stats = {
+  mode: "vanilla",
+  before: { blocks: 1200, pcu: 9000, mass: 500000 },
+  after: { blocks: 1000, pcu: 8000, mass: 450000 },
+  perPass: { conveyors: { replaced: 312, added: 104 }, armor: { changed: 40 }, platforms: { replaced: 18, added: 2 } },
+  warnings: [],
+};
+
+test("summary credits the creator and has no links or emails (mod.io rule)", () => {
+  const s = summaryText(original, "Greg");
+  assert.ok(s.length <= 250);
+  assert.match(s, /PhantomWolf105/);
+  assert.match(s, /Greg/);
+  assert.doesNotMatch(s, /https?:|www\.|@|\.io\b/);
+});
+
+test("description credits the original with its link, names the requester, lists changes and has the disclaimer", () => {
+  const d = descriptionHtml(original, "Greg", stats);
+  assert.match(d, /re-optimized on the Golden's Wasteland Blueprint Optimizer at the request of <b>Greg<\/b>/);
+  assert.match(d, /It is not the original/);
+  assert.match(d, /href="https:\/\/mod\.io\/g\/spaceengineers\/m\/dune-crawler-mk2"/);
+  assert.match(d, /by <b>PhantomWolf105<\/b>/);
+  assert.match(d, /All credit for the design goes to them/);
+  assert.match(d, /312 conveyors → 104 3-long conveyors/);
+  assert.match(d, /Blocks 1,200 → 1,000/);
+  assert.match(d, /use at your own risk/i);
+  assert.match(d, /Mode: Vanilla/);
+});
+
+test("player-supplied text is escaped in the description", () => {
+  const d = descriptionHtml({ ...original, name: "<script>x</script>" }, "<img onerror=1>", stats);
+  assert.doesNotMatch(d, /<script>|<img/);
+});
+
+test("publish name adds (Optimized) and fits mod.io's 50 characters", () => {
+  assert.equal(publishName(original), "Dune Crawler Mk2 (Optimized)");
+  assert.ok(publishName({ name: "x".repeat(80) }).length <= 50);
+  assert.match(publishName({ name: "x".repeat(80) }), /\(Optimized\)$/);
+});
+
+test("changeLines lists only passes that changed something", () => {
+  assert.deepEqual(changeLines({ perPass: { conveyors: { replaced: 0, added: 0 }, armor: { changed: 3 } }, mode: "vanilla" }), ["3 armor blocks converted (light ↔ heavy)"]);
+});
+
+test("publish creates the mod, then uploads a zip holding bp.sbc", async () => {
+  const calls = [];
+  const fetchImpl = async (url, init = {}) => {
+    calls.push({ url, init });
+    if (url === original.logoUrl) return new Response(new Uint8Array([1, 2, 3]));
+    if (url.endsWith("/games/264/mods")) return Response.json({ id: 42, profile_url: "https://mod.io/g/spaceengineers/m/x" }, { status: 201 });
+    if (url.endsWith("/games/264/mods/42/files")) return Response.json({ id: 7 }, { status: 201 });
+    throw new Error("unexpected " + url);
+  };
+  const url = await publish({ xml: "<Definitions/>", original, requester: "Greg", stats, token: "T", fetchImpl });
+  assert.equal(url, "https://mod.io/g/spaceengineers/m/x");
+  const create = calls.find((c) => c.url.endsWith("/mods"));
+  assert.equal(create.init.headers.Authorization, "Bearer T");
+  const f = create.init.body;
+  assert.equal(f.get("name"), "Dune Crawler Mk2 (Optimized)");
+  assert.equal(f.get("visible"), "1");
+  assert.deepEqual(f.getAll("tags[]"), ["Blueprint", "Ship", "Large_Grid"]);
+  const file = calls.find((c) => c.url.endsWith("/files")).init.body.get("filedata");
+  const zip = await JSZip.loadAsync(Buffer.from(await file.arrayBuffer()));
+  assert.equal(await zip.file("bp.sbc").async("string"), "<Definitions/>");
+});

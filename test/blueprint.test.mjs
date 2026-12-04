@@ -41,3 +41,21 @@ test("removeBlock and addBlock edit the serialized grid", () => {
   assert.deepEqual(again.blocks[0].min, [0, 0, 1]);
   assert.deepEqual(again.blocks[0].orient, { fwd: "Left", up: "Up" });
 });
+
+test("parsed grids expose add() and remove() for passes", () => {
+  const bp = parseBlueprint(xml);
+  const g = bp.grids[1];
+  g.remove(g.blocks[0]);
+  g.add({ type: "ConveyorConnector", subtype: "ConveyorTubeSmall3X", min: [0, 0, 1], orient: { fwd: "Left", up: "Up" }, color: "", skin: "" });
+  assert.deepEqual(parseBlueprint(serializeBlueprint(bp)).grids[1].blocks.map((b) => b.subtype), ["ConveyorTubeSmall3X"]);
+});
+
+test("rename() changes a block's subtype and keeps its position, color and skin", () => {
+  const bp = parseBlueprint(xml);
+  const g = bp.grids[0];
+  g.rename(g.blocks[0], "CubeBlock/LargeHeavyBlockArmorBlock");
+  const b = parseBlueprint(serializeBlueprint(bp)).grids[0].blocks[0];
+  assert.equal(b.id, "CubeBlock/LargeHeavyBlockArmorBlock");
+  assert.equal(b.skin, "Clean_Armor");
+  assert.equal(b.color, "0,-0.8,0.55");
+});
