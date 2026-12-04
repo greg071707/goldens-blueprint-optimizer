@@ -1,0 +1,53 @@
+{
+ "id": "8H9GH91N-pub",
+ "time": "2026-12-04T04:25:11.708Z",
+ "player": "Admin test",
+ "options": {
+  "mode": "goldens",
+  "conveyors": true,
+  "platforms": true,
+  "combo": false,
+  "concrete": "reinforced"
+ },
+ "status": "published",
+ "title": "Flakturm Tower",
+ "author": "christian031501",
+ "link": "https://mod.io/g/spaceengineers/m/flakturm-tower",
+ "stats": {
+  "mode": "goldens",
+  "before": {
+   "blocks": 6427,
+   "pcu": 22430,
+   "mass": 18924057.99999997
+  },
+  "perPass": {
+   "concrete": {
+    "variant": "reinforced",
+    "changed": 735
+   },
+   "platforms": {
+    "replaced": 1243,
+    "added": 115,
+    "kind": "concrete"
+   },
+   "conveyors": {
+    "replaced": 0,
+    "added": 0
+   }
+  },
+  "warnings": [
+   "Concrete is large grid only, so small grids (rotors, turrets, small ships) were left as they are."
+  ],
+  "massRange": {
+   "min": 16256437.999999981,
+   "current": 18924057.99999998,
+   "max": 19110237.99999998
+  },
+  "after": {
+   "blocks": 5299,
+   "pcu": 21302,
+   "mass": 19853181.99999997
+  }
+ },
+ "url": "https://mod.io/g/spaceengineers/m/flakturm-tower-optimized"
+}
