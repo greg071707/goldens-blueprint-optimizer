@@ -1,0 +1,71 @@
+// Publishes an optimized blueprint to mod.io under the bot account, crediting the original.
+import JSZip from "jszip";
+
+const BASE = (process.env.MODIO_API_BASE || "https://g-264.modapi.io/v1").replace(/\/+$/, "");
+const GAME = 264;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const n = (v) => Math.round(v).toLocaleString("en-US");
+const stripLinks = (s) => String(s ?? "").replace(/https?:\/\/\S+|www\.\S+|\S+@\S+/g, "").replace(/\.(io|com|net|org)\b/gi, "");
+
+export function publishName(original) {
+  const tail = " (Optimized)";
+  return original.name.slice(0, 50 - tail.length).trim() + tail;
+}
+
+export function summaryText(original, requester) {
+  const s = `Re-optimized copy of "${stripLinks(original.name)}" by ${stripLinks(original.author)}, requested by ${stripLinks(requester)} on the Golden's Wasteland Blueprint Optimizer. Not the original; all credit to the creator.`;
+  return s.length <= 250 ? s : s.slice(0, 247) + "...";
+}
+
+export function changeLines(stats) {
+  const p = stats.perPass || {}, out = [];
+  if (p.conveyors?.added) out.push(`${n(p.conveyors.replaced)} conveyors → ${n(p.conveyors.added)} 3-long conveyors`);
+  if (p.platforms?.added) out.push(`${n(p.platforms.replaced)} light armor blocks → ${n(p.platforms.added)} platforms/floor slabs`);
+  if (p.combo?.added) out.push(`${n(p.combo.replaced)} blocks → ${n(p.combo.added)} Golden's 1x2 blocks`);
+  if (p.armor?.changed) out.push(`${n(p.armor.changed)} armor blocks converted (light ↔ heavy)`);
+  if (p.targetMass?.changed) out.push(`${n(p.targetMass.changed)} armor blocks converted to reach a target weight`);
+  return out;
+}
+
+export function descriptionHtml(original, requester, stats) {
+  const b = stats.before, a = stats.after;
+  const changes = changeLines(stats).map((l) => `<li>${esc(l)}</li>`).join("") || "<li>No blocks changed.</li>";
+  return [
+    `<p><b>Re-optimized copy.</b> This blueprint was re-optimized on the Golden's Wasteland Blueprint Optimizer at the request of <b>${esc(requester)}</b>. It is not the original.</p>`,
+    `<p><b>Original build:</b> <a href="${esc(original.url)}">${esc(original.name)}</a> by <b>${esc(original.author)}</b>. All credit for the design goes to them.</p>`,
+    `<p><b>Changes:</b></p><ul>${changes}</ul>`,
+    `<p>Blocks ${n(b.blocks)} → ${n(a.blocks)}, PCU ${n(b.pcu)} → ${n(a.pcu)}, mass ${n(b.mass)} kg → ${n(a.mass)} kg.</p>`,
+    `<p><i>Disclaimer: automated conversion, use at your own risk. Check conveyors and subgrids before relying on it. Mode: ${stats.mode === "goldens" ? "Golden's mods" : "Vanilla"}.</i></p>`,
+  ].join("\n");
+}
+
+async function call(fetchImpl, url, token, form) {
+  const r = await fetchImpl(url, { method: "POST", headers: { Accept: "application/json", Authorization: `Bearer ${token}` }, body: form });
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`mod.io refused ${url.replace(BASE, "")}: ${r.status} ${body?.error?.message || ""} ${JSON.stringify(body?.error?.errors || {})}`);
+  return body;
+}
+
+/** original: {name, author, url, tags[], logoUrl}. Returns the new mod's URL. */
+export async function publish({ xml, thumb, original, requester, stats, token, fetchImpl = fetch }) {
+  const logo = await fetchImpl(original.logoUrl);
+  if (!logo.ok) throw new Error(`Couldn't download the original picture (${logo.status})`);
+  const f = new FormData();
+  f.append("logo", new Blob([await logo.arrayBuffer()]), "logo.png");
+  f.append("name", publishName(original));
+  f.append("summary", summaryText(original, requester));
+  f.append("description", descriptionHtml(original, requester, stats));
+  f.append("visible", "1");
+  for (const t of original.tags || []) f.append("tags[]", t);
+  const mod = await call(fetchImpl, `${BASE}/games/${GAME}/mods`, token, f);
+
+  const zip = new JSZip();
+  zip.file("bp.sbc", xml);
+  if (thumb) zip.file("thumb.png", thumb);
+  const g = new FormData();
+  g.append("filedata", new Blob([await zip.generateAsync({ type: "uint8array" })]), "blueprint.zip");
+  g.append("version", "1.0");
+  g.append("active", "true");
+  await call(fetchImpl, `${BASE}/games/${GAME}/mods/${mod.id}/files`, token, g);
+  return mod.profile_url;
+}

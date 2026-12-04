@@ -89,7 +89,7 @@ async function fromModio(link) {
   const xml = await extractBlueprint(await modioDownloadMod(gid, mod, key));
   const logo = mod.logo || {};
   const image = logo.thumb_640x360 || logo.thumb_1280x720 || logo.original || "";
-  return { xml, title: mod.name, source: "mod.io", url: mod.profile_url || "", image, author: mod.submitted_by?.username || "" };
+  return { xml, title: mod.name, source: "mod.io", url: mod.profile_url || "", image, author: mod.submitted_by?.username || "", tags: (mod.tags || []).map((t) => t.name), logoOriginal: logo.original || image };
 }
 
 // ---------- Steam (optional fallback) ----------

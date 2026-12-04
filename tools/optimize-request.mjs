@@ -1,0 +1,66 @@
+// Runs one optimizer request (GitHub Actions): downloads the blueprint, optimizes it, saves the
+// preview to optimize/<id>.json, and with PUBLISH=true also publishes the copy to mod.io.
+// Env: LINK, PLAYER, OPTIONS (JSON), PUBLISH, REQUEST_ID, MODIO_API_KEY, MODIO_WRITE_TOKEN
+import fs from "node:fs";
+import path from "node:path";
+import { fetchBlueprint } from "./fetch-blueprint.mjs";
+import { publish } from "./modio-publish.mjs";
+import { optimize } from "../optimizer/index.mjs";
+
+export function parseOptions(raw) {
+  let o = {};
+  try { o = JSON.parse(raw || "{}") || {}; } catch { o = {}; }
+  const kg = Number(o.targetKg);
+  return {
+    mode: o.mode === "goldens" ? "goldens" : "vanilla",
+    conveyors: o.conveyors === true,
+    platforms: o.platforms === true,
+    combo: o.combo === true,
+    armor: ["toHeavy", "toLight"].includes(o.armor) ? o.armor : undefined,
+    targetKg: Number.isFinite(kg) && kg > 0 ? kg : undefined,
+  };
+}
+
+export const cleanName = (s) => String(s || "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, 40) || "a player";
+
+async function main() {
+  const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+  const id = String(process.env.REQUEST_ID || Date.now()).replace(/[^\w-]/g, "").slice(0, 40);
+  const outFile = path.join(ROOT, "optimize", `${id}.json`);
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  const opts = parseOptions(process.env.OPTIONS);
+  const player = cleanName(process.env.PLAYER);
+  const record = { id, time: new Date().toISOString(), player, options: opts, status: "working" };
+  const save = () => fs.writeFileSync(outFile, JSON.stringify(record, null, 1));
+  try {
+    const blockdata = JSON.parse(fs.readFileSync(path.join(ROOT, "blockdata.json"), "utf8"));
+    const rules = JSON.parse(fs.readFileSync(path.join(ROOT, "optimizer-rules.json"), "utf8"));
+    const bp = await fetchBlueprint(process.env.LINK);
+    if (bp.source !== "mod.io") throw new Error("Only mod.io blueprints can be optimized.");
+    Object.assign(record, { title: bp.title, author: bp.author, link: bp.url });
+    const result = optimize(bp.xml, opts, blockdata, rules);
+    record.stats = result.stats;
+    record.status = "preview";
+    if (process.env.PUBLISH === "true") {
+      const changed = Object.values(result.stats.perPass).some((p) => p.changed || p.added);
+      if (!changed) throw new Error("Nothing changed, so there is nothing new to publish.");
+      record.url = await publish({
+        xml: result.xml,
+        original: { name: bp.title, author: bp.author, url: bp.url, tags: bp.tags, logoUrl: bp.logoOriginal },
+        requester: player,
+        stats: result.stats,
+        token: process.env.MODIO_WRITE_TOKEN,
+      });
+      record.status = "published";
+    }
+  } catch (e) {
+    record.status = "failed";
+    record.error = e.message;
+    console.error(e);
+  }
+  save();
+  console.log(JSON.stringify({ id, status: record.status, url: record.url, error: record.error }));
+  if (record.status === "failed") process.exitCode = 1;
+}
+
+if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) main();
