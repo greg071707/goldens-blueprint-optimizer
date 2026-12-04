@@ -65,7 +65,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1p
     <option value="reinforced">Reinforced Concrete</option>
     <option value="condensed">Condensed Reinforced Concrete</option>
    </select>
-   <p id="concreteNote" class="warn" hidden><b>Large grids only, best for stations.</b> Light and heavy armor become the chosen concrete, shape for shape (blocks, slopes, corners, half blocks and the mod's ramps). Shapes concrete doesn't have stay as armor, and small grids (rotors, turrets, small ships) are left alone. The copy needs the AQD Concrete mod to load. This replaces the Armor setting above.</p>
+   <p id="concreteNote" class="warn" hidden><b>Large grids only, best for stations.</b> Light and heavy armor become the chosen concrete, shape for shape (blocks, slopes, corners, half blocks and the mod's ramps). With <b>Platforms</b> ticked, flat areas become the same concrete's Thick panels (5x5 first, then 3x3). Shapes concrete doesn't have stay as armor, and small grids (rotors, turrets, small ships) are left alone. The copy needs the AQD Concrete mod to load. This replaces the Armor setting above.</p>
   </div>
   <div id="targetBox" hidden><label for="target">Target weight (tonnes)</label><input id="target" type="number" min="0" step="0.1" placeholder="e.g. 450"><p class="muted" style="margin:4px 0 0">Armor is swapped light ↔ heavy from the outside in until the build is as close as it can get without going over. Preview first to see the lightest and heaviest it can be.</p></div>
   <p style="margin-top:16px"><button class="btn" id="go">Preview</button> <span id="msg"></span></p>
