@@ -7,8 +7,23 @@
     "ConveyorConnector/LargeBlockConveyorPipeSeamless": "ConveyorConnector/LargeBlockConveyorPipeSeamless3X"
   },
   "platforms": {
-    "Large": { "from": ["CubeBlock/LargeBlockArmorBlock"], "to": "CubeBlock/LargeBlockStructural_Platform" },
-    "Small": { "from": ["CubeBlock/SmallBlockArmorBlock"], "to": "CubeBlock/SmallBlockFloorSlab" }
+    "Large": {
+      "from": [
+        "CubeBlock/LargeBlockArmorBlock"
+      ],
+      "to": [
+        "CubeBlock/LargeBlockStructural_Platform",
+        "CubeBlock/LargeBlockFloorSlab"
+      ]
+    },
+    "Small": {
+      "from": [
+        "CubeBlock/SmallBlockArmorBlock"
+      ],
+      "to": [
+        "CubeBlock/SmallBlockFloorSlab"
+      ]
+    }
   },
   "armorPairs": {},
   "goldensArmorPairs": {},
