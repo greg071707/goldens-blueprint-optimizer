@@ -21,7 +21,8 @@ export function summaryText(original, requester) {
 export function changeLines(stats) {
   const p = stats.perPass || {}, out = [];
   if (p.conveyors?.added) out.push(`${n(p.conveyors.replaced)} conveyors → ${n(p.conveyors.added)} 3-long conveyors`);
-  if (p.platforms?.added) out.push(`${n(p.platforms.replaced)} light armor blocks → ${n(p.platforms.added)} platforms/floor slabs`);
+  if (p.platforms?.added && p.platforms.kind === "concrete") out.push(`${n(p.platforms.replaced)} concrete blocks → ${n(p.platforms.added)} Thick concrete panels (5x5 and 3x3)`);
+  else if (p.platforms?.added) out.push(`${n(p.platforms.replaced)} light armor blocks → ${n(p.platforms.added)} platforms/floor slabs`);
   if (p.combo?.added) out.push(`${n(p.combo.replaced)} blocks → ${n(p.combo.added)} Golden's 1x2 blocks`);
   if (p.armor?.changed) out.push(`${n(p.armor.changed)} armor blocks converted (light ↔ heavy)`);
   if (p.concrete?.changed) out.push(`${n(p.concrete.changed)} armor blocks → ${CONCRETE_VARIANTS[p.concrete.variant]?.label || "concrete"} (AQD Concrete mod)`);
