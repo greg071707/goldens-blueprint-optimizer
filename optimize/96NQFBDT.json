@@ -1,0 +1,48 @@
+{
+ "id": "96NQFBDT",
+ "time": "2026-12-04T16:13:39.711Z",
+ "player": "Admin test",
+ "options": {
+  "mode": "goldens",
+  "conveyors": true,
+  "platforms": true,
+  "combo": true
+ },
+ "status": "preview",
+ "title": "Mega miner mk2",
+ "author": "christian031501",
+ "link": "https://mod.io/g/spaceengineers/m/mega-miner-mk2",
+ "stats": {
+  "mode": "goldens",
+  "before": {
+   "blocks": 2826,
+   "pcu": 15569,
+   "mass": 3336519.9000000013
+  },
+  "perPass": {
+   "platforms": {
+    "replaced": 189,
+    "added": 21
+   },
+   "combo": {
+    "replaced": 0,
+    "added": 0
+   },
+   "conveyors": {
+    "replaced": 0,
+    "added": 0
+   }
+  },
+  "warnings": [],
+  "massRange": {
+   "min": 2677399.9000000013,
+   "current": 3336519.9000000013,
+   "max": 5622407.900000001
+  },
+  "after": {
+   "blocks": 2658,
+   "pcu": 15401,
+   "mass": 3346599.9000000013
+  }
+ }
+}
