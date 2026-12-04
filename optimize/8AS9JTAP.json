@@ -1,0 +1,51 @@
+{
+ "id": "8AS9JTAP",
+ "time": "2026-12-04T01:21:22.400Z",
+ "player": "Admin test",
+ "options": {
+  "mode": "goldens",
+  "conveyors": true,
+  "platforms": true,
+  "combo": false,
+  "concrete": "reinforced"
+ },
+ "status": "preview",
+ "title": "(P.W.S) The mcfarlane MK 4",
+ "author": "PhantomWolf105",
+ "link": "https://mod.io/g/spaceengineers/m/pws-the-mcfarlane-mk-4",
+ "stats": {
+  "mode": "goldens",
+  "before": {
+   "blocks": 10819,
+   "pcu": 59509,
+   "mass": 15414304.800000034
+  },
+  "perPass": {
+   "concrete": {
+    "variant": "reinforced",
+    "changed": 7482
+   },
+   "platforms": {
+    "replaced": 0,
+    "added": 0
+   },
+   "conveyors": {
+    "replaced": 144,
+    "added": 48
+   }
+  },
+  "warnings": [
+   "Concrete is large grid only, so small grids (rotors, turrets, small ships) were left as they are."
+  ],
+  "massRange": {
+   "min": 7893918.800000038,
+   "current": 15414304.800000038,
+   "max": 23375410.800000038
+  },
+  "after": {
+   "blocks": 10723,
+   "pcu": 58549,
+   "mass": 35640234.799999945
+  }
+ }
+}
