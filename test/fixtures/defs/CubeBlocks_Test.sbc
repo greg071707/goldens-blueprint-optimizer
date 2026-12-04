@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <CubeBlocks>
+    <Definition>
+      <Id><TypeId>CubeBlock</TypeId><SubtypeId>LargeBlockArmorBlock</SubtypeId></Id>
+      <CubeSize>Large</CubeSize>
+      <Size x="1" y="1" z="1" />
+      <Components><Component Subtype="SteelPlate" Count="25" /></Components>
+      <PCU>1</PCU>
+      <BlockPairName>LightArmorBlock</BlockPairName>
+    </Definition>
+    <Definition xsi:type="MyObjectBuilder_ConveyorConnectorDefinition">
+      <Id><TypeId>MyObjectBuilder_ConveyorConnector</TypeId><SubtypeId>ConveyorTube3X</SubtypeId></Id>
+      <CubeSize>Large</CubeSize>
+      <Size x="1" y="1" z="3" />
+      <MountPoints>
+        <MountPoint Side="Front" StartX="0.3" StartY="0.3" EndX="0.7" EndY="0.7" />
+        <MountPoint Side="Back" StartX="0.3" StartY="0.3" EndX="0.7" EndY="0.7" />
+      </MountPoints>
+      <Components><Component Subtype="InteriorPlate" Count="3" /><Component Subtype="SmallTube" Count="36" /></Components>
+      <PCU>10</PCU>
+    </Definition>
+  </CubeBlocks>
+</Definitions>

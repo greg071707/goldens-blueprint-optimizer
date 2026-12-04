@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<Definitions>
+  <Components>
+    <Component><Id><TypeId>Component</TypeId><SubtypeId>SteelPlate</SubtypeId></Id><Mass>20</Mass></Component>
+    <Component><Id><TypeId>Component</TypeId><SubtypeId>InteriorPlate</SubtypeId></Id><Mass>3</Mass></Component>
+    <Component><Id><TypeId>Component</TypeId><SubtypeId>SmallTube</SubtypeId></Id><Mass>4</Mass></Component>
+  </Components>
+</Definitions>
