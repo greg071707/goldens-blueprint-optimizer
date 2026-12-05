@@ -1,0 +1,4 @@
+TypeError: Cannot read properties of undefined (reading 'getAttribute')
+    at vec (file:///home/runner/work/goldens-blueprint-optimizer/goldens-blueprint-optimizer/tools/tank-tracks-example.mjs:30:33)
+    at build (file:///home/runner/work/goldens-blueprint-optimizer/goldens-blueprint-optimizer/tools/tank-tracks-example.mjs:80:17)
+    at main (file:///home/runner/work/goldens-blueprint-optimizer/goldens-blueprint-optimizer/tools/tank-tracks-example.mjs:181:27)
