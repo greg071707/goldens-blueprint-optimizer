@@ -34,3 +34,22 @@ test("BlockData gives size and mass (sum of component masses)", () => {
   assert.equal(d.size("CubeBlock/Nope"), null);
   assert.equal(d.mass("CubeBlock/Nope"), 0);
 });
+
+import { carryOverGw } from "../optimizer/blockdata.mjs";
+
+test("carryOverGw keeps GW_ blocks the new build is missing, and never overrides what it has", () => {
+  const prev = {
+    blocks: { "CubeBlock/GW_LG_Concrete_Block": { size: [1, 1, 1] }, "CubeBlock/GW_BR_X": { size: [9, 9, 9] }, "CubeBlock/Other": { size: [2, 2, 2] } },
+    compMass: { GW_Concrete: 100, SteelPlate: 20 },
+  };
+  const next = { blocks: { "CubeBlock/GW_BR_X": { size: [1, 1, 1] } }, compMass: {} };
+  assert.equal(carryOverGw(prev, next), 1);
+  assert.deepEqual(Object.keys(next.blocks).sort(), ["CubeBlock/GW_BR_X", "CubeBlock/GW_LG_Concrete_Block"]);
+  assert.deepEqual(next.blocks["CubeBlock/GW_BR_X"].size, [1, 1, 1]);
+  assert.deepEqual(next.compMass, { GW_Concrete: 100 });
+});
+
+test("carryOverGw copes with no earlier file", () => {
+  const next = { blocks: {}, compMass: {} };
+  assert.equal(carryOverGw(undefined, next), 0);
+});

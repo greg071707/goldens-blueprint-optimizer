@@ -72,13 +72,36 @@ test("publish creates the mod, then uploads a zip holding bp.sbc", async () => {
 
 test("a concrete conversion is listed and carries the large-grid / stations disclaimer", () => {
   const s = { ...stats, mode: "goldens", perPass: { concrete: { variant: "reinforced", changed: 900 } } };
-  assert.deepEqual(changeLines(s), ["900 armor blocks → Reinforced Concrete (AQD Concrete mod)"]);
+  assert.deepEqual(changeLines(s), ["900 armor blocks → Reinforced Concrete (Golden's Concrete and BRASS)"]);
   const d = descriptionHtml(original, "Greg", s);
   assert.match(d, /Concrete is for large grids only and works best on stations/);
-  assert.match(d, /AQD Concrete mod/);
+  assert.match(d, /needs the Golden's Concrete and BRASS mod to load/);
 });
 
 test("concrete panels are described as concrete panels, not armor platforms", () => {
   const s = { ...stats, perPass: { platforms: { replaced: 34, added: 2, kind: "concrete" } } };
   assert.deepEqual(changeLines(s), ["34 concrete blocks → 2 Thick concrete panels (5x5 and 3x3)"]);
+});
+
+test("a convert-only copy is named, summarised and described as a conversion", () => {
+  const s = { ...stats, mode: "goldens", perPass: { convertOld: { changed: 912, blocks: 900, components: 12, byFamily: { br: 800, condensed: 50, basic: 50 }, unknown: [] } } };
+  assert.equal(publishName(original, s), "Dune Crawler Mk2 (New Concrete)");
+  assert.ok(publishName({ name: "x".repeat(80) }, s).length <= 50);
+  assert.match(publishName({ name: "x".repeat(80) }, s), /\(New Concrete\)$/);
+  const sum = summaryText(original, "Greg", s);
+  assert.ok(sum.length <= 250);
+  assert.match(sum, /Converted copy/);
+  assert.doesNotMatch(sum, /https?:|www\.|@|\.io\b/);
+  assert.deepEqual(changeLines(s), ["900 old concrete blocks converted to Golden's Concrete and BRASS (and 12 concrete stacks in unfinished blocks)"]);
+  const d = descriptionHtml(original, "Greg", s);
+  assert.match(d, /Converted from the old AQD concrete IDs to Golden's Concrete and BRASS\. Needs that mod\./);
+  assert.match(d, /Converted copy\./);
+  assert.match(d, /by <b>PhantomWolf105<\/b>/);
+  assert.match(d, /at the request of <b>Greg<\/b>/);
+});
+
+test("converting together with other passes is named Optimized, New Concrete", () => {
+  const s = { ...stats, perPass: { ...stats.perPass, convertOld: { changed: 5, blocks: 5, components: 0, byFamily: { br: 5, condensed: 0, basic: 0 }, unknown: [] } } };
+  assert.equal(publishName(original, s), "Dune Crawler Mk2 (Optimized, New Concrete)");
+  assert.match(summaryText(original, "Greg", s), /^Re-optimized copy/);
 });
