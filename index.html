@@ -50,6 +50,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1p
   <div class="opt"><input type="checkbox" id="o_conv" checked><label for="o_conv" style="margin:0">3-long conveyors<small>3 single conveyors in a straight line → one 3-long conveyor.</small></label></div>
   <div class="opt"><input type="checkbox" id="o_plat" checked><label for="o_plat" style="margin:0">Platforms<small>Flat areas of light armor → 5x5 platforms and 3x3 floor slabs (large grid) or 3x3 floor slabs (small grid).</small></label></div>
   <div class="opt" id="comboRow"><input type="checkbox" id="o_combo"><label for="o_combo" style="margin:0">Golden's 1x2 block<small>Golden's mods only. Two neighbouring blocks → one 1x2 block.</small></label></div>
+  <div class="opt" id="convRow"><input type="checkbox" id="o_convold"><label for="o_convold" style="margin:0">Convert old concrete to the new mod<small>For builds saved while the old AQD concrete mod was loaded. Every old concrete block becomes its "Golden's Concrete and BRASS" twin, same shape and stats. Ticking this switches the other options off so only the conversion happens; tick them again to combine. The copy needs the new mod to load.</small></label></div>
   <label for="armor">Armor</label>
   <select id="armor">
    <option value="">Leave as it is</option>
@@ -65,7 +66,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1p
     <option value="reinforced">Reinforced Concrete</option>
     <option value="condensed">Condensed Reinforced Concrete</option>
    </select>
-   <p id="concreteNote" class="warn" hidden><b>Large grids only, best for stations.</b> Light and heavy armor become the chosen concrete, shape for shape (blocks, slopes, corners, half blocks and the mod's ramps). With <b>Platforms</b> ticked, flat areas become the same concrete's Thick panels (5x5 first, then 3x3). Shapes concrete doesn't have stay as armor, and small grids (rotors, turrets, small ships) are left alone. The copy needs the AQD Concrete mod to load. This replaces the Armor setting above.</p>
+   <p id="concreteNote" class="warn" hidden><b>Large grids only, best for stations.</b> Light and heavy armor become the chosen concrete, shape for shape (blocks, slopes, corners, half blocks and the mod's ramps). With <b>Platforms</b> ticked, flat areas become the same concrete's Thick panels (5x5 first, then 3x3). Shapes concrete doesn't have stay as armor, and small grids (rotors, turrets, small ships) are left alone. The copy needs the Golden's Concrete and BRASS mod to load. This replaces the Armor setting above.</p>
   </div>
   <div id="targetBox" hidden><label for="target">Target weight (tonnes)</label><input id="target" type="number" min="0" step="0.1" placeholder="e.g. 450"><p class="muted" style="margin:4px 0 0">Armor is swapped light ↔ heavy from the outside in until the build is as close as it can get without going over. Preview first to see the lightest and heaviest it can be.</p></div>
   <p style="margin-top:16px"><button class="btn" id="go">Preview</button> <span id="msg"></span></p>
@@ -104,11 +105,17 @@ function syncConcrete() {
   $("armor").disabled = on; if (on) { $("armor").value = ""; $("targetBox").hidden = true; }
 }
 $("concrete").addEventListener("change", syncConcrete);
+$("o_convold").addEventListener("change", () => {
+  if (!$("o_convold").checked) return;
+  $("o_conv").checked = false; $("o_plat").checked = false; $("o_combo").checked = false;
+  $("armor").value = ""; $("targetBox").hidden = true; $("concrete").value = ""; syncConcrete();
+});
 document.querySelectorAll("input[name=mode]").forEach((r) => r.addEventListener("change", syncMode)); syncMode();
 $("armor").addEventListener("change", () => ($("targetBox").hidden = $("armor").value !== "target"));
 
 function options() {
   const o = { mode: mode(), conveyors: $("o_conv").checked, platforms: $("o_plat").checked, combo: $("o_combo").checked };
+  if ($("o_convold").checked) o.convertOld = true;
   if ($("concrete").value) { o.concrete = $("concrete").value; return o; }
   if ($("armor").value === "target") o.targetKg = Number($("target").value) * 1000; else if ($("armor").value) o.armor = $("armor").value;
   return o;
@@ -162,6 +169,8 @@ function showResult(j) {
   const saved = s.before.blocks - s.after.blocks;
   body.append(el("p", saved > 0 ? `${fmt(saved)} fewer blocks (${Math.round((saved / s.before.blocks) * 100)}%).` : "No fewer blocks.", saved > 0 ? "good" : "muted"));
   body.append(el("p", `This build can weigh between ${t(s.massRange.min)} (all light armor) and ${t(s.massRange.max)} (all heavy armor).`, "muted"));
+  const c = s.perPass.convertOld;
+  if (c && c.changed) body.append(el("p", `Converted ${fmt(c.blocks)} old concrete blocks: ${fmt(c.byFamily.br)} ramps, extenders and panels, ${fmt(c.byFamily.condensed)} condensed armor, ${fmt(c.byFamily.basic)} basic concrete shapes` + (c.components ? `, plus ${fmt(c.components)} concrete stacks in unfinished blocks.` : "."), "good"));
   for (const w of s.warnings || []) body.append(el("p", w, "warn"));
   const changed = Object.values(s.perPass).some((p) => p.changed || p.added);
   $("pubBox").hidden = !changed;
