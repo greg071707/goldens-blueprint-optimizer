@@ -1,0 +1,756 @@
+{
+ "title": "Golden's Wasteland Tank template",
+ "author": "christian031501",
+ "url": "https://mod.io/g/spaceengineers/m/goldens-wasteland-tank-template",
+ "tags": [
+  "Blueprint",
+  "Rover",
+  "Small_Grid",
+  "Safe"
+ ],
+ "logo": "https://image.modcdn.io/mods/5f67/6514540/thumb.png",
+ "grids": [
+  {
+   "name": "Golden's Wasteland Tank template",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1363,
+   "types": {
+    "CubeBlock": 1222,
+    "ExtendedPistonBase": 4,
+    "MyProgrammableBlock": 3,
+    "Conveyor": 21,
+    "CargoContainer": 42,
+    "Gyro": 6,
+    "BatteryBlock": 17,
+    "HydrogenEngine": 1,
+    "TurretControlBlock": 2,
+    "HeatVentBlock": 4,
+    "ShipConnector": 2,
+    "RadioAntenna": 1,
+    "Cockpit": 1,
+    "ButtonPanel": 4,
+    "ReflectorLight": 4,
+    "AirVent": 1,
+    "MotorSuspension": 12,
+    "Ladder2": 1,
+    "InteriorLight": 3,
+    "MotorAdvancedStator": 2,
+    "ConveyorConnector": 5,
+    "Wheel": 3,
+    "TextPanel": 1,
+    "MotorAdvancedRotor": 1
+   },
+   "wheels": [
+    {
+     "min": [
+      -3,
+      6,
+      -13
+     ],
+     "orient": "Up/Left",
+     "fields": {
+      "SubtypeName": "OffroadSmallSuspension3x3",
+      "EntityId": "130574105949540158",
+      "BuiltBy": "144115188075855895",
+      "ShowOnHUD": "false",
+      "ShowInTerminal": "false",
+      "ShowInToolbarConfig": "true",
+      "ShowInInventory": "true",
+      "NumberInGrid": "9",
+      "Enabled": "true",
+      "TextPanelsNew": "",
+      "TopBlockId": "96344517008468929",
+      "ShareInertiaTensor": "false",
+      "SafetyDetach": "4.999837",
+      "RotorEntityId": "",
+      "WeldedEntityId": "",
+      "SteerAngle": "0",
+      "Steering": "false",
+      "Damping": "0.9",
+      "Strength": "3.40282347E+38",
+      "Propulsion": "true",
+      "Friction": "2.8",
+      "Power": "0",
+      "Height": "-0.32",
+      "MaxSteerAngle": "0.349066",
+      "InvertSteer": "false",
+      "InvertPropulsion": "false",
+      "SpeedLimit": "360",
+      "PowerNew": "1",
+      "StrengthNew": "0.321900278",
+      "FrictionNew": "1",
+      "AirShockEnabled": "true",
+      "BrakingEnabled": "true",
+      "SteeringOverride": "0",
+      "PropulsionOverride": "0",
+      "IsParkingEnabled": "true"
+     }
+    },
+    {
+     "min": [
+      2,
+      5,
+      -7
+     ],
+     "orient": "Up/Right",
+     "fields": {
+      "SubtypeName": "OffroadSmallSuspension3x3",
+      "EntityId": "117023280219898353",
+      "BuiltBy": "144115188075855895",
+      "ShowOnHUD": "false",
+      "ShowInTerminal": "false",
+      "ShowInToolbarConfig": "true",
+      "ShowInInventory": "true",
+      "NumberInGrid": "13",
+      "Enabled": "true",
+      "TextPanelsNew": "",
+      "TopBlockId": "127919439287915652",
+      "ShareInertiaTensor": "false",
+      "SafetyDetach": "4.999837",
+      "RotorEntityId": "",
+      "WeldedEntityId": "",
+      "SteerAngle": "0",
+      "Steering": "false",
+      "Damping": "0.9",
+      "Strength": "3.40282347E+38",
+      "Propulsion": "true",
+      "Friction": "2.8",
+      "Power": "0",
+      "Height": "-0.32",
+      "MaxSteerAngle": "0.352239341",
+      "InvertSteer": "false",
+      "InvertPropulsion": "false",
+      "SpeedLimit": "360",
+      "PowerNew": "1",
+      "StrengthNew": "0.321900278",
+      "FrictionNew": "1",
+      "AirShockEnabled": "true",
+      "BrakingEnabled": "true",
+      "SteeringOverride": "0",
+      "PropulsionOverride": "0",
+      "IsParkingEnabled": "true"
+     }
+    },
+    {
+     "min": [
+      2,
+      5,
+      -4
+     ],
+     "orient": "Up/Right",
+     "fields": {
+      "SubtypeName": "OffroadSmallSuspension3x3",
+      "EntityId": "128061899307779562",
+      "BuiltBy": "144115188075855895",
+      "ShowOnHUD": "false",
+      "ShowInTerminal": "false",
+      "ShowInToolbarConfig": "true",
+      "ShowInInventory": "true",
+      "NumberInGrid": "12",
+      "Enabled": "true",
+      "TextPanelsNew": "",
+      "TopBlockId": "131804971846535794",
+      "ShareInertiaTensor": "false",
+      "SafetyDetach": "4.999837",
+      "RotorEntityId": "",
+      "WeldedEntityId": "",
+      "SteerAngle": "0",
+      "Steering": "false",
+      "Damping": "0.9",
+      "Strength": "3.40282347E+38",
+      "Propulsion": "true",
+      "Friction": "2.8",
+      "Power": "0",
+      "Height": "-0.32",
+      "MaxSteerAngle": "0.352239341",
+      "InvertSteer": "false",
+      "InvertPropulsion": "false",
+      "SpeedLimit": "360",
+      "PowerNew": "1",
+      "StrengthNew": "0.321900278",
+      "FrictionNew": "1",
+      "AirShockEnabled": "true",
+      "BrakingEnabled": "true",
+      "SteeringOverride": "0",
+      "PropulsionOverride": "0",
+      "IsParkingEnabled": "true"
+     }
+    },
+    {
+     "min": [
+      -3,
+      5,
+      -10
+     ],
+     "orient": "Up/Left",
+     "fields": {
+      "SubtypeName": "OffroadSmallSuspension3x3mirrored",
+      "EntityId": "102456630698949106",
+      "BuiltBy": "144115188075855895",
+      "ShowOnHUD": "false",
+      "ShowInTerminal": "false",
+      "ShowInToolbarConfig": "true",
+      "ShowInInventory": "true",
+      "NumberInGrid": "2",
+      "Enabled": "true",
+      "TextPanelsNew": "",
+      "TopBlockId": "131398230089220596",
+      "ShareInertiaTensor": "false",
+      "SafetyDetach": "5",
+      "RotorEntityId": "",
+      "WeldedEntityId": "",
+      "SteerAngle": "0",
+      "Steering": "false",
+      "Damping": "0.9",
+      "Strength": "3.40282347E+38",
+      "Propulsion": "true",
+      "Friction": "2.8",
+      "Power": "0",
+      "Height": "-0.32",
+      "MaxSteerAngle": "0.352239341",
+      "InvertSteer": "false",
+      "InvertPropulsion": "false",
+      "SpeedLimit": "360",
+      "PowerNew": "1",
+      "StrengthNew": "0.321900278",
+      "FrictionNew": "1",
+      "AirShockEnabled": "true",
+      "BrakingEnabled": "true",
+      "SteeringOverride": "0",
+      "PropulsionOverride": "0",
+      "IsParkingEnabled": "true"
+     }
+    },
+    {
+     "min": [
+      2,
+      5,
+      -1
+     ],
+     "orient": "Up/Right",
+     "fields": {
+      "SubtypeName": "OffroadSmallSuspension3x3",
+      "EntityId": "101944791964395989",
+      "BuiltBy": "144115188075855895",
+      "ShowOnHUD": "false",
+      "ShowInTerminal": "false",
+      "ShowInToolbarConfig": "true",
+      "ShowInInventory": "true",
+      "NumberInGrid": "10",
+      "Enabled": "true",
+      "TextPanelsNew": "",
+      "TopBlockId": "117471732166611149",
+      "ShareInertiaTensor": "false",
+      "SafetyDetach": "5",
+      "RotorEntityId": "",
+      "WeldedEntityId": "",
+      "SteerAngle": "0",
+      "Damping": "0.9",
+      "Strength": "3.40282347E+38",
+      "Propulsion": "true",
+      "Friction": "2.8",
+      "Power": "0",
+      "Height": "-0.32",
+      "MaxSteerAngle": "0.352239341",
+      "InvertSteer": "false",
+      "InvertPropulsion": "false",
+      "SpeedLimit": "360",
+      "PowerNew": "1",
+      "StrengthNew": "0.321900278",
+      "FrictionNew": "1",
+      "AirShockEnabled": "true",
+      "BrakingEnabled": "true",
+      "SteeringOverride": "0",
+      "PropulsionOverride": "0",
+      "IsParkingEnabled": "true"
+     }
+    },
+    {
+     "min": [
+      -3,
+      5,
+      -7
+     ],
+     "orient": "Up/Left",
+     "fields": {
+      "SubtypeName": "OffroadSmallSuspension3x3mirrored",
+      "EntityId": "74633590581953404",
+      "BuiltBy": "144115188075855895",
+      "ShowOnHUD": "false",
+      "ShowInTerminal": "false",
+      "ShowInToolbarConfig": "true",
+      "ShowInInventory": "true",
+      "NumberInGrid": "3",
+      "Enabled": "true",
+      "TextPanelsNew": "",
+      "TopBlockId": "130685071706156314",
+      "ShareInertiaTensor": "false",
+      "SafetyDetach": "4.999837",
+      "RotorEntityId": "",
+      "WeldedEntityId": "",
+      "SteerAngle": "0",
+      "Steering": "false",
+      "Damping": "0.9",
+      "Strength": "3.40282347E+38",
+      "Propulsion": "true",
+      "Friction": "2.8",
+      "Power": "0",
+      "Height": "-0.32",
+      "MaxSteerAngle": "0.352239341",
+      "InvertSteer": "false",
+      "InvertPropulsion": "false",
+      "SpeedLimit": "360",
+      "PowerNew": "1",
+      "StrengthNew": "0.321900278",
+      "FrictionNew": "1",
+      "AirShockEnabled": "true",
+      "BrakingEnabled": "true",
+      "SteeringOverride": "0",
+      "PropulsionOverride": "0",
+      "IsParkingEnabled": "true"
+     }
+    },
+    {
+     "min": [
+      2,
+      5,
+      2
+     ],
+     "orient": "Up/Right",
+     "fields": {
+      "SubtypeName": "OffroadSmallSuspension3x3",
+      "EntityId": "104792828715542072",
+      "BuiltBy": "144115188075855895",
+      "ShowOnHUD": "false",
+      "ShowInTerminal": "false",
+      "ShowInToolbarConfig": "true",
+      "ShowInInventory": "true",
+      "NumberInGrid": "9",
+      "Enabled": "true",
+      "TextPanelsNew": "",
+      "TopBlockId": "119459807827010639",
+      "ShareInertiaTensor": "false",
+      "SafetyDetach": "5",
+      "RotorEntityId": "",
+      "WeldedEntityId": "",
+      "SteerAngle": "0",
+      "Damping": "0.9",
+      "Strength": "3.40282347E+38",
+      "Propulsion": "true",
+      "Friction": "2.8",
+      "Power": "0",
+      "Height": "-0.32",
+      "MaxSteerAngle": "0.352239341",
+      "InvertSteer": "false",
+      "InvertPropulsion": "false",
+      "SpeedLimit": "360",
+      "PowerNew": "1",
+      "StrengthNew": "0.321900278",
+      "FrictionNew": "1",
+      "AirShockEnabled": "true",
+      "BrakingEnabled": "true",
+      "SteeringOverride": "0",
+      "PropulsionOverride": "0",
+      "IsParkingEnabled": "true"
+     }
+    },
+    {
+     "min": [
+      -3,
+      5,
+      -4
+     ],
+     "orient": "Up/Left",
+     "fields": {
+      "SubtypeName": "OffroadSmallSuspension3x3mirrored",
+      "EntityId": "111434257833983392",
+      "BuiltBy": "144115188075855895",
+      "ShowOnHUD": "false",
+      "ShowInTerminal": "false",
+      "ShowInToolbarConfig": "true",
+      "ShowInInventory": "true",
+      "NumberInGrid": "4",
+      "Enabled": "true",
+      "TextPanelsNew": "",
+      "TopBlockId": "84176073279787808",
+      "ShareInertiaTensor": "false",
+      "SafetyDetach": "4.999837",
+      "RotorEntityId": "",
+      "WeldedEntityId": "",
+      "SteerAngle": "0",
+      "Steering": "false",
+      "Damping": "0.9",
+      "Strength": "3.40282347E+38",
+      "Propulsion": "true",
+      "Friction": "2.8",
+      "Power": "0",
+      "Height": "-0.32",
+      "MaxSteerAngle": "0.352239341",
+      "InvertSteer": "false",
+      "InvertPropulsion": "false",
+      "SpeedLimit": "360",
+      "PowerNew": "1",
+      "StrengthNew": "0.321900278",
+      "FrictionNew": "1",
+      "AirShockEnabled": "true",
+      "BrakingEnabled": "true",
+      "SteeringOverride": "0",
+      "PropulsionOverride": "0",
+      "IsParkingEnabled": "true"
+     }
+    },
+    {
+     "min": [
+      -3,
+      5,
+      -1
+     ],
+     "orient": "Up/Left",
+     "fields": {
+      "SubtypeName": "OffroadSmallSuspension3x3mirrored",
+      "EntityId": "77087579585532159",
+      "BuiltBy": "144115188075855895",
+      "ShowOnHUD": "false",
+      "ShowInTerminal": "false",
+      "ShowInToolbarConfig": "true",
+      "ShowInInventory": "true",
+      "NumberInGrid": "5",
+      "Enabled": "true",
+      "TextPanelsNew": "",
+      "TopBlockId": "133725553564725135",
+      "ShareInertiaTensor": "false",
+      "SafetyDetach": "5",
+      "RotorEntityId": "",
+      "WeldedEntityId": "",
+      "SteerAngle": "0",
+      "Damping": "0.9",
+      "Strength": "3.40282347E+38",
+      "Propulsion": "true",
+      "Friction": "2.8",
+      "Power": "0",
+      "Height": "-0.32",
+      "MaxSteerAngle": "0.352239341",
+      "InvertSteer": "false",
+      "InvertPropulsion": "false",
+      "SpeedLimit": "360",
+      "PowerNew": "1",
+      "StrengthNew": "0.321900278",
+      "FrictionNew": "1",
+      "AirShockEnabled": "true",
+      "BrakingEnabled": "true",
+      "SteeringOverride": "0",
+      "PropulsionOverride": "0",
+      "IsParkingEnabled": "true"
+     }
+    },
+    {
+     "min": [
+      -3,
+      5,
+      2
+     ],
+     "orient": "Up/Left",
+     "fields": {
+      "SubtypeName": "OffroadSmallSuspension3x3mirrored",
+      "EntityId": "126898246407413829",
+      "IntegrityPercent": "0.975",
+      "BuildPercent": "0.975",
+      "BuiltBy": "144115188075855895",
+      "ShowOnHUD": "false",
+      "ShowInTerminal": "false",
+      "ShowInToolbarConfig": "true",
+      "ShowInInventory": "true",
+      "NumberInGrid": "6",
+      "Enabled": "true",
+      "TextPanelsNew": "",
+      "TopBlockId": "77162487788726938",
+      "ShareInertiaTensor": "false",
+      "SafetyDetach": "5",
+      "RotorEntityId": "",
+      "WeldedEntityId": "",
+      "SteerAngle": "0",
+      "Damping": "0.9",
+      "Strength": "3.40282347E+38",
+      "Propulsion": "true",
+      "Friction": "2.8",
+      "Power": "0",
+      "Height": "-0.32",
+      "MaxSteerAngle": "0.352239341",
+      "InvertSteer": "false",
+      "InvertPropulsion": "false",
+      "SpeedLimit": "360",
+      "PowerNew": "1",
+      "StrengthNew": "0.321900278",
+      "FrictionNew": "1",
+      "AirShockEnabled": "true",
+      "BrakingEnabled": "true",
+      "SteeringOverride": "0",
+      "PropulsionOverride": "0",
+      "IsParkingEnabled": "true"
+     }
+    },
+    {
+     "min": [
+      2,
+      5,
+      -10
+     ],
+     "orient": "Up/Right",
+     "fields": {
+      "SubtypeName": "OffroadSmallSuspension3x3",
+      "EntityId": "86359552670242631",
+      "BuiltBy": "144115188075855895",
+      "ShowOnHUD": "false",
+      "ShowInTerminal": "false",
+      "ShowInToolbarConfig": "true",
+      "ShowInInventory": "true",
+      "NumberInGrid": "14",
+      "Enabled": "true",
+      "TextPanelsNew": "",
+      "TopBlockId": "97173704197636538",
+      "ShareInertiaTensor": "false",
+      "SafetyDetach": "4.999837",
+      "RotorEntityId": "",
+      "WeldedEntityId": "",
+      "SteerAngle": "0",
+      "Steering": "false",
+      "Damping": "0.9",
+      "Strength": "3.40282347E+38",
+      "Propulsion": "true",
+      "Friction": "2.8",
+      "Power": "0",
+      "Height": "-0.32",
+      "MaxSteerAngle": "0.352239341",
+      "InvertSteer": "false",
+      "InvertPropulsion": "false",
+      "SpeedLimit": "360",
+      "PowerNew": "1",
+      "StrengthNew": "0.321900278",
+      "FrictionNew": "1",
+      "AirShockEnabled": "true",
+      "BrakingEnabled": "true",
+      "SteeringOverride": "0",
+      "PropulsionOverride": "0",
+      "IsParkingEnabled": "true"
+     }
+    },
+    {
+     "min": [
+      2,
+      6,
+      -13
+     ],
+     "orient": "Up/Right",
+     "fields": {
+      "SubtypeName": "OffroadSmallSuspension3x3mirrored",
+      "EntityId": "115300762408477595",
+      "BuiltBy": "144115188075855895",
+      "ShowOnHUD": "false",
+      "ShowInTerminal": "false",
+      "ShowInToolbarConfig": "true",
+      "ShowInInventory": "true",
+      "NumberInGrid": "8",
+      "Enabled": "true",
+      "TextPanelsNew": "",
+      "TopBlockId": "105683847007815394",
+      "ShareInertiaTensor": "false",
+      "SafetyDetach": "4.999837",
+      "RotorEntityId": "",
+      "WeldedEntityId": "",
+      "SteerAngle": "0",
+      "Steering": "false",
+      "Damping": "0.9",
+      "Strength": "3.40282347E+38",
+      "Propulsion": "true",
+      "Friction": "2.8",
+      "Power": "0",
+      "Height": "-0.32",
+      "MaxSteerAngle": "0.349066",
+      "InvertSteer": "false",
+      "InvertPropulsion": "false",
+      "SpeedLimit": "360",
+      "PowerNew": "1",
+      "StrengthNew": "0.321900278",
+      "FrictionNew": "1",
+      "AirShockEnabled": "true",
+      "BrakingEnabled": "true",
+      "SteeringOverride": "0",
+      "PropulsionOverride": "0",
+      "IsParkingEnabled": "true"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Small Grid 8784",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "PistonTop": 1
+   },
+   "wheels": []
+  },
+  {
+   "name": "Small Grid 2511",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "PistonTop": 1
+   },
+   "wheels": []
+  },
+  {
+   "name": "Small Grid 9801",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "PistonTop": 1
+   },
+   "wheels": []
+  },
+  {
+   "name": "Small Grid 5392",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "PistonTop": 1
+   },
+   "wheels": []
+  },
+  {
+   "name": "Small Grid 2431",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "Wheel": 1
+   },
+   "wheels": []
+  },
+  {
+   "name": "Small Grid 460",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "Wheel": 1
+   },
+   "wheels": []
+  },
+  {
+   "name": "Small Grid 2564",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "Wheel": 1
+   },
+   "wheels": []
+  },
+  {
+   "name": "Small Grid 6017",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "Wheel": 1
+   },
+   "wheels": []
+  },
+  {
+   "name": "Small Grid 5986",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "Wheel": 1
+   },
+   "wheels": []
+  },
+  {
+   "name": "Small Grid 4727",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "Wheel": 1
+   },
+   "wheels": []
+  },
+  {
+   "name": "Small Grid 8920",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "Wheel": 1
+   },
+   "wheels": []
+  },
+  {
+   "name": "Small Grid 7470",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "Wheel": 1
+   },
+   "wheels": []
+  },
+  {
+   "name": "Small Grid 1467",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "Wheel": 1
+   },
+   "wheels": []
+  },
+  {
+   "name": "Small Grid 7518",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "Wheel": 1
+   },
+   "wheels": []
+  },
+  {
+   "name": "Small Grid 2537",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "Wheel": 1
+   },
+   "wheels": []
+  },
+  {
+   "name": "Small Grid 124",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "Wheel": 1
+   },
+   "wheels": []
+  },
+  {
+   "name": "Subgrid",
+   "size": "Small",
+   "isStatic": "",
+   "blocks": 1,
+   "types": {
+    "MotorAdvancedRotor": 1
+   },
+   "wheels": []
+  }
+ ]
+}
