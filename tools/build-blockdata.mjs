@@ -7,6 +7,7 @@ import path from "node:path";
 import { DOMParser } from "@xmldom/xmldom";
 import JSZip from "jszip";
 import { modioGameId, modioBase, modioDownloadMod } from "./fetch-blueprint.mjs";
+import { carryOverGw } from "../optimizer/blockdata.mjs";
 const require = createRequire(import.meta.url);
 const GWP = require("../pricing.cjs");
 
@@ -102,6 +103,12 @@ async function main() {
     }
     out.mods.unshift(rec);
   }
+  // Keep the new Golden's Concrete and BRASS blocks until the server's mod list includes that mod.
+  try {
+    const prev = JSON.parse(fs.readFileSync(path.join(ROOT, "blockdata.json"), "utf8"));
+    const kept = carryOverGw(prev, out);
+    if (kept) console.log(`  kept ${kept} GW_ blocks from the previous blockdata.json (their mod isn't in the server's list yet)`);
+  } catch {}
   fs.writeFileSync(path.join(ROOT, "blockdata.json"), JSON.stringify(out));
   console.log(`Wrote ${Object.keys(out.blocks).length} blocks, ${Object.keys(out.compMass).length} components`);
 }

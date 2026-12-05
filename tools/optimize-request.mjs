@@ -19,6 +19,7 @@ export function parseOptions(raw) {
     armor: ["toHeavy", "toLight"].includes(o.armor) ? o.armor : undefined,
     targetKg: Number.isFinite(kg) && kg > 0 ? kg : undefined,
     concrete: ["concrete", "reinforced", "condensed"].includes(o.concrete) ? o.concrete : undefined,
+    convertOld: o.convertOld === true,
   };
 }
 

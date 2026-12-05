@@ -8,13 +8,19 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const n = (v) => Math.round(v).toLocaleString("en-US");
 const stripLinks = (s) => String(s ?? "").replace(/https?:\/\/\S+|www\.\S+|\S+@\S+/g, "").replace(/\.(io|com|net|org)\b/gi, "");
 
-export function publishName(original) {
-  const tail = " (Optimized)";
+const OTHER_PASSES = (stats) => Object.entries(stats?.perPass || {}).some(([k, p]) => k !== "convertOld" && (p.changed || p.added));
+const CONVERTED = (stats) => !!stats?.perPass?.convertOld?.changed;
+
+export function publishName(original, stats) {
+  const tail = CONVERTED(stats) ? (OTHER_PASSES(stats) ? " (Optimized, New Concrete)" : " (New Concrete)") : " (Optimized)";
   return original.name.slice(0, 50 - tail.length).trim() + tail;
 }
 
-export function summaryText(original, requester) {
-  const s = `Re-optimized copy of "${stripLinks(original.name)}" by ${stripLinks(original.author)}, requested by ${stripLinks(requester)} on the Golden's Wasteland Blueprint Optimizer. Not the original; all credit to the creator.`;
+export function summaryText(original, requester, stats) {
+  const convertedOnly = CONVERTED(stats) && !OTHER_PASSES(stats);
+  const s = convertedOnly
+    ? `Converted copy of "${stripLinks(original.name)}" by ${stripLinks(original.author)}, requested by ${stripLinks(requester)} on the Golden's Wasteland Blueprint Optimizer: old AQD concrete blocks changed to Golden's Concrete and BRASS. Not the original; all credit to the creator.`
+    : `Re-optimized copy of "${stripLinks(original.name)}" by ${stripLinks(original.author)}, requested by ${stripLinks(requester)} on the Golden's Wasteland Blueprint Optimizer. Not the original; all credit to the creator.`;
   return s.length <= 250 ? s : s.slice(0, 247) + "...";
 }
 
@@ -25,7 +31,8 @@ export function changeLines(stats) {
   else if (p.platforms?.added) out.push(`${n(p.platforms.replaced)} light armor blocks → ${n(p.platforms.added)} platforms/floor slabs`);
   if (p.combo?.added) out.push(`${n(p.combo.replaced)} blocks → ${n(p.combo.added)} Golden's 1x2 blocks`);
   if (p.armor?.changed) out.push(`${n(p.armor.changed)} armor blocks converted (light ↔ heavy)`);
-  if (p.concrete?.changed) out.push(`${n(p.concrete.changed)} armor blocks → ${CONCRETE_VARIANTS[p.concrete.variant]?.label || "concrete"} (AQD Concrete mod)`);
+  if (p.convertOld?.changed) out.push(`${n(p.convertOld.blocks)} old concrete blocks converted to Golden's Concrete and BRASS` + (p.convertOld.components ? ` (and ${n(p.convertOld.components)} concrete stacks in unfinished blocks)` : ""));
+  if (p.concrete?.changed) out.push(`${n(p.concrete.changed)} armor blocks → ${CONCRETE_VARIANTS[p.concrete.variant]?.label || "concrete"} (Golden's Concrete and BRASS)`);
   if (p.targetMass?.changed) out.push(`${n(p.targetMass.changed)} armor blocks converted to reach a target weight`);
   return out;
 }
@@ -33,12 +40,16 @@ export function changeLines(stats) {
 export function descriptionHtml(original, requester, stats) {
   const b = stats.before, a = stats.after;
   const changes = changeLines(stats).map((l) => `<li>${esc(l)}</li>`).join("") || "<li>No blocks changed.</li>";
+  const convertedOnly = CONVERTED(stats) && !OTHER_PASSES(stats);
   return [
-    `<p><b>Re-optimized copy.</b> This blueprint was re-optimized on the Golden's Wasteland Blueprint Optimizer at the request of <b>${esc(requester)}</b>. It is not the original.</p>`,
+    convertedOnly
+      ? `<p><b>Converted copy.</b> This blueprint was converted on the Golden's Wasteland Blueprint Optimizer at the request of <b>${esc(requester)}</b>. It is not the original.</p>`
+      : `<p><b>Re-optimized copy.</b> This blueprint was re-optimized on the Golden's Wasteland Blueprint Optimizer at the request of <b>${esc(requester)}</b>. It is not the original.</p>`,
     `<p><b>Original build:</b> <a href="${esc(original.url)}">${esc(original.name)}</a> by <b>${esc(original.author)}</b>. All credit for the design goes to them.</p>`,
     `<p><b>Changes:</b></p><ul>${changes}</ul>`,
     `<p>Blocks ${n(b.blocks)} → ${n(a.blocks)}, PCU ${n(b.pcu)} → ${n(a.pcu)}, mass ${n(b.mass)} kg → ${n(a.mass)} kg.</p>`,
-    stats.perPass?.concrete?.changed ? `<p><b>Concrete:</b> Concrete is for large grids only and works best on stations. It needs the AQD Concrete mod (Golden's take) to load; small grids were left as they were.</p>` : "",
+    CONVERTED(stats) ? `<p><b>Converted from the old AQD concrete IDs to Golden's Concrete and BRASS. Needs that mod.</b></p>` : "",
+    stats.perPass?.concrete?.changed ? `<p><b>Concrete:</b> Concrete is for large grids only and works best on stations. It needs the Golden's Concrete and BRASS mod to load; small grids were left as they were.</p>` : "",
     `<p><i>Disclaimer: automated conversion, use at your own risk. Check conveyors and subgrids before relying on it. Mode: ${stats.mode === "goldens" ? "Golden's mods" : "Vanilla"}.</i></p>`,
   ].filter(Boolean).join("\n");
 }
@@ -56,8 +67,8 @@ export async function publish({ xml, thumb, original, requester, stats, token, f
   if (!logo.ok) throw new Error(`Couldn't download the original picture (${logo.status})`);
   const f = new FormData();
   f.append("logo", new Blob([await logo.arrayBuffer()]), "logo.png");
-  f.append("name", publishName(original));
-  f.append("summary", summaryText(original, requester));
+  f.append("name", publishName(original, stats));
+  f.append("summary", summaryText(original, requester, stats));
   f.append("description", descriptionHtml(original, requester, stats));
   f.append("visible", "1");
   for (const t of original.tags || []) f.append("tags[]", t);
