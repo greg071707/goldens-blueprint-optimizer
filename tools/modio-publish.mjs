@@ -44,10 +44,10 @@ export function changeLines(stats) {
 }
 
 // How long a copy stays on mod.io (owner's rule, 2026-12-05): the player picks 1 hour (default)
-// up to never (0). Copies on a player's own account can only be timed while the publishing run is
+// up to never (0) on a slider; the stops are below and in index.html. Copies on a player's own account can only be timed while the publishing run is
 // still going (GitHub caps a run at 6 hours), because their sign-in is never stored: up to 3 hours.
 export const EXPIRE_MINUTES = 60;
-export const EXPIRE_CHOICES = [60, 180, 1440, 10080, 0];
+export const EXPIRE_CHOICES = [60, 120, 180, 360, 720, 1440, 2880, 4320, 10080, 20160, 43200, 0];
 export const PLAYER_MAX_MINUTES = 180;
 export const EXPIRY_MARK = "deleted automatically";
 const utc = (d) => new Date(d).toISOString().slice(0, 16).replace("T", " ") + " UTC";

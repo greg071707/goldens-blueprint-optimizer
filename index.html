@@ -41,7 +41,16 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1p
  </section>
 
  <section class="card">
-  <h2>2. What to optimize</h2>
+  <h2>2. How long the copy stays on mod.io</h2>
+  <label for="expire">Delete the copy after: <span id="expireLabel" class="good"></span></label>
+  <input id="expire" type="range" min="0" max="11" step="1" value="0" style="width:100%" aria-describedby="expireHelp">
+  <div class="muted" style="display:flex;justify-content:space-between;font-size:13px"><span>1 hour</span><span>Never</span></div>
+  <p id="expireHelp" class="warn"><b>Copies are temporary unless you pick Never.</b> When the time is up the copy is deleted from mod.io, wherever it was published. Subscribe and save your own copy of the blueprint in game before then. The optimizer, Golden's Wasteland and its staff aren't responsible for deleted copies or for how a converted build behaves; use it at your own risk.</p>
+  <p id="expireMine" class="muted" hidden>On your own mod.io account the timer can be up to 3 hours, or Never, because the site doesn't keep your sign-in.</p>
+ </section>
+
+ <section class="card">
+  <h2>3. What to optimize</h2>
   <div class="seg" role="radiogroup" aria-label="Method">
    <label><input type="radio" name="mode" value="vanilla" checked><span>Vanilla blocks</span></label>
    <label><input type="radio" name="mode" value="goldens"><span>Golden's mods</span></label>
@@ -74,19 +83,10 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1p
  </section>
 
  <section class="card" id="result" hidden>
-  <h2>3. Result</h2>
+  <h2>4. Result</h2>
   <div id="resBody"></div>
   <div id="pubBox" hidden>
    <p>Happy with it? Publishing puts an optimized copy on mod.io that credits the original creator, links the original build and names you as the one who asked for it.</p>
-   <label for="expire">Delete the copy from mod.io after</label>
-   <select id="expire">
-    <option value="60" selected>1 hour</option>
-    <option value="180">3 hours</option>
-    <option value="1440">1 day</option>
-    <option value="10080">1 week</option>
-    <option value="0">Never (keep it on mod.io)</option>
-   </select>
-   <p class="warn"><b>Copies are temporary unless you pick Never.</b> When the time is up the copy is deleted from mod.io, wherever it was published. Subscribe and save your own copy of the blueprint in game before then. The optimizer, Golden's Wasteland and its staff aren't responsible for deleted copies or for how a converted build behaves; use it at your own risk.</p>
    <div id="whereBox" hidden>
     <label>Where should the copy go?</label>
     <div class="seg" role="radiogroup" aria-label="Where to publish">
@@ -152,6 +152,7 @@ $("o_convold").addEventListener("change", () => {
   $("armor").value = ""; $("targetBox").hidden = true; $("concrete").value = ""; syncConcrete();
 });
 document.querySelectorAll("input[name=mode]").forEach((r) => r.addEventListener("change", syncMode)); syncMode();
+setTimeout(() => syncExpire());
 $("armor").addEventListener("change", () => ($("targetBox").hidden = $("armor").value !== "target"));
 
 function options() {
@@ -177,16 +178,27 @@ const relay = async (body) => (await relayRaw(body)).id;
 let account = null;
 try { account = JSON.parse(sessionStorage.getItem("gwo_account") || "null"); } catch {}
 if (account && account.expires && account.expires < Date.now() / 1000) account = null;
+// Delete timer: slider stops, in minutes (0 = never). Same list as EXPIRE_CHOICES in tools/modio-publish.mjs.
+const STOPS = [[60, "1 hour"], [120, "2 hours"], [180, "3 hours"], [360, "6 hours"], [720, "12 hours"], [1440, "1 day"], [2880, "2 days"], [4320, "3 days"], [10080, "1 week"], [20160, "2 weeks"], [43200, "30 days"], [0, "Never"]];
+const PLAYER_MAX = 180;
+const expireMinutes = () => STOPS[Number($("expire").value)][0];
+function syncExpire() {
+  const mine = !$("whereBox").hidden && document.querySelector("input[name=where]:checked").value === "mine";
+  const m = expireMinutes();
+  if (mine && m > PLAYER_MAX) $("expire").value = String(STOPS.findIndex((x) => x[0] === PLAYER_MAX));
+  $("expireLabel").textContent = STOPS[Number($("expire").value)][1];
+  $("expireMine").hidden = !mine;
+}
+$("expire").addEventListener("input", syncExpire);
 const where = () => ($("whereBox").hidden ? "bot" : document.querySelector("input[name=where]:checked").value);
 function syncWhere() {
   const mine = where() === "mine";
   $("mineBox").hidden = !mine;
   $("whereHelp").textContent = mine
-    ? "The copy is uploaded to your own mod.io account, under your name. You can edit, hide or delete it on mod.io yourself. The site doesn't keep your sign-in, so on your own account the timer can be up to 3 hours, or Never."
+    ? "The copy is uploaded to your own mod.io account, under your name. You can edit, hide or delete it on mod.io yourself. On your own account the delete timer (step 2) can be up to 3 hours, or Never."
     : "The copy is posted publicly by the Golden's Wasteland mod.io account. Anyone can find it and subscribe until it's deleted. No sign-in needed.";
   $("signedOut").hidden = !!account; $("signedIn").hidden = !account;
-  for (const o of $("expire").options) o.disabled = mine && Number(o.value) > 180;
-  if ($("expire").selectedOptions[0].disabled) $("expire").value = "180";
+  syncExpire();
   if (account) $("who").textContent = account.username || "your account";
 }
 document.querySelectorAll("input[name=where]").forEach((r) => r.addEventListener("change", syncWhere));
@@ -277,7 +289,7 @@ $("pub").addEventListener("click", async () => {
   const hidden = mine && $("o_hidden").checked;
   $("pub").disabled = true; busy($("pubMsg"), "Publishing…");
   try {
-    const body = { action: "publish", id: last.id, link: last.link, player: last.player, options: { ...last.options, expireMinutes: Number($("expire").value), ...(hidden ? { hidden: true } : {}) } };
+    const body = { action: "publish", id: last.id, link: last.link, player: last.player, options: { ...last.options, expireMinutes: expireMinutes(), ...(hidden ? { hidden: true } : {}) } };
     if (mine) body.account = account.account;
     const id = await relay(body);
     const j = await poll(id, ["published"], (s) => busy($("pubMsg"), s));
