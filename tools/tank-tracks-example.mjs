@@ -27,7 +27,7 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const DIR = { Forward: V(0, 0, -1), Backward: V(0, 0, 1), Left: V(-1, 0, 0), Right: V(1, 0, 0), Up: V(0, 1, 0), Down: V(0, -1, 0) };
 const dirName = (v) => Object.keys(DIR).find((k) => DIR[k].every((c, i) => c === Math.round(v[i])));
-const vec = (el) => V(Number(el.getAttribute("x")), Number(el.getAttribute("y")), Number(el.getAttribute("z")));
+const vec = (el) => (el ? V(Number(el.getAttribute("x") || 0), Number(el.getAttribute("y") || 0), Number(el.getAttribute("z") || 0)) : V(0, 0, 0));
 const orient = (b) => { const o = kid(b, "BlockOrientation"); return { f: DIR[o?.getAttribute("Forward") || "Forward"], u: DIR[o?.getAttribute("Up") || "Up"] }; };
 const rotate = (o, v) => { const r = cross(o.f, o.u); return add(add(mul(r, v[0]), mul(o.u, v[1])), mul(o.f, -v[2])); };
 
