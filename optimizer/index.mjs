@@ -1,6 +1,7 @@
 // optimize(xml, options, blockdata, rules) → {xml, stats}
 // options: {mode: "vanilla"|"goldens", conveyors, platforms, combo, armor: "toHeavy"|"toLight"|undefined, targetKg,
-//           concrete: "concrete"|"reinforced"|"condensed"|undefined (Golden's mode, large grids only)}
+//           concrete: "concrete"|"reinforced"|"condensed"|undefined (Golden's mode, large grids only),
+//           convertOld: true → first rewrite the old AQD concrete IDs to Golden's Concrete and BRASS (any mode)}
 import { parseBlueprint, serializeBlueprint } from "./blueprint.mjs";
 import { BlockData } from "./blockdata.mjs";
 import { armorPairs, convertArmor, massRange, fitMass } from "./passes/armor.mjs";
@@ -8,6 +9,7 @@ import { placePlatforms } from "./passes/platforms.mjs";
 import { mergeCombo } from "./passes/combo.mjs";
 import { mergeConveyors } from "./passes/conveyors.mjs";
 import { convertConcrete, concreteMap, concretePanelRule, CONCRETE_VARIANTS } from "./passes/concrete.mjs";
+import { convertOldConcrete } from "./convertOld.mjs";
 
 function totals(grids, data) {
   let blocks = 0, pcu = 0, mass = 0;
@@ -16,12 +18,38 @@ function totals(grids, data) {
 }
 const sumUp = (a, b) => ({ replaced: a.replaced + b.replaced, added: a.added + b.added });
 
+/** Warnings for the "convert old concrete" result (shown in the preview and kept in the stats). */
+function convertWarnings(c) {
+  const out = [];
+  if (!c.blocks && !c.components) out.push("No old concrete blocks found in this blueprint, so there is nothing to convert.");
+  if (c.unknown.length) {
+    const n = c.unknown.reduce((s, u) => s + u.count, 0);
+    const shown = c.unknown.slice(0, 5).map((u) => u.id).join(", ");
+    out.push(`${n} old-mod blocks (${c.unknown.length} kinds: ${shown}${c.unknown.length > 5 ? ", …" : ""}) weren't recognized and were left as they are. These blocks will be missing in game.`);
+  }
+  return out;
+}
+
 export function optimize(xml, opts, blockdata, rules) {
   const data = blockdata instanceof BlockData ? blockdata : new BlockData(blockdata);
   const goldens = opts.mode === "goldens";
+  // 0) old AQD concrete IDs → the new mod's IDs, before anything else, so the other passes see the new blocks.
+  //    Text-level, so with nothing else switched on the file comes back exactly as it was apart from the IDs.
+  let conv = null;
+  if (opts.convertOld) {
+    conv = convertOldConcrete(xml);
+    xml = conv.xml;
+  }
+  const others = (goldens && CONCRETE_VARIANTS[opts.concrete]) || opts.targetKg > 0 || opts.armor === "toHeavy" || opts.armor === "toLight" ||
+    opts.platforms || opts.conveyors || (goldens && opts.combo);
   const bp = parseBlueprint(xml);
   const grids = bp.grids;
-  const stats = { mode: goldens ? "goldens" : "vanilla", before: totals(grids, data), perPass: {}, warnings: [] };
+  // The result needs Golden's Concrete and BRASS, so it counts as a Golden's copy even if the other passes are vanilla.
+  const stats = { mode: goldens || conv ? "goldens" : "vanilla", before: totals(grids, data), perPass: {}, warnings: [] };
+  if (conv) {
+    stats.perPass.convertOld = { changed: conv.blocks + conv.components, blocks: conv.blocks, components: conv.components, byFamily: conv.byFamily, unknown: conv.unknown };
+    stats.warnings.push(...convertWarnings(conv));
+  }
   const pairs = armorPairs(data, goldens ? rules.goldensArmorPairs || {} : {});
   stats.massRange = massRange(grids, data, pairs);
 
@@ -51,5 +79,6 @@ export function optimize(xml, opts, blockdata, rules) {
   if (opts.conveyors) stats.perPass.conveyors = grids.reduce((s, g) => sumUp(s, mergeConveyors(g, data, rules)), { replaced: 0, added: 0 });
 
   stats.after = totals(grids, data);
-  return { xml: serializeBlueprint(bp), stats };
+  // Only converting: hand back the converted text itself, not a re-serialized copy.
+  return { xml: conv && !others ? xml : serializeBlueprint(bp), stats };
 }

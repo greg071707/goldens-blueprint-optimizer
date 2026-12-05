@@ -23,3 +23,22 @@ export class BlockData {
     return this.blocks[id]?.pcu || 0;
   }
 }
+
+/**
+ * Keeps the Golden's Concrete and BRASS blocks (GW_ IDs) when blockdata.json is rebuilt from a server
+ * mod list that doesn't include that mod yet. Copies GW_ blocks and components from `prev` that `next`
+ * lacks. Blocks that `next` does have always win. Returns how many blocks were carried over.
+ */
+export function carryOverGw(prev, next) {
+  let n = 0;
+  next.blocks = next.blocks || {};
+  next.compMass = next.compMass || {};
+  for (const [id, b] of Object.entries(prev?.blocks || {})) {
+    if ((id.split("/")[1] || "").startsWith("GW_") && !(id in next.blocks)) {
+      next.blocks[id] = b;
+      n++;
+    }
+  }
+  for (const [c, m] of Object.entries(prev?.compMass || {})) if (c.startsWith("GW_") && !(c in next.compMass)) next.compMass[c] = m;
+  return n;
+}
