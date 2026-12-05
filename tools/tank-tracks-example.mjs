@@ -125,7 +125,7 @@ export function build(xml) {
     if (there === true) { skipped++; continue; }
     if (there) {
       // armour plates (e.g. fenders) in the track's path make way for the track; anything else stays
-      if (typeOf(there) === "CubeBlock" && /Armor/i.test(txt(there, "SubtypeName")) && !txt(there, "EntityId")) {
+      if (typeOf(there) === "CubeBlock" && /Armor/i.test(txt(there, "SubtypeName"))) {
         const prev = there.previousSibling;
         if (prev && prev.nodeType === 3) cubes.removeChild(prev);
         cubes.removeChild(there);
