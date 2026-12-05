@@ -118,3 +118,8 @@
  "skipped": 2,
  "links": 54
 }
+Published {
+  id: 6575048,
+  url: 'https://mod.io/g/spaceengineers/m/goldens-wasteland-tank-template-gw-tank-tracks',
+  dependency: 'mod.io refused /games/264/mods/6575048/dependencies: 415 Incorrect Content-Type header in request, must be application/x-www-form-urlencoded {}'
+}
