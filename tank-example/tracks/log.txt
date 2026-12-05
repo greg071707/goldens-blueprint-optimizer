@@ -1,4 +1,119 @@
-TypeError: Cannot read properties of undefined (reading 'getAttribute')
-    at vec (file:///home/runner/work/goldens-blueprint-optimizer/goldens-blueprint-optimizer/tools/tank-tracks-example.mjs:30:33)
-    at build (file:///home/runner/work/goldens-blueprint-optimizer/goldens-blueprint-optimizer/tools/tank-tracks-example.mjs:80:17)
-    at main (file:///home/runner/work/goldens-blueprint-optimizer/goldens-blueprint-optimizer/tools/tank-tracks-example.mjs:181:27)
+{
+ "seat": {
+  "forward": "Backward",
+  "up": "Up"
+ },
+ "swaps": [
+  {
+   "from": "OffroadSmallSuspension3x3",
+   "to": "GWTrackRoadwheelSmall3x3",
+   "wheelFrom": "OffroadSmallRealWheel",
+   "wheelTo": "GWTrackRoadwheelWheelSmall3x3",
+   "F": -7.01,
+   "U": 4.41,
+   "L": -4.75
+  },
+  {
+   "from": "OffroadSmallSuspension3x3",
+   "to": "GWTrackRoadwheelSmall3x3",
+   "wheelFrom": "OffroadSmallRealWheel",
+   "wheelTo": "GWTrackRoadwheelWheelSmall3x3",
+   "F": -4,
+   "U": 4.4,
+   "L": -4.75
+  },
+  {
+   "from": "OffroadSmallSuspension3x3",
+   "to": "GWTrackRoadwheelSmall3x3",
+   "wheelFrom": "OffroadSmallRealWheel",
+   "wheelTo": "GWTrackRoadwheelWheelSmall3x3",
+   "F": -0.99,
+   "U": 4.39,
+   "L": -4.75
+  },
+  {
+   "from": "OffroadSmallSuspension3x3",
+   "to": "GWTrackIdlerSmall3x3",
+   "wheelFrom": "OffroadSmallRealWheel",
+   "wheelTo": "GWTrackIdlerWheelSmall3x3",
+   "F": 2,
+   "U": 4.38,
+   "L": -4.75
+  },
+  {
+   "from": "OffroadSmallSuspension3x3",
+   "to": "GWTrackRoadwheelSmall3x3",
+   "wheelFrom": "OffroadSmallRealWheel",
+   "wheelTo": "GWTrackRoadwheelWheelSmall3x3",
+   "F": -10,
+   "U": 4.42,
+   "L": -4.75
+  },
+  {
+   "from": "OffroadSmallSuspension3x3mirrored",
+   "to": "GWTrackSprocketSmall3x3Left",
+   "wheelFrom": "OffroadSmallRealWheelmirrored",
+   "wheelTo": "GWTrackSprocketWheelSmall3x3Left",
+   "F": -13,
+   "U": 5.36,
+   "L": -4.75
+  },
+  {
+   "from": "OffroadSmallSuspension3x3",
+   "to": "GWTrackSprocketSmall3x3",
+   "wheelFrom": "OffroadSmallRealWheel",
+   "wheelTo": "GWTrackSprocketWheelSmall3x3",
+   "F": -13,
+   "U": 5.36,
+   "L": 4.75
+  },
+  {
+   "from": "OffroadSmallSuspension3x3mirrored",
+   "to": "GWTrackRoadwheelSmall3x3Left",
+   "wheelFrom": "OffroadSmallRealWheelmirrored",
+   "wheelTo": "GWTrackRoadwheelWheelSmall3x3Left",
+   "F": -10,
+   "U": 4.43,
+   "L": 4.75
+  },
+  {
+   "from": "OffroadSmallSuspension3x3mirrored",
+   "to": "GWTrackRoadwheelSmall3x3Left",
+   "wheelFrom": "OffroadSmallRealWheelmirrored",
+   "wheelTo": "GWTrackRoadwheelWheelSmall3x3Left",
+   "F": -7,
+   "U": 4.4,
+   "L": 4.75
+  },
+  {
+   "from": "OffroadSmallSuspension3x3mirrored",
+   "to": "GWTrackRoadwheelSmall3x3Left",
+   "wheelFrom": "OffroadSmallRealWheelmirrored",
+   "wheelTo": "GWTrackRoadwheelWheelSmall3x3Left",
+   "F": -4,
+   "U": 4.4,
+   "L": 4.75
+  },
+  {
+   "from": "OffroadSmallSuspension3x3mirrored",
+   "to": "GWTrackRoadwheelSmall3x3Left",
+   "wheelFrom": "OffroadSmallRealWheelmirrored",
+   "wheelTo": "GWTrackRoadwheelWheelSmall3x3Left",
+   "F": -1,
+   "U": 4.39,
+   "L": 4.75
+  },
+  {
+   "from": "OffroadSmallSuspension3x3mirrored",
+   "to": "GWTrackIdlerSmall3x3Left",
+   "wheelFrom": "OffroadSmallRealWheelmirrored",
+   "wheelTo": "GWTrackIdlerWheelSmall3x3Left",
+   "F": 2,
+   "U": 4.38,
+   "L": 4.75
+  }
+ ],
+ "placed": 8,
+ "skipped": 52,
+ "links": 8
+}
