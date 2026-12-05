@@ -1,0 +1,40 @@
+name: GwTracks tank example
+
+on:
+  push:
+    branches: [tank-example]
+    paths:
+      - 'tank-example/request.json'
+      - 'tools/tank-example.mjs'
+      - '.github/workflows/tank-example.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODIO_API_KEY: ${{ secrets.MODIO_API_KEY }}
+      MODIO_WRITE_TOKEN: ${{ secrets.MODIO_WRITE_TOKEN }}
+      MODIO_API_BASE: https://g-264.modapi.io/v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - name: Run
+        run: |
+          export LINK=$(node -e "console.log(require('./tank-example/request.json').link)")
+          export STEP=$(node -e "console.log(require('./tank-example/request.json').step)")
+          node tools/tank-example.mjs
+      - name: Save report
+        if: always()
+        run: |
+          git config user.name "optimizer-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tank-example/
+          git commit -m "Tank example report [skip ci]" || exit 0
+          git push -q
