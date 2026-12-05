@@ -1,12 +1,12 @@
-// Golden's mode, large grids only: armor → AQD Concrete (3 variants), shape for shape.
-// Basic shapes: vanilla light/heavy armor → AQD_LG_<variant>_<shape>.
-// Ramps/extenders: AQD_BR_Light_/Heavy_/HeavyArmor_<shape> → AQD_BR_<variant>_<shape>.
+// Golden's mode, large grids only: armor → Golden's Concrete and BRASS (3 variants), shape for shape.
+// Basic shapes: vanilla light/heavy armor → GW_LG_<variant>_<shape>.
+// Ramps/extenders: GW_BR_Light_/Heavy_/HeavyArmor_<shape> → GW_BR_<variant>_<shape>.
 // Shapes concrete doesn't have are left alone.
 
 export const CONCRETE_VARIANTS = {
-  concrete: { label: "Concrete", lg: "AQD_LG_Concrete_", br: "AQD_BR_Concrete_" },
-  reinforced: { label: "Reinforced Concrete", lg: "AQD_LG_ReinforcedConcrete_", br: "AQD_BR_Reinforced_" },
-  condensed: { label: "Condensed Reinforced Concrete", lg: "AQD_LG_Condensed_ReinforcedConcrete_", br: "AQD_BR_Condensed_" },
+  concrete: { label: "Concrete", lg: "GW_LG_Concrete_", br: "GW_BR_Concrete_" },
+  reinforced: { label: "Reinforced Concrete", lg: "GW_LG_ReinforcedConcrete_", br: "GW_BR_Reinforced_" },
+  condensed: { label: "Condensed Reinforced Concrete", lg: "GW_LG_Condensed_ReinforcedConcrete_", br: "GW_BR_Condensed_" },
 };
 
 // concrete shape ← vanilla light and heavy armor subtypes
@@ -18,7 +18,7 @@ const SHAPES = {
   Half_Block: ["LargeHalfArmorBlock", "LargeHeavyHalfArmorBlock"],
   Half_Block_Slope: ["LargeHalfSlopeArmorBlock", "LargeHeavyHalfSlopeArmorBlock"],
 };
-const BR_FROM = ["AQD_BR_Light_", "AQD_BR_Heavy_", "AQD_BR_HeavyArmor_"];
+const BR_FROM = ["GW_BR_Light_", "GW_BR_Heavy_", "GW_BR_HeavyArmor_"];
 
 /** {fromId: toId} for one variant; only pairs where both blocks exist and are the same size. */
 export function concreteMap(data, variant) {
@@ -31,7 +31,7 @@ export function concreteMap(data, variant) {
   for (const [shape, sources] of Object.entries(SHAPES)) for (const s of sources) add(`CubeBlock/${s}`, `CubeBlock/${v.lg}${shape}`);
   for (const id of Object.keys(data.blocks)) {
     const sub = id.split("/")[1] || "";
-    const pre = BR_FROM.find((p) => sub.startsWith(p) && !(p === "AQD_BR_Heavy_" && sub.startsWith("AQD_BR_HeavyArmor_")));
+    const pre = BR_FROM.find((p) => sub.startsWith(p) && !(p === "GW_BR_Heavy_" && sub.startsWith("GW_BR_HeavyArmor_")));
     if (pre) add(id, `CubeBlock/${v.br}${sub.slice(pre.length)}`);
   }
   return map;
