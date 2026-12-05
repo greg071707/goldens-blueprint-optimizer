@@ -113,16 +113,33 @@
    "L": 4.75
   }
  ],
- "placed": 8,
- "skipped": 52,
+ "placed": 24,
+ "replaced": 20,
+ "skipped": 32,
  "links": [
-  "straight 5,3,4 Up/Forward",
-  "straight 5,3,-15 Up/Backward",
+  "straight 5,8,-14 Backward/Down",
+  "straight 5,8,-13 Backward/Down",
+  "straight 5,8,2 Backward/Down",
+  "straight 5,8,3 Backward/Down",
   "straight 5,4,4 Up/Forward",
   "straight 5,4,-15 Up/Backward",
-  "straight -5,3,4 Up/Forward",
-  "straight -5,3,-15 Up/Backward",
+  "straight 5,5,4 Up/Forward",
+  "straight 5,5,-15 Up/Backward",
+  "straight 5,6,4 Up/Forward",
+  "straight 5,7,-15 Up/Backward",
+  "curve 5,8,4 Forward/Down",
+  "curve 5,8,-15 Backward/Down",
+  "straight -5,8,-14 Backward/Down",
+  "straight -5,8,-13 Backward/Down",
+  "straight -5,8,2 Backward/Down",
+  "straight -5,8,3 Backward/Down",
   "straight -5,4,4 Up/Forward",
-  "straight -5,4,-15 Up/Backward"
+  "straight -5,4,-15 Up/Backward",
+  "straight -5,5,4 Up/Forward",
+  "straight -5,5,-15 Up/Backward",
+  "straight -5,6,4 Up/Forward",
+  "straight -5,7,-15 Up/Backward",
+  "curve -5,8,4 Forward/Down",
+  "curve -5,8,-15 Backward/Down"
  ]
 }

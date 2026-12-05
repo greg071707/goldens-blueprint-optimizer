@@ -113,7 +113,8 @@
    "L": 4.75
   }
  ],
- "placed": 8,
- "skipped": 52,
- "links": 8
+ "placed": 24,
+ "replaced": 20,
+ "skipped": 32,
+ "links": 24
 }
