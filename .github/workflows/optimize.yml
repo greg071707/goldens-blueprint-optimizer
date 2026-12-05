@@ -20,6 +20,9 @@ on:
       request_id:
         description: "Request number (set by the website; leave blank)"
         required: false
+      account:
+        description: "Sealed mod.io sign-in of the player (set by the relay; leave blank to publish from the bot account)"
+        required: false
 
 permissions:
   contents: write
@@ -30,10 +33,12 @@ concurrency:
 jobs:
   optimize:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 220
     env:
       MODIO_API_KEY: ${{ secrets.MODIO_API_KEY }}
       MODIO_WRITE_TOKEN: ${{ secrets.MODIO_WRITE_TOKEN }}
+      TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
+      ACCOUNT: ${{ inputs.account }}
       MODIO_API_BASE: https://g-264.modapi.io/v1
       LINK: ${{ inputs.link }}
       PLAYER: ${{ inputs.player }}
@@ -55,4 +60,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add optimize/
           git commit -m "Optimizer request $REQUEST_ID" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+      - name: Delete a copy on the player's own account when its time is up
+        if: always() && inputs.publish
+        run: node tools/expire.mjs
+      - name: Save deletion
+        if: always() && inputs.publish
+        run: |
+          git add optimize/
+          git commit -m "Optimizer request $REQUEST_ID deleted from mod.io" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

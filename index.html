@@ -78,6 +78,40 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1p
   <div id="resBody"></div>
   <div id="pubBox" hidden>
    <p>Happy with it? Publishing puts an optimized copy on mod.io that credits the original creator, links the original build and names you as the one who asked for it.</p>
+   <label for="expire">Delete the copy from mod.io after</label>
+   <select id="expire">
+    <option value="60" selected>1 hour</option>
+    <option value="180">3 hours</option>
+    <option value="1440">1 day</option>
+    <option value="10080">1 week</option>
+    <option value="0">Never (keep it on mod.io)</option>
+   </select>
+   <p class="warn"><b>Copies are temporary unless you pick Never.</b> When the time is up the copy is deleted from mod.io, wherever it was published. Subscribe and save your own copy of the blueprint in game before then. The optimizer, Golden's Wasteland and its staff aren't responsible for deleted copies or for how a converted build behaves; use it at your own risk.</p>
+   <div id="whereBox" hidden>
+    <label>Where should the copy go?</label>
+    <div class="seg" role="radiogroup" aria-label="Where to publish">
+     <label><input type="radio" name="where" value="bot" checked><span>Golden's Wasteland account</span></label>
+     <label><input type="radio" name="where" value="mine"><span>My own mod.io account</span></label>
+    </div>
+    <p class="muted" id="whereHelp"></p>
+    <div id="mineBox" hidden>
+     <div id="signedOut">
+      <label for="email">Your mod.io account email</label>
+      <input id="email" type="email" autocomplete="email" placeholder="The email you sign in to mod.io with">
+      <p style="margin:8px 0 0"><button class="btn alt" id="sendCode" type="button">Email me a code</button> <span id="codeMsg"></span></p>
+      <div id="codeBox" hidden>
+       <label for="code">Code from the mod.io email</label>
+       <input id="code" type="text" inputmode="text" autocomplete="one-time-code" maxlength="5" placeholder="5 characters">
+       <p style="margin:8px 0 0"><button class="btn alt" id="signIn" type="button">Sign in</button> <span id="signMsg"></span></p>
+      </div>
+      <p class="muted" style="font-size:14px">mod.io emails you a one-time code; there's no password. Your sign-in is locked by the optimizer's relay before it reaches this page, kept only in this browser tab, and used only to upload this copy. Sign out any time.</p>
+     </div>
+     <div id="signedIn" hidden>
+      <p>Signed in to mod.io as <b id="who"></b>. <a href="#" id="signOut">Sign out</a></p>
+     </div>
+     <div class="opt"><input type="checkbox" id="o_hidden"><label for="o_hidden" style="margin:0">Keep it hidden on mod.io<small>Only you can see it on mod.io. mod.io doesn't let anyone subscribe to a hidden item, you included, so to load it in game you have to switch it to Public on mod.io (edit the item, then Visibility) before it's deleted.</small></label></div>
+    </div>
+   </div>
    <p><button class="btn alt" id="pub">Publish to mod.io</button> <span id="pubMsg"></span></p>
   </div>
  </section>
@@ -89,7 +123,11 @@ const t = (kg) => (kg / 1000).toLocaleString(undefined, { maximumFractionDigits:
 let cfg = { relayUrl: "", relayNeedsPass: false }, last = null;
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 
-fetch("config.json?" + Date.now()).then((r) => r.json()).then((c) => { cfg = c; $("off").hidden = /^https:\/\//.test(cfg.relayUrl); $("passBox").hidden = !cfg.relayNeedsPass; }).catch(() => ($("off").hidden = false));
+fetch("config.json?" + Date.now()).then((r) => r.json()).then((c) => {
+  cfg = c; $("off").hidden = /^https:\/\//.test(cfg.relayUrl); $("passBox").hidden = !cfg.relayNeedsPass;
+  // "My own mod.io account" only shows once the relay has its sign-in secrets.
+  if (/^https:\/\//.test(cfg.relayUrl)) fetch(cfg.relayUrl).then((r) => r.json()).then((j) => { $("whereBox").hidden = !j.accounts; syncWhere(); }).catch(() => {});
+}).catch(() => ($("off").hidden = false));
 try { $("player").value = localStorage.getItem("gwo_player") || ""; } catch {}
 
 const mode = () => document.querySelector("input[name=mode]:checked").value;
@@ -125,12 +163,61 @@ function options() {
   return o;
 }
 
-async function relay(body) {
+async function relayRaw(body) {
   const r = await fetch(cfg.relayUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, password: $("pass").value }) });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || "Couldn't reach the optimizer.");
-  return j.id;
+  if (!r.ok) { const e = new Error(j.error || "Couldn't reach the optimizer."); e.signIn = !!j.signIn; throw e; }
+  return j;
 }
+const relay = async (body) => (await relayRaw(body)).id;
+
+// ---- Publish to my own mod.io account ----
+// The relay hands back the player's mod.io sign-in already locked (sealed); this page never sees the
+// real token. It lives in sessionStorage, so it's gone when the tab closes.
+let account = null;
+try { account = JSON.parse(sessionStorage.getItem("gwo_account") || "null"); } catch {}
+if (account && account.expires && account.expires < Date.now() / 1000) account = null;
+const where = () => ($("whereBox").hidden ? "bot" : document.querySelector("input[name=where]:checked").value);
+function syncWhere() {
+  const mine = where() === "mine";
+  $("mineBox").hidden = !mine;
+  $("whereHelp").textContent = mine
+    ? "The copy is uploaded to your own mod.io account, under your name. You can edit, hide or delete it on mod.io yourself. The site doesn't keep your sign-in, so on your own account the timer can be up to 3 hours, or Never."
+    : "The copy is posted publicly by the Golden's Wasteland mod.io account. Anyone can find it and subscribe until it's deleted. No sign-in needed.";
+  $("signedOut").hidden = !!account; $("signedIn").hidden = !account;
+  for (const o of $("expire").options) o.disabled = mine && Number(o.value) > 180;
+  if ($("expire").selectedOptions[0].disabled) $("expire").value = "180";
+  if (account) $("who").textContent = account.username || "your account";
+}
+document.querySelectorAll("input[name=where]").forEach((r) => r.addEventListener("change", syncWhere));
+function setAccount(a) {
+  account = a;
+  try { a ? sessionStorage.setItem("gwo_account", JSON.stringify(a)) : sessionStorage.removeItem("gwo_account"); } catch {}
+  syncWhere();
+}
+$("sendCode").addEventListener("click", async () => {
+  const email = $("email").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return $("codeMsg").replaceChildren(el("span", "Type your mod.io email.", "err"));
+  $("sendCode").disabled = true; busy($("codeMsg"), "Asking mod.io…");
+  try {
+    await relayRaw({ action: "login-email", email });
+    $("codeMsg").replaceChildren(el("span", "Sent. Check your email (and spam) for a code from mod.io.", "good"));
+    $("codeBox").hidden = false; $("code").focus();
+  } catch (e) { $("codeMsg").replaceChildren(el("span", e.message, "err")); }
+  $("sendCode").disabled = false;
+});
+$("signIn").addEventListener("click", async () => {
+  const code = $("code").value.trim();
+  if (!/^[A-Za-z0-9]{5}$/.test(code)) return $("signMsg").replaceChildren(el("span", "Type the 5-character code.", "err"));
+  $("signIn").disabled = true; busy($("signMsg"), "Signing in…");
+  try {
+    const j = await relayRaw({ action: "login-code", code });
+    setAccount({ account: j.account, username: j.username, expires: j.expires });
+    $("code").value = ""; $("codeBox").hidden = true; $("signMsg").textContent = ""; $("codeMsg").textContent = "";
+  } catch (e) { $("signMsg").replaceChildren(el("span", e.message, "err")); }
+  $("signIn").disabled = false;
+});
+$("signOut").addEventListener("click", (ev) => { ev.preventDefault(); setAccount(null); });
 async function poll(id, want, show) {
   for (let i = 0; i < 60; i++) {
     await new Promise((r) => setTimeout(r, i ? 10000 : 25000));
@@ -185,14 +272,26 @@ function showResult(j) {
 
 $("pub").addEventListener("click", async () => {
   if (!last) return;
+  const mine = where() === "mine";
+  if (mine && !account) return $("pubMsg").replaceChildren(el("span", "Sign in to mod.io above first, or pick the Golden's Wasteland account.", "err"));
+  const hidden = mine && $("o_hidden").checked;
   $("pub").disabled = true; busy($("pubMsg"), "Publishing…");
   try {
-    const id = await relay({ action: "publish", id: last.id, link: last.link, player: last.player, options: last.options });
+    const body = { action: "publish", id: last.id, link: last.link, player: last.player, options: { ...last.options, expireMinutes: Number($("expire").value), ...(hidden ? { hidden: true } : {}) } };
+    if (mine) body.account = account.account;
+    const id = await relay(body);
     const j = await poll(id, ["published"], (s) => busy($("pubMsg"), s));
     if (j.status === "failed") throw new Error(j.error || "Publishing failed.");
     const a = el("a", "Open it on mod.io"); a.href = j.url; a.target = "_blank"; a.rel = "noopener";
-    $("pubMsg").replaceChildren(el("span", "Published! ", "good"), a, el("span", " — subscribe to it there, then find it in your blueprints in game.", "muted"));
-  } catch (e) { $("pubMsg").replaceChildren(el("span", e.message, "err")); $("pub").disabled = false; }
+    const after = j.hidden
+      ? " — it's hidden, so only you can see it. Switch it to Public on mod.io when you want to subscribe and load it in game."
+      : " — subscribe to it there, then find it in your blueprints in game.";
+    const until = j.expiresAt ? ` It will be deleted from mod.io ${new Date(j.expiresAt).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" })}.` : " It stays on mod.io until someone deletes it.";
+    $("pubMsg").replaceChildren(el("span", mine ? "Published to your mod.io account! " : "Published! ", "good"), a, el("span", after + until, "muted"));
+  } catch (e) {
+    if (e.signIn) setAccount(null);
+    $("pubMsg").replaceChildren(el("span", e.message, "err")); $("pub").disabled = false;
+  }
 });
 </script>
 </body>

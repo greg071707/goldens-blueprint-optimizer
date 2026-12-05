@@ -43,7 +43,21 @@ export function changeLines(stats) {
   return out;
 }
 
-export function descriptionHtml(original, requester, stats) {
+// How long a copy stays on mod.io (owner's rule, 2026-12-05): the player picks 1 hour (default)
+// up to never (0). Copies on a player's own account can only be timed while the publishing run is
+// still going (GitHub caps a run at 6 hours), because their sign-in is never stored: up to 3 hours.
+export const EXPIRE_MINUTES = 60;
+export const EXPIRE_CHOICES = [60, 180, 1440, 10080, 0];
+export const PLAYER_MAX_MINUTES = 180;
+export const EXPIRY_MARK = "deleted automatically";
+const utc = (d) => new Date(d).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+/** The delete time written in a copy's description, as a Date, or null. Used by the bot-account sweep. */
+export function expiryFromDescription(text) {
+  const m = /deleted automatically at (\d{4}-\d\d-\d\d \d\d:\d\d) UTC/.exec(String(text || ""));
+  return m ? new Date(m[1].replace(" ", "T") + ":00Z") : null;
+}
+
+export function descriptionHtml(original, requester, stats, expiresAt) {
   const b = stats.before, a = stats.after;
   const changes = changeLines(stats).map((l) => `<li>${esc(l)}</li>`).join("") || "<li>No blocks changed.</li>";
   const convertedOnly = CONVERTED(stats) && !OTHER_PASSES(stats);
@@ -57,6 +71,7 @@ export function descriptionHtml(original, requester, stats) {
     CONVERTED(stats) ? `<p><b>Converted from the old AQD concrete IDs to ${MOD_NAME} (mod.io ${MOD_ID}). Needs that mod.</b></p>` : "",
     stats.perPass?.brass?.added ? `<p><b>BRASS shapes:</b> uses Block Extenders and Thick panels from ${MOD_NAME} (mod.io ${MOD_ID}). Needs that mod to load.</p>` : "",
     stats.perPass?.concrete?.changed ? `<p><b>Concrete:</b> Concrete is for large grids only and works best on stations. It needs ${MOD_NAME} (mod.io ${MOD_ID}) to load; small grids were left as they were.</p>` : "",
+    expiresAt ? `<p><b>Temporary copy: this item is ${EXPIRY_MARK} at ${utc(expiresAt)}.</b> Subscribe and save your own copy of the blueprint in game before then.</p>` : "",
     `<p><i>Disclaimer: automated conversion, use at your own risk. Check conveyors and subgrids before relying on it. Mode: ${stats.mode === "goldens" ? "Golden's mods" : "Vanilla"}.</i></p>`,
   ].filter(Boolean).join("\n");
 }
@@ -68,18 +83,20 @@ async function call(fetchImpl, url, token, form) {
   return body;
 }
 
-/** original: {name, author, url, tags[], logoUrl}. Returns the new mod's URL. */
-export async function publish({ xml, thumb, original, requester, stats, token, fetchImpl = fetch }) {
+/** original: {name, author, url, tags[], logoUrl}. Returns the new mod's URL.
+ *  onCreated(mod) runs as soon as the mod.io item exists, so it can be deleted later even if the file upload fails. */
+export async function publish({ xml, thumb, original, requester, stats, token, visible = true, expiresAt, onCreated, fetchImpl = fetch }) {
   const logo = await fetchImpl(original.logoUrl);
   if (!logo.ok) throw new Error(`Couldn't download the original picture (${logo.status})`);
   const f = new FormData();
   f.append("logo", new Blob([await logo.arrayBuffer()]), "logo.png");
   f.append("name", publishName(original, stats));
   f.append("summary", summaryText(original, requester, stats));
-  f.append("description", descriptionHtml(original, requester, stats));
-  f.append("visible", "1");
+  f.append("description", descriptionHtml(original, requester, stats, expiresAt));
+  f.append("visible", visible ? "1" : "0");
   for (const t of original.tags || []) f.append("tags[]", t);
   const mod = await call(fetchImpl, `${BASE}/games/${GAME}/mods`, token, f);
+  if (onCreated) onCreated(mod);
 
   const zip = new JSZip();
   zip.file("bp.sbc", xml);
@@ -90,4 +107,12 @@ export async function publish({ xml, thumb, original, requester, stats, token, f
   g.append("active", "true");
   await call(fetchImpl, `${BASE}/games/${GAME}/mods/${mod.id}/files`, token, g);
   return mod.profile_url;
+}
+
+/** Deletes a published copy. mod.io answers 204; an item that's already gone counts as done. */
+export async function deleteMod({ id, token, fetchImpl = fetch }) {
+  const r = await fetchImpl(`${BASE}/games/${GAME}/mods/${id}`, { method: "DELETE", headers: { Accept: "application/json", Authorization: `Bearer ${token}` } });
+  if (r.ok || r.status === 404) return true;
+  const body = await r.json().catch(() => ({}));
+  throw new Error(`mod.io refused to delete ${id}: ${r.status} ${body?.error?.message || ""}`);
 }

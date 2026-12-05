@@ -94,3 +94,9 @@ A throwaway test: with the bot account's write token, publish one small blueprin
 - **The summary field may not contain URLs or emails** (422). The original link goes in the description only.
 - **mod.io rejects a file identical to one already on another item** ("A file cannot be uploaded to multiple Items"). Optimized builds are always different files, so this only matters for testing; an unchanged copy can't be published.
 - Still to test: attach a real optimized file and confirm a console account can subscribe and load it.
+
+## Update 2026-12-05: own-account publishing and delete timer (owner's request)
+- Players can publish to **their own mod.io account** instead of the bot. Sign-in is mod.io's email code (`/oauth/emailrequest` + `/oauth/emailexchange` with the bot's API key, through the relay). "Sign in with mod.io" OAuth needs a game the studio owns, so it isn't available here. The relay seals the player's token with `TOKEN_KEY` before returning it; the page keeps only the sealed text in sessionStorage, and the workflow input carries only the sealed text.
+- **Private sharing limit:** mod.io refuses subscriptions to hidden items (error 15001), even for the owner, so a hidden copy can't be loaded in game until it's made public.
+- **Delete timer** (owner: "adjustable from 1 hr to infinite"): 1h default, 3h, 1 day, 1 week, never. Bot copies: `sweep.yml` deletes by the time written in the description. Own-account copies: the publishing run waits and deletes (sign-in never stored), so max 3h or never.
+- Untested: whether a subscribed blueprint stays in the game after its mod.io item is deleted. The page tells players to save their own copy in game.

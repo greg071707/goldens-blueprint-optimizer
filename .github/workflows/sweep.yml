@@ -1,0 +1,25 @@
+name: Delete expired copies
+
+# Deletes bot-account copies whose time is up (time is in each copy's description). Every 15 minutes.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MODIO_WRITE_TOKEN: ${{ secrets.MODIO_WRITE_TOKEN }}
+      MODIO_API_BASE: https://g-264.modapi.io/v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: node tools/sweep-expired.mjs
