@@ -25,7 +25,7 @@ export class BlockData {
 }
 
 /**
- * Keeps the Golden's Concrete and BRASS blocks (GW_ IDs) when blockdata.json is rebuilt from a server
+ * Keeps the Golden's Building Blocks Mod (6572679) blocks (GW_ IDs) when blockdata.json is rebuilt from a server
  * mod list that doesn't include that mod yet. Copies GW_ blocks and components from `prev` that `next`
  * lacks. Blocks that `next` does have always win. Returns how many blocks were carried over.
  */

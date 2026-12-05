@@ -1,7 +1,8 @@
 // optimize(xml, options, blockdata, rules) → {xml, stats}
 // options: {mode: "vanilla"|"goldens", conveyors, platforms, combo, armor: "toHeavy"|"toLight"|undefined, targetKg,
 //           concrete: "concrete"|"reinforced"|"condensed"|undefined (Golden's mode, large grids only),
-//           convertOld: true → first rewrite the old AQD concrete IDs to Golden's Concrete and BRASS (any mode)}
+//           brass: true → Golden's mode: plain cubes → BRASS Thick panels and Block Extenders (large + small grids)
+//           convertOld: true → first rewrite the old AQD concrete IDs to Golden's Building Blocks Mod (6572679) (any mode)}
 import { parseBlueprint, serializeBlueprint } from "./blueprint.mjs";
 import { BlockData } from "./blockdata.mjs";
 import { armorPairs, convertArmor, massRange, fitMass } from "./passes/armor.mjs";
@@ -10,6 +11,7 @@ import { mergeCombo } from "./passes/combo.mjs";
 import { mergeConveyors } from "./passes/conveyors.mjs";
 import { convertConcrete, concreteMap, concretePanelRule, CONCRETE_VARIANTS } from "./passes/concrete.mjs";
 import { convertOldConcrete } from "./convertOld.mjs";
+import { applyBrass, brassArmorPairs } from "./passes/brass.mjs";
 
 function totals(grids, data) {
   let blocks = 0, pcu = 0, mass = 0;
@@ -41,16 +43,16 @@ export function optimize(xml, opts, blockdata, rules) {
     xml = conv.xml;
   }
   const others = (goldens && CONCRETE_VARIANTS[opts.concrete]) || opts.targetKg > 0 || opts.armor === "toHeavy" || opts.armor === "toLight" ||
-    opts.platforms || opts.conveyors || (goldens && opts.combo);
+    opts.platforms || opts.conveyors || (goldens && (opts.combo || opts.brass));
   const bp = parseBlueprint(xml);
   const grids = bp.grids;
-  // The result needs Golden's Concrete and BRASS, so it counts as a Golden's copy even if the other passes are vanilla.
+  // The result needs Golden's Building Blocks Mod (6572679), so it counts as a Golden's copy even if the other passes are vanilla.
   const stats = { mode: goldens || conv ? "goldens" : "vanilla", before: totals(grids, data), perPass: {}, warnings: [] };
   if (conv) {
     stats.perPass.convertOld = { changed: conv.blocks + conv.components, blocks: conv.blocks, components: conv.components, byFamily: conv.byFamily, unknown: conv.unknown };
     stats.warnings.push(...convertWarnings(conv));
   }
-  const pairs = armorPairs(data, goldens ? rules.goldensArmorPairs || {} : {});
+  const pairs = armorPairs(data, goldens ? { ...brassArmorPairs(data), ...(rules.goldensArmorPairs || {}) } : {});
   stats.massRange = massRange(grids, data, pairs);
 
   // 1) armor first, so platforms and combos see the final armor type
@@ -65,7 +67,14 @@ export function optimize(xml, opts, blockdata, rules) {
   } else if (opts.armor === "toHeavy" || opts.armor === "toLight") {
     stats.perPass.armor = grids.reduce((s, g) => ({ changed: s.changed + convertArmor(g, opts.armor, pairs).changed }), { changed: 0 });
   }
-  // 2) platforms / floor slabs
+  // 2) BRASS shapes (Golden's mode): flat sheets → Thick panels, straight runs → Block Extenders
+  if (goldens && opts.brass) {
+    const r = grids.map((g) => applyBrass(g, data));
+    const sum = (k) => r.reduce((s, x) => sumUp(s, x[k]), { replaced: 0, added: 0 });
+    const panels = sum("panels"), extenders = sum("extenders");
+    stats.perPass.brass = { replaced: panels.replaced + extenders.replaced, added: panels.added + extenders.added, panels, extenders };
+  }
+  // 3) platforms / floor slabs
   //    (with concrete chosen: flat concrete → that concrete's Thick panels, large grid)
   if (opts.platforms) {
     const concrete = stats.perPass.concrete ? concretePanelRule(opts.concrete) : null;
@@ -73,9 +82,9 @@ export function optimize(xml, opts, blockdata, rules) {
     stats.perPass.platforms = grids.reduce((s, g) => sumUp(s, placePlatforms(g, data, prules)), { replaced: 0, added: 0 });
     if (concrete) stats.perPass.platforms.kind = "concrete";
   }
-  // 3) Golden's 1x2 combo block
+  // 4) Golden's 1x2 combo block
   if (goldens && opts.combo) stats.perPass.combo = grids.reduce((s, g) => sumUp(s, mergeCombo(g, data, rules.combo1x2)), { replaced: 0, added: 0 });
-  // 4) 3-long conveyors
+  // 5) 3-long conveyors
   if (opts.conveyors) stats.perPass.conveyors = grids.reduce((s, g) => sumUp(s, mergeConveyors(g, data, rules)), { replaced: 0, added: 0 });
 
   stats.after = totals(grids, data);

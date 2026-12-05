@@ -73,3 +73,18 @@ test("the conversion is idempotent", () => {
   assert.equal(twice.xml, once);
   assert.equal(twice.blocks + twice.components, 0);
 });
+
+test("round trip: a converted blueprint parses and serializes like the others", async () => {
+  const fs = await import("node:fs");
+  const { parseBlueprint, serializeBlueprint } = await import("../optimizer/blueprint.mjs");
+  const base = fs.readFileSync(new URL("./fixtures/small.sbc", import.meta.url), "utf8");
+  const old = base.replace("<SubtypeName>LargeBlockArmorBlock</SubtypeName>", "<SubtypeName>AQD_LG_Concrete_Block</SubtypeName>");
+  assert.notEqual(old, base, "fixture must contain a block to swap");
+  const r = convertOldConcrete(old);
+  assert.equal(r.blocks, 1);
+  const before = parseBlueprint(old), after = parseBlueprint(r.xml);
+  assert.deepEqual(after.grids.map((g) => g.blocks.length), before.grids.map((g) => g.blocks.length));
+  assert.ok(after.grids[0].blocks.some((b) => b.id === "CubeBlock/GW_LG_Concrete_Block"));
+  const again = serializeBlueprint(parseBlueprint(serializeBlueprint(after)));
+  assert.equal(again, serializeBlueprint(after));
+});

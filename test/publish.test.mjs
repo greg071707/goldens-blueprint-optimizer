@@ -72,10 +72,10 @@ test("publish creates the mod, then uploads a zip holding bp.sbc", async () => {
 
 test("a concrete conversion is listed and carries the large-grid / stations disclaimer", () => {
   const s = { ...stats, mode: "goldens", perPass: { concrete: { variant: "reinforced", changed: 900 } } };
-  assert.deepEqual(changeLines(s), ["900 armor blocks → Reinforced Concrete (Golden's Concrete and BRASS)"]);
+  assert.deepEqual(changeLines(s), ["900 armor blocks → Reinforced Concrete (Golden's Building Blocks Mod)"]);
   const d = descriptionHtml(original, "Greg", s);
   assert.match(d, /Concrete is for large grids only and works best on stations/);
-  assert.match(d, /needs the Golden's Concrete and BRASS mod to load/);
+  assert.match(d, /needs Golden's Building Blocks Mod \(mod\.io 6572679\) to load/);
 });
 
 test("concrete panels are described as concrete panels, not armor platforms", () => {
@@ -92,9 +92,9 @@ test("a convert-only copy is named, summarised and described as a conversion", (
   assert.ok(sum.length <= 250);
   assert.match(sum, /Converted copy/);
   assert.doesNotMatch(sum, /https?:|www\.|@|\.io\b/);
-  assert.deepEqual(changeLines(s), ["900 old concrete blocks converted to Golden's Concrete and BRASS (and 12 concrete stacks in unfinished blocks)"]);
+  assert.deepEqual(changeLines(s), ["900 old concrete blocks converted to Golden's Building Blocks Mod (and 12 concrete stacks in unfinished blocks)"]);
   const d = descriptionHtml(original, "Greg", s);
-  assert.match(d, /Converted from the old AQD concrete IDs to Golden's Concrete and BRASS\. Needs that mod\./);
+  assert.match(d, /Converted from the old AQD concrete IDs to Golden's Building Blocks Mod \(mod\.io 6572679\)\. Needs that mod\./);
   assert.match(d, /Converted copy\./);
   assert.match(d, /by <b>PhantomWolf105<\/b>/);
   assert.match(d, /at the request of <b>Greg<\/b>/);

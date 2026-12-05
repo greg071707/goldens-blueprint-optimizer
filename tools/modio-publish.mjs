@@ -8,6 +8,10 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const n = (v) => Math.round(v).toLocaleString("en-US");
 const stripLinks = (s) => String(s ?? "").replace(/https?:\/\/\S+|www\.\S+|\S+@\S+/g, "").replace(/\.(io|com|net|org)\b/gi, "");
 
+// The new concrete/BRASS mod as players find it on mod.io.
+export const MOD_NAME = "Golden's Building Blocks Mod";
+export const MOD_ID = 6572679;
+
 const OTHER_PASSES = (stats) => Object.entries(stats?.perPass || {}).some(([k, p]) => k !== "convertOld" && (p.changed || p.added));
 const CONVERTED = (stats) => !!stats?.perPass?.convertOld?.changed;
 
@@ -19,7 +23,7 @@ export function publishName(original, stats) {
 export function summaryText(original, requester, stats) {
   const convertedOnly = CONVERTED(stats) && !OTHER_PASSES(stats);
   const s = convertedOnly
-    ? `Converted copy of "${stripLinks(original.name)}" by ${stripLinks(original.author)}, requested by ${stripLinks(requester)} on the Golden's Wasteland Blueprint Optimizer: old AQD concrete blocks changed to Golden's Concrete and BRASS. Not the original; all credit to the creator.`
+    ? `Converted copy of "${stripLinks(original.name)}" by ${stripLinks(original.author)}, requested by ${stripLinks(requester)} on the Golden's Wasteland Blueprint Optimizer: old AQD concrete blocks changed to ${MOD_NAME}. Not the original; all credit to the creator.`
     : `Re-optimized copy of "${stripLinks(original.name)}" by ${stripLinks(original.author)}, requested by ${stripLinks(requester)} on the Golden's Wasteland Blueprint Optimizer. Not the original; all credit to the creator.`;
   return s.length <= 250 ? s : s.slice(0, 247) + "...";
 }
@@ -29,10 +33,12 @@ export function changeLines(stats) {
   if (p.conveyors?.added) out.push(`${n(p.conveyors.replaced)} conveyors → ${n(p.conveyors.added)} 3-long conveyors`);
   if (p.platforms?.added && p.platforms.kind === "concrete") out.push(`${n(p.platforms.replaced)} concrete blocks → ${n(p.platforms.added)} Thick concrete panels (5x5 and 3x3)`);
   else if (p.platforms?.added) out.push(`${n(p.platforms.replaced)} light armor blocks → ${n(p.platforms.added)} platforms/floor slabs`);
+  if (p.brass?.panels?.added) out.push(`${n(p.brass.panels.replaced)} armor/concrete blocks → ${n(p.brass.panels.added)} BRASS Thick panels`);
+  if (p.brass?.extenders?.added) out.push(`${n(p.brass.extenders.replaced)} armor/concrete blocks → ${n(p.brass.extenders.added)} BRASS Block Extenders`);
   if (p.combo?.added) out.push(`${n(p.combo.replaced)} blocks → ${n(p.combo.added)} Golden's 1x2 blocks`);
   if (p.armor?.changed) out.push(`${n(p.armor.changed)} armor blocks converted (light ↔ heavy)`);
-  if (p.convertOld?.changed) out.push(`${n(p.convertOld.blocks)} old concrete blocks converted to Golden's Concrete and BRASS` + (p.convertOld.components ? ` (and ${n(p.convertOld.components)} concrete stacks in unfinished blocks)` : ""));
-  if (p.concrete?.changed) out.push(`${n(p.concrete.changed)} armor blocks → ${CONCRETE_VARIANTS[p.concrete.variant]?.label || "concrete"} (Golden's Concrete and BRASS)`);
+  if (p.convertOld?.changed) out.push(`${n(p.convertOld.blocks)} old concrete blocks converted to ${MOD_NAME}` + (p.convertOld.components ? ` (and ${n(p.convertOld.components)} concrete stacks in unfinished blocks)` : ""));
+  if (p.concrete?.changed) out.push(`${n(p.concrete.changed)} armor blocks → ${CONCRETE_VARIANTS[p.concrete.variant]?.label || "concrete"} (${MOD_NAME})`);
   if (p.targetMass?.changed) out.push(`${n(p.targetMass.changed)} armor blocks converted to reach a target weight`);
   return out;
 }
@@ -48,8 +54,9 @@ export function descriptionHtml(original, requester, stats) {
     `<p><b>Original build:</b> <a href="${esc(original.url)}">${esc(original.name)}</a> by <b>${esc(original.author)}</b>. All credit for the design goes to them.</p>`,
     `<p><b>Changes:</b></p><ul>${changes}</ul>`,
     `<p>Blocks ${n(b.blocks)} → ${n(a.blocks)}, PCU ${n(b.pcu)} → ${n(a.pcu)}, mass ${n(b.mass)} kg → ${n(a.mass)} kg.</p>`,
-    CONVERTED(stats) ? `<p><b>Converted from the old AQD concrete IDs to Golden's Concrete and BRASS. Needs that mod.</b></p>` : "",
-    stats.perPass?.concrete?.changed ? `<p><b>Concrete:</b> Concrete is for large grids only and works best on stations. It needs the Golden's Concrete and BRASS mod to load; small grids were left as they were.</p>` : "",
+    CONVERTED(stats) ? `<p><b>Converted from the old AQD concrete IDs to ${MOD_NAME} (mod.io ${MOD_ID}). Needs that mod.</b></p>` : "",
+    stats.perPass?.brass?.added ? `<p><b>BRASS shapes:</b> uses Block Extenders and Thick panels from ${MOD_NAME} (mod.io ${MOD_ID}). Needs that mod to load.</p>` : "",
+    stats.perPass?.concrete?.changed ? `<p><b>Concrete:</b> Concrete is for large grids only and works best on stations. It needs ${MOD_NAME} (mod.io ${MOD_ID}) to load; small grids were left as they were.</p>` : "",
     `<p><i>Disclaimer: automated conversion, use at your own risk. Check conveyors and subgrids before relying on it. Mode: ${stats.mode === "goldens" ? "Golden's mods" : "Vanilla"}.</i></p>`,
   ].filter(Boolean).join("\n");
 }

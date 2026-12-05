@@ -1,4 +1,4 @@
-// Golden's mode, large grids only: armor → Golden's Concrete and BRASS (3 variants), shape for shape.
+// Golden's mode, large grids only: armor → Golden's Building Blocks Mod (6572679) (3 variants), shape for shape.
 // Basic shapes: vanilla light/heavy armor → GW_LG_<variant>_<shape>.
 // Ramps/extenders: GW_BR_Light_/Heavy_/HeavyArmor_<shape> → GW_BR_<variant>_<shape>.
 // Shapes concrete doesn't have are left alone.

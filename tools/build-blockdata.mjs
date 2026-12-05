@@ -103,7 +103,7 @@ async function main() {
     }
     out.mods.unshift(rec);
   }
-  // Keep the new Golden's Concrete and BRASS blocks until the server's mod list includes that mod.
+  // Keep the new Golden's Building Blocks Mod (6572679) blocks until the server's mod list includes that mod.
   try {
     const prev = JSON.parse(fs.readFileSync(path.join(ROOT, "blockdata.json"), "utf8"));
     const kept = carryOverGw(prev, out);

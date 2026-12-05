@@ -1,5 +1,5 @@
 // "Convert old concrete": rewrites the old AQD concrete IDs in a blueprint to the new
-// "Golden's Concrete and BRASS" mod's IDs. Plain text work on the blueprint XML (no parsing), so
+// "Golden's Building Blocks Mod (6572679)" mod's IDs. Plain text work on the blueprint XML (no parsing), so
 // everything that isn't an old ID is left byte for byte as it was.
 //
 //   AQD_BR_...         → GW_BR_...                 (ramps, extenders, panels, all variants)
