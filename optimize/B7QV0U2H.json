@@ -1,0 +1,18 @@
+{
+ "id": "B7QV0U2H",
+ "time": "2026-12-06T02:19:37.836Z",
+ "player": "Ericules1998",
+ "options": {
+  "mode": "goldens",
+  "conveyors": false,
+  "platforms": false,
+  "combo": false,
+  "concrete": "condensed",
+  "brass": false,
+  "convertOld": true,
+  "hidden": false,
+  "expireMinutes": 60
+ },
+ "status": "failed",
+ "error": "Couldn't find that blueprint on mod.io. It's probably set to private or hidden, or mod.io hasn't approved it yet. Set it to Public on mod.io, then send the request again."
+}
