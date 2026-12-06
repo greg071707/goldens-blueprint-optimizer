@@ -1,0 +1,63 @@
+{
+ "id": "B7TFNPVO-pub",
+ "time": "2026-12-06T02:23:14.840Z",
+ "player": "Ericules1998",
+ "options": {
+  "mode": "goldens",
+  "conveyors": false,
+  "platforms": false,
+  "combo": false,
+  "concrete": "condensed",
+  "brass": false,
+  "convertOld": true,
+  "hidden": false,
+  "expireMinutes": 60
+ },
+ "status": "published",
+ "title": "Main Hangar",
+ "author": "Ericules1998",
+ "link": "https://mod.io/g/spaceengineers/m/main-hangar",
+ "stats": {
+  "mode": "goldens",
+  "before": {
+   "blocks": 4899,
+   "pcu": 19124,
+   "mass": 16630188.799999977
+  },
+  "perPass": {
+   "convertOld": {
+    "changed": 2195,
+    "blocks": 2195,
+    "components": 0,
+    "byFamily": {
+     "br": 20,
+     "condensed": 0,
+     "basic": 2175
+    },
+    "unknown": []
+   },
+   "concrete": {
+    "variant": "condensed",
+    "changed": 203
+   }
+  },
+  "warnings": [
+   "Concrete is large grid only, so small grids (rotors, turrets, small ships) were left as they are."
+  ],
+  "massRange": {
+   "min": 16511450.799999984,
+   "current": 16630188.799999984,
+   "max": 17032216.799999982
+  },
+  "after": {
+   "blocks": 4899,
+   "pcu": 19124,
+   "mass": 17929370.799999945
+  }
+ },
+ "account": "bot",
+ "hidden": false,
+ "expiresAt": "2026-12-06T03:23:16.173Z",
+ "modId": 6575512,
+ "url": "https://mod.io/g/spaceengineers/m/main-hangar-optimized-new-concrete"
+}
