@@ -1123,6 +1123,13 @@
               <BuiltBy>144115188075855895</BuiltBy>
             </MyObjectBuilder_CubeBlock>
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallHeavyBlockArmorSlope2Base</SubtypeName>
+              <Min x="-5" y="5" z="4"/>
+              <BlockOrientation Forward="Forward" Up="Down"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
               <SubtypeName>SmallHeavyBlockArmorBlock</SubtypeName>
               <Min x="3" y="7" z="4"/>
               <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
@@ -2127,6 +2134,12 @@
               <SubtypeName>HeavyHalfSlopeArmorBlock</SubtypeName>
               <Min x="4" y="8" z="4"/>
               <BlockOrientation Forward="Down" Up="Backward"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallHeavyBlockArmorBlock</SubtypeName>
+              <Min x="-5" y="6" z="4"/>
               <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
               <BuiltBy>144115188075855895</BuiltBy>
             </MyObjectBuilder_CubeBlock>
@@ -3893,6 +3906,13 @@
               <ChargeMode>0</ChargeMode>
             </MyObjectBuilder_CubeBlock>
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>HeavyHalfSlopeArmorBlock</SubtypeName>
+              <Min x="-5" y="8" z="4"/>
+              <BlockOrientation Forward="Down" Up="Backward"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
               <SubtypeName>SmallArmorSide</SubtypeName>
               <EntityId>133849547192900348</EntityId>
               <Min x="-2" y="5" z="-13"/>
@@ -3926,6 +3946,12 @@
               <CurrentPosition>0</CurrentPosition>
               <MaxImpulseAxis>50000</MaxImpulseAxis>
               <MaxImpulseNonAxis>50000</MaxImpulseNonAxis>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallHeavyBlockArmorBlock</SubtypeName>
+              <Min x="5" y="6" z="4"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
             </MyObjectBuilder_CubeBlock>
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
               <SubtypeName>SmallSymbolI</SubtypeName>
@@ -5783,6 +5809,30 @@
               <BuiltBy>144115188075855895</BuiltBy>
             </MyObjectBuilder_CubeBlock>
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallHeavyBlockArmorBlock</SubtypeName>
+              <Min x="-5" y="8" z="-13"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallHeavyBlockArmorBlock</SubtypeName>
+              <Min x="5" y="8" z="-13"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallHeavyBlockArmorBlock</SubtypeName>
+              <Min x="-5" y="8" z="2"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallHeavyBlockArmorBlock</SubtypeName>
+              <Min x="5" y="8" z="2"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
               <SubtypeName>HeavyHalfArmorBlock</SubtypeName>
               <Min x="6" y="7" z="2"/>
               <BlockOrientation Forward="Left" Up="Up"/>
@@ -6695,8 +6745,29 @@
               <RotationSpeed>0.08</RotationSpeed>
             </MyObjectBuilder_CubeBlock>
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallBlockHeavyArmorHalfSlopeInverted</SubtypeName>
+              <Min x="-5" y="8" z="3"/>
+              <BlockOrientation Forward="Left" Up="Backward"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallBlockHeavyArmorHalfSlopeInverted</SubtypeName>
+              <Min x="5" y="8" z="3"/>
+              <BlockOrientation Forward="Left" Up="Backward"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
               <SubtypeName>HeavyHalfSlopeArmorBlock</SubtypeName>
               <Min x="-4" y="8" z="4"/>
+              <BlockOrientation Forward="Down" Up="Backward"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>HeavyHalfSlopeArmorBlock</SubtypeName>
+              <Min x="5" y="8" z="4"/>
               <BlockOrientation Forward="Down" Up="Backward"/>
               <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
               <BuiltBy>144115188075855895</BuiltBy>
@@ -6886,8 +6957,238 @@
               <BuiltBy>144115188075855895</BuiltBy>
             </MyObjectBuilder_CubeBlock>
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>136664558572243395</EntityId>
+              <Min x="5" y="8" z="1"/>
+              <BlockOrientation Forward="Down" Up="Right"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>122121121534023415</EntityId>
+              <Min x="5" y="8" z="0"/>
+              <BlockOrientation Forward="Down" Up="Right"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>76242567817311151</EntityId>
+              <Min x="5" y="8" z="-1"/>
+              <BlockOrientation Forward="Down" Up="Right"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>133592369287170534</EntityId>
+              <Min x="5" y="8" z="-2"/>
+              <BlockOrientation Forward="Down" Up="Right"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>106364965223398443</EntityId>
+              <Min x="5" y="8" z="-3"/>
+              <BlockOrientation Forward="Down" Up="Right"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>87229834386476584</EntityId>
+              <Min x="5" y="8" z="-4"/>
+              <BlockOrientation Forward="Down" Up="Right"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>142515319375201741</EntityId>
+              <Min x="5" y="8" z="-5"/>
+              <BlockOrientation Forward="Down" Up="Right"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>137519725302081147</EntityId>
+              <Min x="5" y="8" z="-6"/>
+              <BlockOrientation Forward="Down" Up="Right"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>76103992369343419</EntityId>
+              <Min x="5" y="8" z="-7"/>
+              <BlockOrientation Forward="Down" Up="Right"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>116128709416260409</EntityId>
+              <Min x="5" y="8" z="-8"/>
+              <BlockOrientation Forward="Down" Up="Right"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>126750822272221523</EntityId>
+              <Min x="5" y="8" z="-9"/>
+              <BlockOrientation Forward="Down" Up="Right"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>142234636525095425</EntityId>
+              <Min x="5" y="8" z="-10"/>
+              <BlockOrientation Forward="Down" Up="Right"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>117567192727294246</EntityId>
+              <Min x="5" y="8" z="-11"/>
+              <BlockOrientation Forward="Down" Up="Right"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>104377007543000566</EntityId>
+              <Min x="5" y="8" z="-12"/>
+              <BlockOrientation Forward="Down" Up="Right"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>83139615570280138</EntityId>
+              <Min x="-5" y="8" z="1"/>
+              <BlockOrientation Forward="Up" Up="Left"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>83058806543961640</EntityId>
+              <Min x="-5" y="8" z="0"/>
+              <BlockOrientation Forward="Up" Up="Left"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>90481914443621402</EntityId>
+              <Min x="-5" y="8" z="-1"/>
+              <BlockOrientation Forward="Up" Up="Left"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>110031421062584736</EntityId>
+              <Min x="-5" y="8" z="-2"/>
+              <BlockOrientation Forward="Up" Up="Left"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>111680129346759768</EntityId>
+              <Min x="-5" y="8" z="-3"/>
+              <BlockOrientation Forward="Up" Up="Left"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>135456707684750570</EntityId>
+              <Min x="-5" y="8" z="-4"/>
+              <BlockOrientation Forward="Up" Up="Left"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>78551107592153205</EntityId>
+              <Min x="-5" y="8" z="-5"/>
+              <BlockOrientation Forward="Up" Up="Left"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>102897580678328316</EntityId>
+              <Min x="-5" y="8" z="-6"/>
+              <BlockOrientation Forward="Up" Up="Left"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>102387517584201415</EntityId>
+              <Min x="-5" y="8" z="-7"/>
+              <BlockOrientation Forward="Up" Up="Left"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>107190793713105880</EntityId>
+              <Min x="-5" y="8" z="-8"/>
+              <BlockOrientation Forward="Up" Up="Left"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>98680247676874808</EntityId>
+              <Min x="-5" y="8" z="-9"/>
+              <BlockOrientation Forward="Up" Up="Left"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>142034020004976853</EntityId>
+              <Min x="-5" y="8" z="-10"/>
+              <BlockOrientation Forward="Up" Up="Left"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>142216554072227814</EntityId>
+              <Min x="-5" y="8" z="-11"/>
+              <BlockOrientation Forward="Up" Up="Left"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorSide</SubtypeName>
+              <EntityId>134994303521351932</EntityId>
+              <Min x="-5" y="8" z="-12"/>
+              <BlockOrientation Forward="Up" Up="Left"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
               <SubtypeName>SmallHeavyBlockArmorBlock</SubtypeName>
               <Min x="4" y="7" z="-15"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallHeavyBlockArmorBlock</SubtypeName>
+              <Min x="-5" y="8" z="-14"/>
               <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
               <BuiltBy>144115188075855895</BuiltBy>
             </MyObjectBuilder_CubeBlock>
@@ -6928,6 +7229,14 @@
               <BuiltBy>144115188075855895</BuiltBy>
             </MyObjectBuilder_CubeBlock>
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorCorner</SubtypeName>
+              <EntityId>85474014077066562</EntityId>
+              <Min x="5" y="6" z="-15"/>
+              <BlockOrientation Forward="Forward" Up="Down"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
               <SubtypeName>SmallArmorSide</SubtypeName>
               <EntityId>120692831988247479</EntityId>
               <Min x="-4" y="6" z="-15"/>
@@ -6936,10 +7245,30 @@
               <BuiltBy>144115188075855895</BuiltBy>
             </MyObjectBuilder_CubeBlock>
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallHeavyBlockArmorBlock</SubtypeName>
+              <Min x="5" y="7" z="-15"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallArmorCorner</SubtypeName>
+              <EntityId>137883031591993336</EntityId>
+              <Min x="-5" y="6" z="-15"/>
+              <BlockOrientation Forward="Backward" Up="Down"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
               <SubtypeName>SmallArmorCorner</SubtypeName>
               <EntityId>99055515524036009</EntityId>
               <Min x="-3" y="6" z="-15"/>
               <BlockOrientation Forward="Forward" Up="Down"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallHeavyBlockArmorBlock</SubtypeName>
+              <Min x="-5" y="7" z="-15"/>
               <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
               <BuiltBy>144115188075855895</BuiltBy>
             </MyObjectBuilder_CubeBlock>
@@ -7174,7 +7503,7 @@
               </Toolbar>
             </MyObjectBuilder_CubeBlock>
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_MotorSuspension">
-              <SubtypeName>GWTrackSprocketSmall3x3</SubtypeName>
+              <SubtypeName>GWTrackSprocketSmall3x3B</SubtypeName>
               <EntityId>130574105949540158</EntityId>
               <Min x="-3" y="6" z="-13"/>
               <BlockOrientation Forward="Up" Up="Left"/>
@@ -7244,6 +7573,19 @@
               <Radius>3.6</Radius>
             </MyObjectBuilder_CubeBlock>
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallHeavyBlockArmorBlock</SubtypeName>
+              <Min x="5" y="8" z="-14"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallBlockHeavyArmorHalfSlopeInverted</SubtypeName>
+              <Min x="5" y="8" z="-15"/>
+              <BlockOrientation Forward="Left" Up="Up"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
               <SubtypeName>SmallBlockHeavyArmorHalfSlopeInverted</SubtypeName>
               <Min x="4" y="8" z="-15"/>
               <BlockOrientation Forward="Left" Up="Up"/>
@@ -7253,6 +7595,13 @@
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
               <SubtypeName>SmallHeavyBlockArmorBlock</SubtypeName>
               <Min x="-4" y="7" z="-15"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallBlockHeavyArmorHalfSlopeInverted</SubtypeName>
+              <Min x="-5" y="8" z="-15"/>
+              <BlockOrientation Forward="Left" Up="Up"/>
               <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
               <BuiltBy>144115188075855895</BuiltBy>
             </MyObjectBuilder_CubeBlock>
@@ -7890,6 +8239,13 @@
             </MyObjectBuilder_CubeBlock>
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
               <SubtypeName>SmallHeavyBlockArmorSlope2Base</SubtypeName>
+              <Min x="5" y="5" z="4"/>
+              <BlockOrientation Forward="Forward" Up="Down"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallHeavyBlockArmorSlope2Base</SubtypeName>
               <Min x="-4" y="5" z="4"/>
               <BlockOrientation Forward="Forward" Up="Down"/>
               <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
@@ -8298,7 +8654,7 @@
               <IsParkingEnabled>true</IsParkingEnabled>
             </MyObjectBuilder_CubeBlock>
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_MotorSuspension">
-              <SubtypeName>GWTrackIdlerSmall3x3</SubtypeName>
+              <SubtypeName>GWTrackIdlerSmall3x3B</SubtypeName>
               <EntityId>104792828715542072</EntityId>
               <Min x="2" y="5" z="2"/>
               <BlockOrientation Forward="Up" Up="Right"/>
@@ -8430,7 +8786,7 @@
               <BuiltBy>144115188075855895</BuiltBy>
             </MyObjectBuilder_CubeBlock>
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_MotorSuspension">
-              <SubtypeName>GWTrackIdlerSmall3x3Left</SubtypeName>
+              <SubtypeName>GWTrackIdlerSmall3x3ALeft</SubtypeName>
               <EntityId>126898246407413829</EntityId>
               <Min x="-3" y="5" z="2"/>
               <IntegrityPercent>0.975</IntegrityPercent>
@@ -9196,6 +9552,13 @@
               <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
               <BuiltBy>144115188075855895</BuiltBy>
             </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallHeavyBlockArmorSlope2Tip</SubtypeName>
+              <Min x="5" y="5" z="-15"/>
+              <BlockOrientation Forward="Forward" Up="Down"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_InteriorLight">
               <SubtypeName>SmallLightPanel</SubtypeName>
               <EntityId>74456971987652622</EntityId>
@@ -9622,6 +9985,13 @@
             </MyObjectBuilder_CubeBlock>
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
               <SubtypeName>SmallHeavyBlockArmorSlope2Tip</SubtypeName>
+              <Min x="-5" y="5" z="-15"/>
+              <BlockOrientation Forward="Forward" Up="Down"/>
+              <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
+              <BuiltBy>144115188075855895</BuiltBy>
+            </MyObjectBuilder_CubeBlock>
+            <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock">
+              <SubtypeName>SmallHeavyBlockArmorSlope2Tip</SubtypeName>
               <Min x="-3" y="5" z="-15"/>
               <BlockOrientation Forward="Forward" Up="Down"/>
               <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
@@ -9717,7 +10087,7 @@
               <IsParkingEnabled>true</IsParkingEnabled>
             </MyObjectBuilder_CubeBlock>
             <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_MotorSuspension">
-              <SubtypeName>GWTrackSprocketSmall3x3Left</SubtypeName>
+              <SubtypeName>GWTrackSprocketSmall3x3ALeft</SubtypeName>
               <EntityId>115300762408477595</EntityId>
               <Min x="2" y="6" z="-13"/>
               <BlockOrientation Forward="Up" Up="Right"/>
@@ -13262,61 +13632,7 @@ your elevation. and add you gun and camera too</Text>
               <ColorMaskHSV x="0" y="-0.8" z="0.55"/>
               <BuiltBy>144115188075855895</BuiltBy>
             </MyObjectBuilder_CubeBlock>
-          
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="-14"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="-13"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="-12"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="-11"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="-10"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="-9"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="-8"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="-7"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="-6"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="-5"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="-4"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="-3"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="-2"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="-1"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="0"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="1"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="2"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="8" z="3"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="4" z="4"/><BlockOrientation Forward="Up" Up="Forward"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="4" z="-15"/><BlockOrientation Forward="Up" Up="Backward"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="5" z="4"/><BlockOrientation Forward="Up" Up="Forward"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="5" z="-15"/><BlockOrientation Forward="Up" Up="Backward"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="6" z="4"/><BlockOrientation Forward="Up" Up="Forward"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="6" z="-15"/><BlockOrientation Forward="Up" Up="Backward"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="5" y="7" z="-15"/><BlockOrientation Forward="Up" Up="Backward"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkCurveSmall</SubtypeName><Min x="5" y="8" z="4"/><BlockOrientation Forward="Forward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkCurveSmall</SubtypeName><Min x="5" y="8" z="-15"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="-14"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="-13"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="-12"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="-11"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="-10"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="-9"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="-8"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="-7"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="-6"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="-5"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="-4"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="-3"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="-2"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="-1"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="0"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="1"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="2"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="8" z="3"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="4" z="4"/><BlockOrientation Forward="Up" Up="Forward"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="4" z="-15"/><BlockOrientation Forward="Up" Up="Backward"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="5" z="4"/><BlockOrientation Forward="Up" Up="Forward"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="5" z="-15"/><BlockOrientation Forward="Up" Up="Backward"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="6" z="4"/><BlockOrientation Forward="Up" Up="Forward"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="6" z="-15"/><BlockOrientation Forward="Up" Up="Backward"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkStraightSmall</SubtypeName><Min x="-5" y="7" z="-15"/><BlockOrientation Forward="Up" Up="Backward"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkCurveSmall</SubtypeName><Min x="-5" y="8" z="4"/><BlockOrientation Forward="Forward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock>
-        <MyObjectBuilder_CubeBlock xsi:type="MyObjectBuilder_CubeBlock"><SubtypeName>GWTrackLinkCurveSmall</SubtypeName><Min x="-5" y="8" z="-15"/><BlockOrientation Forward="Backward" Up="Down"/><ColorMaskHSV x="0" y="-0.8" z="0.55"/><Owner>144115188075855895</Owner><BuiltBy>144115188075855895</BuiltBy></MyObjectBuilder_CubeBlock></CubeBlocks>
+          </CubeBlocks>
           <Skeleton>
             <BoneInfo>
               <BonePosition x="0" y="16" z="-25"/>

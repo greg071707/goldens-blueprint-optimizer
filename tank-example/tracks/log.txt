@@ -33,7 +33,7 @@
   },
   {
    "from": "OffroadSmallSuspension3x3",
-   "to": "GWTrackIdlerSmall3x3",
+   "to": "GWTrackIdlerSmall3x3B",
    "wheelFrom": "OffroadSmallRealWheel",
    "wheelTo": "GWTrackIdlerWheelSmall3x3",
    "F": 2,
@@ -51,7 +51,7 @@
   },
   {
    "from": "OffroadSmallSuspension3x3mirrored",
-   "to": "GWTrackSprocketSmall3x3Left",
+   "to": "GWTrackSprocketSmall3x3ALeft",
    "wheelFrom": "OffroadSmallRealWheelmirrored",
    "wheelTo": "GWTrackSprocketWheelSmall3x3Left",
    "F": -13,
@@ -60,7 +60,7 @@
   },
   {
    "from": "OffroadSmallSuspension3x3",
-   "to": "GWTrackSprocketSmall3x3",
+   "to": "GWTrackSprocketSmall3x3B",
    "wheelFrom": "OffroadSmallRealWheel",
    "wheelTo": "GWTrackSprocketWheelSmall3x3",
    "F": -13,
@@ -105,7 +105,7 @@
   },
   {
    "from": "OffroadSmallSuspension3x3mirrored",
-   "to": "GWTrackIdlerSmall3x3Left",
+   "to": "GWTrackIdlerSmall3x3ALeft",
    "wheelFrom": "OffroadSmallRealWheelmirrored",
    "wheelTo": "GWTrackIdlerWheelSmall3x3Left",
    "F": 2,
@@ -113,13 +113,8 @@
    "L": 4.75
   }
  ],
- "placed": 54,
- "replaced": 50,
- "skipped": 2,
- "links": 54
-}
-Published {
-  id: 6575048,
-  url: 'https://mod.io/g/spaceengineers/m/goldens-wasteland-tank-template-gw-tank-tracks',
-  dependency: 'mod.io refused /games/264/mods/6575048/dependencies: 415 Incorrect Content-Type header in request, must be application/x-www-form-urlencoded {}'
+ "placed": 0,
+ "replaced": 0,
+ "skipped": 0,
+ "links": 0
 }
