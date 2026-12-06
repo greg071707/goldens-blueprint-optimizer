@@ -1,0 +1,56 @@
+{
+ "id": "B8KFRHTU",
+ "time": "2026-12-06T02:42:38.130Z",
+ "player": "Ericules1998",
+ "options": {
+  "mode": "goldens",
+  "conveyors": false,
+  "platforms": false,
+  "combo": false,
+  "concrete": "condensed",
+  "brass": false,
+  "convertOld": true,
+  "hidden": false,
+  "expireMinutes": 60
+ },
+ "status": "preview",
+ "title": "Car Wash Repair",
+ "author": "Ericules1998",
+ "link": "https://mod.io/g/spaceengineers/m/car-wash-repair",
+ "stats": {
+  "mode": "goldens",
+  "before": {
+   "blocks": 892,
+   "pcu": 2173,
+   "mass": 4806908.8
+  },
+  "perPass": {
+   "convertOld": {
+    "changed": 804,
+    "blocks": 804,
+    "components": 0,
+    "byFamily": {
+     "br": 95,
+     "condensed": 0,
+     "basic": 709
+    },
+    "unknown": []
+   },
+   "concrete": {
+    "variant": "condensed",
+    "changed": 95
+   }
+  },
+  "warnings": [],
+  "massRange": {
+   "min": 4803968.8,
+   "current": 4806908.8,
+   "max": 4806908.8
+  },
+  "after": {
+   "blocks": 892,
+   "pcu": 2173,
+   "mass": 5172940.8
+  }
+ }
+}
