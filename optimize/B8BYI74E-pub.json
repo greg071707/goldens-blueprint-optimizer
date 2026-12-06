@@ -1,0 +1,63 @@
+{
+ "id": "B8BYI74E-pub",
+ "time": "2026-12-06T02:37:11.660Z",
+ "player": "Ericules1998",
+ "options": {
+  "mode": "goldens",
+  "conveyors": false,
+  "platforms": false,
+  "combo": false,
+  "concrete": "condensed",
+  "brass": false,
+  "convertOld": true,
+  "hidden": false,
+  "expireMinutes": 60
+ },
+ "status": "published",
+ "title": "Silo",
+ "author": "Ericules1998",
+ "link": "https://mod.io/g/spaceengineers/m/silo",
+ "stats": {
+  "mode": "goldens",
+  "before": {
+   "blocks": 2067,
+   "pcu": 8473,
+   "mass": 1589150.1999999986
+  },
+  "perPass": {
+   "convertOld": {
+    "changed": 241,
+    "blocks": 241,
+    "components": 0,
+    "byFamily": {
+     "br": 0,
+     "condensed": 0,
+     "basic": 241
+    },
+    "unknown": []
+   },
+   "concrete": {
+    "variant": "condensed",
+    "changed": 0
+   }
+  },
+  "warnings": [
+   "Concrete is large grid only, so small grids (rotors, turrets, small ships) were left as they are."
+  ],
+  "massRange": {
+   "min": 1476422.2,
+   "current": 1589150.2,
+   "max": 1590998.2
+  },
+  "after": {
+   "blocks": 2067,
+   "pcu": 8473,
+   "mass": 1589150.1999999986
+  }
+ },
+ "account": "bot",
+ "hidden": false,
+ "expiresAt": "2026-12-06T03:37:12.498Z",
+ "modId": 6575526,
+ "url": "https://mod.io/g/spaceengineers/m/silo-new-concrete"
+}
