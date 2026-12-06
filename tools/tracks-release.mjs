@@ -1,4 +1,4 @@
-// Uploads GW Tank Tracks mod 1.1 and the rebuilt example tank as new file versions, and refreshes both descriptions.
+// Uploads GW Tank Tracks mod 1.2 and the rebuilt example tank as new file versions, and refreshes both descriptions.
 import fs from "node:fs";
 import JSZip from "jszip";
 const BASE = process.env.MODIO_API_BASE || "https://g-264.modapi.io/v1";
@@ -28,17 +28,17 @@ async function file(modId, buf, name, version, changelog) {
 }
 const mod = JSON.parse(fs.readFileSync("tank-example/mod/published.json", "utf8")).id;
 const ex = JSON.parse(fs.readFileSync("tank-example/tracks/published.json", "utf8")).id;
-await file(mod, fs.readFileSync("tank-example/mod/GW-Tank-Tracks-mod-1.1.zip"), "GW-Tank-Tracks-mod-1.1.zip", "1.1",
-  "Track belt now built into the wheel blocks (road wheel pieces, sprocket and idler ends A/B). Separate track link blocks removed.");
+await file(mod, fs.readFileSync("tank-example/mod/GW-Tank-Tracks-mod-1.2.zip"), "GW-Tank-Tracks-mod-1.2.zip", "1.2",
+  "Track links round every wheel rim roll with the wheel; cosmetic track guard over the top and ends. Separate track link blocks removed.");
 await put(`/games/264/mods/${mod}`, { description: fs.readFileSync("tank-example/mod/description.html", "utf8"),
   summary: "Tank tracks for Golden's Wasteland: road wheel pieces with the track belt built in, plus sprocket and idler ends. Tanks turn with left/right on the GW server." });
 log.push(`description ${mod}`);
 const zip = new JSZip();
 zip.file("bp.sbc", fs.readFileSync("tank-example/tracks/bp.sbc", "utf8"));
-await file(ex, await zip.generateAsync({ type: "uint8array" }), "blueprint.zip", "1.1", "Uses GW Tank Tracks 1.1: belt built into the wheels, no link blocks.");
+await file(ex, await zip.generateAsync({ type: "uint8array" }), "blueprint.zip", "1.2", "Uses GW Tank Tracks 1.2 wheel pieces (rolling tread), no link blocks.");
 const rep = JSON.parse(fs.readFileSync("tank-example/tracks/report.json", "utf8"));
 const desc = fs.readFileSync("tank-example/tracks/description.html", "utf8");
 await put(`/games/264/mods/${ex}`, { description: desc });
 log.push(`description ${ex}`);
 console.log(log.join("\n"));
-fs.writeFileSync("tank-example/tracks/release-1.1.txt", log.join("\n") + "\n");
+fs.writeFileSync("tank-example/tracks/release-1.2.txt", log.join("\n") + "\n");
