@@ -99,7 +99,14 @@ export function build(xml) {
       const old = txt(w.s, "SubtypeName");
       const left = /mirrored/i.test(old) ? "Left" : "";
       const sz = /5x5/.test(old) ? "3x3" : /3x3/.test(old) ? "3x3" : "1x1";
-      const ns = `GWTrack${kind}${size}${sz}${left}`;
+      // End A wraps the belt round the suspension's +X side, End B round -X: pick the one whose curve faces out of the track
+      let end = "";
+      if (kind !== "Roadwheel") {
+        const sx = dot(rotate(orient(w.s), [1, 0, 0]), F);
+        const outward = kind === "Idler" ? 1 : -1;
+        end = sx * outward > 0 ? "A" : "B";
+      }
+      const ns = `GWTrack${kind}${size}${sz}${end}${left}`;
       const nw = `GWTrack${kind}Wheel${txt(w.w.parentNode.parentNode, "GridSizeEnum") === "Large" ? "Large" : "Small"}${sz}${left}`;
       kid(w.s, "SubtypeName").textContent = ns;
       const oldW = txt(w.w, "SubtypeName");
@@ -109,46 +116,7 @@ export function build(xml) {
     }
   }
 
-  // occupied cells on the main grid (block Min, plus wheel spans so links never go inside wheels)
-  const taken = new Map(blocksOf(main).map((b) => [vec(kid(b, "Min")).join(","), b]));
-  const cellOf = (p) => add(add(mul(F, p.F), mul(U, p.U)), mul(R, p.L));
-  const tdir = (d) => ({ Up: U, Down: mul(U, -1), Forward: F, Back: mul(F, -1) })[d];
-  const cubes = kid(main, "CubeBlocks");
-  const ownerOf = txt(seat, "Owner"), builtBy = txt(seat, "BuiltBy");
-  const color = kid(seat, "ColorMaskHSV");
-  let placed = 0, skipped = 0, replaced = 0;
-  const links = [];
-  for (const side of sides) for (const p of planSide(side)) {
-    const cell = cellOf(p);
-    const key = cell.join(",");
-    const there = taken.get(key);
-    if (there === true) { skipped++; continue; }
-    if (there) {
-      // armour plates (e.g. fenders) in the track's path make way for the track; anything else stays
-      if (typeOf(there) === "CubeBlock" && /Armor/i.test(txt(there, "SubtypeName"))) {
-        const prev = there.previousSibling;
-        if (prev && prev.nodeType === 3) cubes.removeChild(prev);
-        cubes.removeChild(there);
-        replaced++;
-      } else { skipped++; continue; }
-    }
-    taken.set(key, true);
-    const up = tdir(opp[p.out1]);
-    const fwd = p.curve ? tdir(opp[p.out2]) : tdir(p.along);
-    const b = doc.createElement("MyObjectBuilder_CubeBlock");
-    b.setAttribute("xsi:type", "MyObjectBuilder_CubeBlock");
-    const add_ = (name, text) => { const e = doc.createElement(name); if (text !== undefined) e.textContent = text; b.appendChild(e); return e; };
-    add_("SubtypeName", `GWTrackLink${p.curve ? "Curve" : "Straight"}${size}`);
-    const m = add_("Min"); m.setAttribute("x", cell[0]); m.setAttribute("y", cell[1]); m.setAttribute("z", cell[2]);
-    const o = add_("BlockOrientation"); o.setAttribute("Forward", dirName(fwd)); o.setAttribute("Up", dirName(up));
-    if (color) b.appendChild(color.cloneNode(true));
-    if (ownerOf) add_("Owner", ownerOf);
-    if (builtBy) add_("BuiltBy", builtBy);
-    cubes.appendChild(doc.createTextNode("\n        "));
-    cubes.appendChild(b);
-    placed++;
-    links.push(`${p.curve ? "curve" : "straight"} ${key} ${dirName(fwd)}/${dirName(up)}`);
-  }
+  const placed = 0, replaced = 0, skipped = 0, links = [];
   return { doc, report: { seat: { forward: dirName(F), up: dirName(U) }, swaps, placed, replaced, skipped, links } };
 }
 
@@ -168,7 +136,7 @@ async function publish(xml, bp, rep) {
   f.append("summary", `GW Tank Tracks example: copy of "${bp.title}" by ${bp.author} with GW track wheels and track links. Needs the GW Tank Tracks mod. All credit to the creator.`.slice(0, 250));
   f.append("description", [
     `<p><b>GW Tank Tracks example.</b> A copy of <a href="${esc(bp.url)}">${esc(bp.title)}</a> by <b>${esc(bp.author)}</b>, made for the Golden's Wasteland server. All credit for the design goes to them.</p>`,
-    `<p><b>What changed:</b> its ${rep.swaps.length} wheels are now GW Tank Tracks blocks (an idler at the front and a drive sprocket at the back of each side, road wheels between), and ${rep.placed} track link blocks wrap over the top and round the ends of each side (${rep.replaced} fender armour blocks in the track's path were swapped for track links). Nothing else was changed.</p>`,
+    `<p><b>What changed:</b> its ${rep.swaps.length} wheels are now GW Tank Tracks blocks (an idler at the front and a drive sprocket at the back of each side, road wheels between), with the track belt built in, so each side is one wrapped track. Nothing else was changed.</p>`,
     `<p><b>Needs the <a href="https://mod.io/g/spaceengineers/m/gw-tank-tracks">GW Tank Tracks</a> mod</b> in the world.</p>`,
     `<p><b>Driving:</b> on the Golden's Wasteland server it turns like a tank with left/right (left stick on Xbox, A/D on PC). Sit in it and type <code>!tracks</code> for the commands. In other worlds it only drives forward and back.</p>`,
   ].join("\n"));
