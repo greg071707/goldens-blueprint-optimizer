@@ -1,0 +1,61 @@
+{
+ "id": "B8SU8LJV-pub",
+ "time": "2026-12-06T02:50:22.184Z",
+ "player": "Ericules1998",
+ "options": {
+  "mode": "goldens",
+  "conveyors": false,
+  "platforms": false,
+  "combo": false,
+  "concrete": "condensed",
+  "brass": false,
+  "convertOld": true,
+  "hidden": false,
+  "expireMinutes": 60
+ },
+ "status": "published",
+ "title": "4x Garage",
+ "author": "Ericules1998",
+ "link": "https://mod.io/g/spaceengineers/m/4x-garage",
+ "stats": {
+  "mode": "goldens",
+  "before": {
+   "blocks": 1495,
+   "pcu": 7863,
+   "mass": 7903298.400000001
+  },
+  "perPass": {
+   "convertOld": {
+    "changed": 1188,
+    "blocks": 1188,
+    "components": 0,
+    "byFamily": {
+     "br": 14,
+     "condensed": 0,
+     "basic": 1174
+    },
+    "unknown": []
+   },
+   "concrete": {
+    "variant": "condensed",
+    "changed": 10
+   }
+  },
+  "warnings": [],
+  "massRange": {
+   "min": 7859440.400000001,
+   "current": 7903298.400000001,
+   "max": 7903298.400000001
+  },
+  "after": {
+   "blocks": 1495,
+   "pcu": 7863,
+   "mass": 7984818.400000001
+  }
+ },
+ "account": "bot",
+ "hidden": false,
+ "expiresAt": "2026-12-06T03:50:22.928Z",
+ "modId": 6575552,
+ "url": "https://mod.io/g/spaceengineers/m/4x-garage-optimized-new-concrete"
+}
