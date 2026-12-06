@@ -1,0 +1,77 @@
+{
+ "id": "CD4E7DPF-pub",
+ "time": "2026-12-06T21:39:29.671Z",
+ "player": "Noobpunisher",
+ "options": {
+  "mode": "goldens",
+  "conveyors": true,
+  "platforms": true,
+  "combo": true,
+  "concrete": "condensed",
+  "brass": true,
+  "convertOld": false,
+  "hidden": false,
+  "expireMinutes": 1440
+ },
+ "status": "published",
+ "title": "NTC - Pandaemonium Bunker",
+ "author": "NeuroSplash",
+ "link": "https://mod.io/g/spaceengineers/m/pandaemonium-bunker",
+ "stats": {
+  "mode": "goldens",
+  "before": {
+   "blocks": 19840,
+   "pcu": 57017,
+   "mass": 22539546.79999999
+  },
+  "perPass": {
+   "concrete": {
+    "variant": "condensed",
+    "changed": 9714
+   },
+   "brass": {
+    "replaced": 7020,
+    "added": 1177,
+    "panels": {
+     "replaced": 4052,
+     "added": 463
+    },
+    "extenders": {
+     "replaced": 2968,
+     "added": 714
+    }
+   },
+   "platforms": {
+    "replaced": 0,
+    "added": 0,
+    "kind": "concrete"
+   },
+   "combo": {
+    "replaced": 0,
+    "added": 0
+   },
+   "conveyors": {
+    "replaced": 426,
+    "added": 142
+   }
+  },
+  "warnings": [
+   "Concrete is large grid only, so small grids (rotors, turrets, small ships) were left as they are."
+  ],
+  "massRange": {
+   "min": 7008070.800000034,
+   "current": 22539546.800000034,
+   "max": 29379104.800000034
+  },
+  "after": {
+   "blocks": 13713,
+   "pcu": 48334,
+   "mass": 59507620.79999999
+  }
+ },
+ "account": "bot",
+ "hidden": false,
+ "expiresAt": "2026-12-07T21:39:36.753Z",
+ "modId": 6577537,
+ "url": "https://mod.io/g/spaceengineers/m/ntc-pandaemonium-bunker-optimized"
+}
