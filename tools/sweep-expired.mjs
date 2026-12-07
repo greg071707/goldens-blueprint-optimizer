@@ -23,8 +23,14 @@ async function main() {
     if (j.data.length < 100) break;
   }
   const due = overdue(mods);
-  for (const m of due) { await deleteMod({ id: m.id, token }); console.log(`Deleted ${m.id} ${m.name}`); }
-  console.log(`${due.length} overdue of ${mods.length} items on the bot account.`);
+  // One item mod.io refuses must not stop the rest from being deleted; the run still fails at the end so it shows up red.
+  const failed = [];
+  for (const m of due) {
+    try { await deleteMod({ id: m.id, token }); console.log(`Deleted ${m.id} ${m.name}`); }
+    catch (e) { failed.push(m.id); console.error(e.message); }
+  }
+  console.log(`${due.length} overdue of ${mods.length} items on the bot account, ${due.length - failed.length} deleted.`);
+  if (failed.length) throw new Error(`Could not delete ${failed.length}: ${failed.join(", ")}`);
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) main().catch((e) => { console.error(e); process.exitCode = 1; });

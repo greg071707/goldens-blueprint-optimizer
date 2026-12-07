@@ -50,9 +50,11 @@ test("publish can upload hidden, reports the new item early, and the description
 
 test("deleteMod sends DELETE and treats an item that's already gone as done", async () => {
   const seen = [];
-  await deleteMod({ id: 5, token: "T", fetchImpl: async (u, i) => (seen.push([u, i.method]), new Response(null, { status: 204 })) });
+  await deleteMod({ id: 5, token: "T", fetchImpl: async (u, i) => (seen.push([u, i.method, i.headers]), new Response(null, { status: 204 })) });
   assert.match(seen[0][0], /\/games\/264\/mods\/5$/);
   assert.equal(seen[0][1], "DELETE");
+  // mod.io answers 415 to a DELETE without this header (the sweep failed every run from 2026-12-06 until it was added).
+  assert.equal(seen[0][2]["Content-Type"], "application/x-www-form-urlencoded");
   assert.equal(await deleteMod({ id: 5, token: "T", fetchImpl: async () => new Response(null, { status: 404 }) }), true);
   await assert.rejects(deleteMod({ id: 5, token: "T", fetchImpl: async () => Response.json({ error: { message: "no" } }, { status: 403 }) }), /refused to delete/);
 });

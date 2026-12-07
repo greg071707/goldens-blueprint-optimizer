@@ -109,9 +109,14 @@ export async function publish({ xml, thumb, original, requester, stats, token, v
   return mod.profile_url;
 }
 
-/** Deletes a published copy. mod.io answers 204; an item that's already gone counts as done. */
+/** Deletes a published copy. mod.io answers 204; an item that's already gone counts as done.
+ *  mod.io refuses a DELETE without "Content-Type: application/x-www-form-urlencoded" (415), even with no body. */
 export async function deleteMod({ id, token, fetchImpl = fetch }) {
-  const r = await fetchImpl(`${BASE}/games/${GAME}/mods/${id}`, { method: "DELETE", headers: { Accept: "application/json", Authorization: `Bearer ${token}` } });
+  const r = await fetchImpl(`${BASE}/games/${GAME}/mods/${id}`, {
+    method: "DELETE",
+    headers: { Accept: "application/json", Authorization: `Bearer ${token}`, "Content-Type": "application/x-www-form-urlencoded" },
+    body: "",
+  });
   if (r.ok || r.status === 404) return true;
   const body = await r.json().catch(() => ({}));
   throw new Error(`mod.io refused to delete ${id}: ${r.status} ${body?.error?.message || ""}`);
