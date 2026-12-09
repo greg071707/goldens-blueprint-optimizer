@@ -1,0 +1,56 @@
+{
+ "id": "G4T5N4S9",
+ "time": "2026-12-09T12:56:18.936Z",
+ "player": "NoObPuNiShEr698",
+ "options": {
+  "mode": "goldens",
+  "conveyors": true,
+  "platforms": true,
+  "combo": false,
+  "concrete": "condensed",
+  "brass": false,
+  "convertOld": false,
+  "hidden": false,
+  "expireMinutes": 60
+ },
+ "status": "preview",
+ "title": "NTC - Pandaemonium Bunker",
+ "author": "NeuroSplash",
+ "link": "https://mod.io/g/spaceengineers/m/pandaemonium-bunker",
+ "stats": {
+  "mode": "goldens",
+  "before": {
+   "blocks": 19840,
+   "pcu": 57017,
+   "mass": 12762256.800000018
+  },
+  "perPass": {
+   "concrete": {
+    "variant": "condensed",
+    "changed": 9714
+   },
+   "platforms": {
+    "replaced": 2677,
+    "added": 253,
+    "kind": "concrete"
+   },
+   "conveyors": {
+    "replaced": 426,
+    "added": 142
+   }
+  },
+  "warnings": [
+   "Concrete is large grid only, so small grids (rotors, turrets, small ships) were left as they are."
+  ],
+  "massRange": {
+   "min": 4141560.80000001,
+   "current": 12762256.80000001,
+   "max": 16545764.80000001
+  },
+  "after": {
+   "blocks": 17132,
+   "pcu": 51753,
+   "mass": 57699590.79999994
+  }
+ }
+}
