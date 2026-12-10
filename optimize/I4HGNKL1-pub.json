@@ -1,0 +1,53 @@
+{
+ "id": "I4HGNKL1-pub",
+ "time": "2026-12-10T22:23:45.267Z",
+ "player": "GHOST 141#3891",
+ "options": {
+  "mode": "vanilla",
+  "conveyors": true,
+  "platforms": false,
+  "combo": false,
+  "armor": "toHeavy",
+  "brass": false,
+  "convertOld": false,
+  "hidden": false,
+  "expireMinutes": 60
+ },
+ "status": "published",
+ "title": "GHOST ROVER",
+ "author": "DANBOND01",
+ "link": "https://mod.io/g/spaceengineers/m/ghost-rover",
+ "stats": {
+  "mode": "vanilla",
+  "before": {
+   "blocks": 2544,
+   "pcu": 21350,
+   "mass": 961241.8000000009
+  },
+  "perPass": {
+   "armor": {
+    "changed": 1199
+   },
+   "conveyors": {
+    "replaced": 6,
+    "added": 2
+   }
+  },
+  "warnings": [],
+  "massRange": {
+   "min": 922151.8000000002,
+   "current": 961241.8000000002,
+   "max": 1443823.8000000003
+  },
+  "after": {
+   "blocks": 2540,
+   "pcu": 21310,
+   "mass": 1441723.7999999968
+  }
+ },
+ "account": "bot",
+ "hidden": false,
+ "expiresAt": "2026-12-10T23:23:46.943Z",
+ "modId": 6585106,
+ "url": "https://mod.io/g/spaceengineers/m/ghost-rover-optimized"
+}
