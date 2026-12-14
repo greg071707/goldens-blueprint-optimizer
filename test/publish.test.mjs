@@ -105,3 +105,9 @@ test("converting together with other passes is named Optimized, New Concrete", (
   assert.equal(publishName(original, s), "Dune Crawler Mk2 (Optimized, New Concrete)");
   assert.match(summaryText(original, "Greg", s), /^Re-optimized copy/);
 });
+
+test("aluminum BRASS shapes name GW Modded Blocks & Ores in the description", () => {
+  const s = { ...stats, perPass: { brass: { replaced: 25, added: 1, panels: { replaced: 25, added: 1 }, extenders: { replaced: 0, added: 0 }, aluminum: 1 } } };
+  assert.match(descriptionHtml(original, "Greg", s), /GW Modded Blocks &amp; Ores \(mod\.io 6582790\)/);
+  assert.doesNotMatch(descriptionHtml(original, "Greg", stats), /6582790/);
+});

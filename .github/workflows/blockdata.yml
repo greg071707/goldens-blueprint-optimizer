@@ -3,7 +3,7 @@ name: Update block data
 on:
   workflow_dispatch:
   push:
-    paths: [server/Sandbox_config.sbc]
+    paths: [server/Sandbox_config.sbc, server/extra-mods.json]
   schedule:
     - cron: "41 9 * * 1"   # Mondays, picks up game and mod updates
 

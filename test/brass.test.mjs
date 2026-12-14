@@ -111,7 +111,7 @@ test("slopes, single cubes and other blocks are left alone", () => {
   const g = grid("Large", [[0, 0, 0]], "LargeBlockArmorBlock");
   g.blocks.push({ type: "CubeBlock", subtype: "LargeBlockArmorSlope", id: "CubeBlock/LargeBlockArmorSlope", min: [0, 0, 1], orient: { fwd: "Forward", up: "Up" }, color: "", skin: "" });
   const r = applyBrass(g, data);
-  assert.deepEqual(r, { panels: { replaced: 0, added: 0 }, extenders: { replaced: 0, added: 0 } });
+  assert.deepEqual(r, { panels: { replaced: 0, added: 0 }, extenders: { replaced: 0, added: 0 }, aluminum: 0 });
   assert.deepEqual(subs(g), ["LargeBlockArmorBlock", "LargeBlockArmorSlope"]);
 });
 
@@ -137,7 +137,7 @@ test("optimize: Golden's mode with BRASS shapes on large and small grids", () =>
   assert.deepEqual(g[1].blocks.map((b) => b.subtype), ["GW_BR_Light_BlockExtenderID_1x3_S"]);
   assert.equal(r.stats.before.blocks, 34);
   assert.equal(r.stats.after.blocks, 3);
-  assert.deepEqual(r.stats.perPass.brass, { replaced: 34, added: 3, panels: { replaced: 25, added: 1 }, extenders: { replaced: 9, added: 2 } });
+  assert.deepEqual(r.stats.perPass.brass, { replaced: 34, added: 3, panels: { replaced: 25, added: 1 }, extenders: { replaced: 9, added: 2 }, aluminum: 0 });
   // the result reads back and serializes stably
   const again = serializeBlueprint(parseBlueprint(r.xml));
   assert.equal(serializeBlueprint(parseBlueprint(again)), again);
@@ -159,4 +159,31 @@ test("optimize: old concrete converts first, then BRASS merges it", () => {
   const old = bp([gridXml("Large", line(4).map((c) => blk("AQD_LG_ReinforcedConcrete_Block", c)))]);
   const r = optimize(old, { mode: "goldens", convertOld: true, brass: true }, raw, rules);
   assert.deepEqual(parseBlueprint(r.xml).grids[0].blocks.map((b) => b.subtype), ["GW_BR_Reinforced_BlockExtenderID_1x4"]);
+});
+
+test("aluminum armor (GW Modded Blocks & Ores) uses its own BRASS line on large and small grids", () => {
+  const g = grid("Large", sheet(5), "GW_AL_LargeBlockArmorBlock");
+  const r = applyBrass(g, data);
+  assert.deepEqual(subs(g), ["GW_AL_GW_BR_Light_PanelThickID_1x5"]);
+  assert.equal(r.aluminum, 1);
+  const s = grid("Small", line(4), "GW_AL_SmallBlockArmorBlock");
+  const rs = applyBrass(s, data);
+  assert.deepEqual(subs(s), ["GW_AL_GW_BR_Light_BlockExtenderID_1x4_S"]);
+  assert.equal(rs.aluminum, 1);
+});
+
+test("steel armor next to aluminum armor stays in its own line", () => {
+  const g = grid("Large", line(6), "LargeBlockArmorBlock", (min) => (min[2] >= 3 ? { subtype: "GW_AL_LargeBlockArmorBlock", id: "CubeBlock/GW_AL_LargeBlockArmorBlock" } : {}));
+  const r = applyBrass(g, data);
+  assert.deepEqual(subs(g), ["GW_AL_GW_BR_Light_BlockExtenderID_1x3", "GW_BR_Light_BlockExtenderID_1x3"]);
+  assert.equal(r.aluminum, 1);
+});
+
+test("aluminum conveyors merge into aluminum 3-long conveyors", () => {
+  for (const a of ["ConveyorTube", "ConveyorTubeSmall", "ConveyorTubeDuct", "ConveyorTubeDuctSmall", "LargeBlockConveyorPipeSeamless"]) {
+    const from = `ConveyorConnector/GW_LW_${a}`, to = rules.conveyor3x[from];
+    assert.equal(to, `ConveyorConnector/GW_LW_${a}3X`);
+    assert.ok(data.has(from) && data.has(to), a);
+    assert.equal(Math.max(...data.size(to)), 3);
+  }
 });

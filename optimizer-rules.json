@@ -4,7 +4,12 @@
     "ConveyorConnector/ConveyorTubeSmall": "ConveyorConnector/ConveyorTubeSmall3X",
     "ConveyorConnector/ConveyorTubeDuct": "ConveyorConnector/ConveyorTubeDuct3X",
     "ConveyorConnector/ConveyorTubeDuctSmall": "ConveyorConnector/ConveyorTubeDuctSmall3X",
-    "ConveyorConnector/LargeBlockConveyorPipeSeamless": "ConveyorConnector/LargeBlockConveyorPipeSeamless3X"
+    "ConveyorConnector/LargeBlockConveyorPipeSeamless": "ConveyorConnector/LargeBlockConveyorPipeSeamless3X",
+    "ConveyorConnector/GW_LW_ConveyorTube": "ConveyorConnector/GW_LW_ConveyorTube3X",
+    "ConveyorConnector/GW_LW_ConveyorTubeSmall": "ConveyorConnector/GW_LW_ConveyorTubeSmall3X",
+    "ConveyorConnector/GW_LW_ConveyorTubeDuct": "ConveyorConnector/GW_LW_ConveyorTubeDuct3X",
+    "ConveyorConnector/GW_LW_ConveyorTubeDuctSmall": "ConveyorConnector/GW_LW_ConveyorTubeDuctSmall3X",
+    "ConveyorConnector/GW_LW_LargeBlockConveyorPipeSeamless": "ConveyorConnector/GW_LW_LargeBlockConveyorPipeSeamless3X"
   },
   "platforms": {
     "Large": {

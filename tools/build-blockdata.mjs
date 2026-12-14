@@ -64,6 +64,14 @@ export function readDefinitions(xml, out) {
   return n;
 }
 
+/** Copies blocks and component masses from `from` into `out` that `out` doesn't have yet. Returns blocks added. */
+export function addNew(out, from) {
+  let n = 0;
+  for (const [id, b] of Object.entries(from.blocks || {})) if (!(id in out.blocks)) { out.blocks[id] = b; n++; }
+  for (const [c, m] of Object.entries(from.compMass || {})) if (!(c in out.compMass)) out.compMass[c] = m;
+  return n;
+}
+
 function sbcFilesIn(dir) {
   const out = [], stack = [dir];
   while (stack.length) {
@@ -102,6 +110,29 @@ async function main() {
       console.log(`  ✗ ${m.name}: ${e.message}`);
     }
     out.mods.unshift(rec);
+  }
+  // Golden's mods that aren't in the server's mod list yet (server/extra-mods.json). They only add
+  // blocks the game and the server's mods don't already define, so they never change existing blocks.
+  let extra = [];
+  try {
+    extra = JSON.parse(fs.readFileSync(path.join(ROOT, "server/extra-mods.json"), "utf8")).mods || [];
+  } catch {}
+  for (const m of extra) {
+    if (world.mods.some((w) => String(w.id) === String(m.id))) continue;
+    const rec = { id: String(m.id), name: m.name, count: 0, extra: true };
+    try {
+      const r = await fetch(`${modioBase()}/games/${gid}/mods/${m.id}?api_key=${encodeURIComponent(key)}`);
+      if (!r.ok) throw new Error(`mod.io ${r.status}`);
+      const zip = await JSZip.loadAsync(await modioDownloadMod(gid, await r.json(), key));
+      const mine = { blocks: {}, compMass: {} };
+      for (const f of Object.values(zip.files)) if (!f.dir && /\.sbc$/i.test(f.name)) readDefinitions(await f.async("string"), mine);
+      rec.count = addNew(out, mine);
+      console.log(`  ✓ ${m.name} (extra): ${rec.count} new blocks of ${Object.keys(mine.blocks).length}`);
+    } catch (e) {
+      rec.error = e.message;
+      console.log(`  ✗ ${m.name} (extra): ${e.message}`);
+    }
+    out.mods.push(rec);
   }
   // Keep the new Golden's Building Blocks Mod (6572679) blocks until the server's mod list includes that mod.
   try {
