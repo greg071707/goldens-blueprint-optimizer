@@ -22,13 +22,22 @@ jobs:
         with:
           node-version: 20
       - run: npm install --no-audit --no-fund
-      - run: node tools/oil-modio.mjs
+      - name: Find
+        if: ${{ !contains(github.event.head_commit.message, 'release') }}
+        run: node tools/oil-modio.mjs
+      - name: Release
+        if: ${{ contains(github.event.head_commit.message, 'release') }}
+        run: |
+          git clone -q --depth 1 -b oil-mod https://github.com/greg071707/goldens-wasteland-component-trade /tmp/trade
+          (cd /tmp/trade/oilmod/mod && zip -qr "$GITHUB_WORKSPACE/oil-mod/GW-Oil-Industry-mod-0.3.zip" .)
+          ls -la oil-mod/
+          node tools/oil-modio-release.mjs
       - name: Save result
         if: always()
         run: |
           git config user.name "optimizer-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add oil-mod/result.json oil-mod/*.txt 2>/dev/null || true
+          rm -f oil-mod/*.zip
           git add oil-mod/
           git commit -m "Oil mod mod.io result [skip ci]" || exit 0
           git pull -q --rebase
