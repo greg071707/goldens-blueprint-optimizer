@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { readDefinitions } from "../tools/build-blockdata.mjs";
+import { readDefinitions, addNew } from "../tools/build-blockdata.mjs";
 import { BlockData } from "../optimizer/blockdata.mjs";
 
 const dir = new URL("./fixtures/defs/", import.meta.url);
@@ -52,4 +52,14 @@ test("carryOverGw keeps GW_ blocks the new build is missing, and never overrides
 test("carryOverGw copes with no earlier file", () => {
   const next = { blocks: {}, compMass: {} };
   assert.equal(carryOverGw(undefined, next), 0);
+});
+
+test("addNew only adds blocks and components that aren't defined yet", () => {
+  const out = { blocks: { "CubeBlock/A": { pcu: 1 } }, compMass: { SteelPlate: 20 } };
+  const n = addNew(out, { blocks: { "CubeBlock/A": { pcu: 99 }, "CubeBlock/B": { pcu: 2 } }, compMass: { SteelPlate: 1, GW_Alu: 5 } });
+  assert.equal(n, 1);
+  assert.equal(out.blocks["CubeBlock/A"].pcu, 1);
+  assert.equal(out.blocks["CubeBlock/B"].pcu, 2);
+  assert.equal(out.compMass.SteelPlate, 20);
+  assert.equal(out.compMass.GW_Alu, 5);
 });

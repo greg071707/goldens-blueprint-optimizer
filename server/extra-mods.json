@@ -1,0 +1,6 @@
+{
+  "note": "Golden's mods to read blocks from that aren't in Sandbox_config.sbc yet. Only blocks nobody else defines are added.",
+  "mods": [
+    { "id": "6582790", "name": "GW Modded Blocks & Ores" }
+  ]
+}
