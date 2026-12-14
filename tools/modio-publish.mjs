@@ -11,6 +11,9 @@ const stripLinks = (s) => String(s ?? "").replace(/https?:\/\/\S+|www\.\S+|\S+@\
 // The new concrete/BRASS mod as players find it on mod.io.
 export const MOD_NAME = "Golden's Building Blocks Mod";
 export const MOD_ID = 6572679;
+// Aluminum armor, aluminum conveyors and more.
+export const BLOCKS_ORES_NAME = "GW Modded Blocks & Ores";
+export const BLOCKS_ORES_ID = 6582790;
 
 const OTHER_PASSES = (stats) => Object.entries(stats?.perPass || {}).some(([k, p]) => k !== "convertOld" && (p.changed || p.added));
 const CONVERTED = (stats) => !!stats?.perPass?.convertOld?.changed;
@@ -70,6 +73,7 @@ export function descriptionHtml(original, requester, stats, expiresAt) {
     `<p>Blocks ${n(b.blocks)} → ${n(a.blocks)}, PCU ${n(b.pcu)} → ${n(a.pcu)}, mass ${n(b.mass)} kg → ${n(a.mass)} kg.</p>`,
     CONVERTED(stats) ? `<p><b>Converted from the old AQD concrete IDs to ${MOD_NAME} (mod.io ${MOD_ID}). Needs that mod.</b></p>` : "",
     stats.perPass?.brass?.added ? `<p><b>BRASS shapes:</b> uses Block Extenders and Thick panels from ${MOD_NAME} (mod.io ${MOD_ID}). Needs that mod to load.</p>` : "",
+    stats.perPass?.brass?.aluminum ? `<p><b>Aluminum BRASS shapes:</b> aluminum armor was merged into aluminum Block Extenders and Thick panels from ${esc(BLOCKS_ORES_NAME)} (mod.io ${BLOCKS_ORES_ID}). Needs that mod to load.</p>` : "",
     stats.perPass?.concrete?.changed ? `<p><b>Concrete:</b> Concrete is for large grids only and works best on stations. It needs ${MOD_NAME} (mod.io ${MOD_ID}) to load; small grids were left as they were.</p>` : "",
     expiresAt ? `<p><b>Temporary copy: this item is ${EXPIRY_MARK} at ${utc(expiresAt)}.</b> Subscribe and save your own copy of the blueprint in game before then.</p>` : "",
     `<p><i>Disclaimer: automated conversion, use at your own risk. Check conveyors and subgrids before relying on it. Mode: ${stats.mode === "goldens" ? "Golden's mods" : "Vanilla"}.</i></p>`,

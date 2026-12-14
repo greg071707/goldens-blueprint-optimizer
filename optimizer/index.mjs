@@ -72,7 +72,7 @@ export function optimize(xml, opts, blockdata, rules) {
     const r = grids.map((g) => applyBrass(g, data));
     const sum = (k) => r.reduce((s, x) => sumUp(s, x[k]), { replaced: 0, added: 0 });
     const panels = sum("panels"), extenders = sum("extenders");
-    stats.perPass.brass = { replaced: panels.replaced + extenders.replaced, added: panels.added + extenders.added, panels, extenders };
+    stats.perPass.brass = { replaced: panels.replaced + extenders.replaced, added: panels.added + extenders.added, panels, extenders, aluminum: r.reduce((n, x) => n + (x.aluminum || 0), 0) };
   }
   // 3) platforms / floor slabs
   //    (with concrete chosen: flat concrete → that concrete's Thick panels, large grid)

@@ -3,9 +3,13 @@
 //   2) straight runs of the cubes left over → that family's Block Extenders (1x8 down to 1x2)
 // Families: light armor → GW_BR_Light_, heavy armor → GW_BR_Heavy_, each concrete tier → its own
 // BRASS line (large grid only, the mod has no small-grid concrete). Small-grid BRASS IDs end in _S.
+// Aluminum armor (GW_AL_) → GW_AL_GW_BR_Light_, large and small grids.
 // Only plain cubes of one color and skin merge; every other block is left alone.
 import { placePlatforms } from "./platforms.mjs";
 import { footprint, allOrientations } from "../orient.mjs";
+
+// Aluminum armor's BRASS line comes from GW Modded Blocks & Ores (mod.io 6582790).
+export const ALUMINUM = "GW_AL_GW_BR_Light_";
 
 export const BRASS_FAMILIES = {
   Large: {
@@ -14,10 +18,12 @@ export const BRASS_FAMILIES = {
     "CubeBlock/GW_LG_Concrete_Block": "GW_BR_Concrete_",
     "CubeBlock/GW_LG_ReinforcedConcrete_Block": "GW_BR_Reinforced_",
     "CubeBlock/GW_LG_Condensed_ReinforcedConcrete_Block": "GW_BR_Condensed_",
+    "CubeBlock/GW_AL_LargeBlockArmorBlock": ALUMINUM,
   },
   Small: {
     "CubeBlock/SmallBlockArmorBlock": "GW_BR_Light_",
     "CubeBlock/SmallHeavyBlockArmorBlock": "GW_BR_Heavy_",
+    "CubeBlock/GW_AL_SmallBlockArmorBlock": ALUMINUM,
   },
 };
 const SIZES = [8, 7, 6, 5, 4, 3, 2];
@@ -121,10 +127,12 @@ function mergeExtenders(grid, data, from, prefix) {
   return { replaced, added };
 }
 
-/** Runs both steps on one grid. Returns {panels: {replaced, added}, extenders: {replaced, added}}. */
+/** Runs both steps on one grid. Returns {panels: {replaced, added}, extenders: {replaced, added}, aluminum}
+ *  (aluminum = BRASS blocks placed from the aluminum line). */
 export function applyBrass(grid, data) {
   const fams = BRASS_FAMILIES[grid.size] || {};
   const panels = { replaced: 0, added: 0 }, extenders = { replaced: 0, added: 0 };
+  let aluminum = 0;
   for (const [from, prefix] of Object.entries(fams)) {
     if (!data.has(from)) continue;
     const rule = panelRule(from, prefix, grid.size, data);
@@ -132,10 +140,12 @@ export function applyBrass(grid, data) {
       const r = placePlatforms(grid, data, { platforms: { [grid.size]: rule } });
       panels.replaced += r.replaced;
       panels.added += r.added;
+      if (prefix === ALUMINUM) aluminum += r.added;
     }
     const e = mergeExtenders(grid, data, from, prefix);
     extenders.replaced += e.replaced;
     extenders.added += e.added;
+    if (prefix === ALUMINUM) aluminum += e.added;
   }
-  return { panels, extenders };
+  return { panels, extenders, aluminum };
 }
