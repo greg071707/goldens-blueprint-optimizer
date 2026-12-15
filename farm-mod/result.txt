@@ -1,0 +1,5 @@
+ok created 6595113 https://mod.io/g/spaceengineers/m/goldens-wasteland-auto-farm
+  file id 8614135
+ok file 0.1
+ok gallery
+now: Golden's Wasteland Auto Farm | https://mod.io/g/spaceengineers/m/goldens-wasteland-auto-farm | visible 1 | file gw-auto-farm-mod-01-1f9t.zip v0.1 | tags Mod,Survival,Experimental,Block,NoScripts | images 1
