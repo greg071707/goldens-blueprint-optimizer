@@ -1,0 +1,41 @@
+name: GW Auto Farm mod.io
+
+on:
+  push:
+    branches: [tank-example]
+    paths:
+      - 'farm-mod/request.json'
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODIO_WRITE_TOKEN: ${{ secrets.MODIO_WRITE_TOKEN }}
+      MODIO_API_BASE: https://g-264.modapi.io/v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Zip the mod from the trade repo
+        run: |
+          git clone -q --depth 1 -b farm-mod https://github.com/greg071707/goldens-wasteland-component-trade /tmp/trade
+          v=$(node -p "require('./farm-mod/request.json').version")
+          (cd /tmp/trade/farmmod/mod && zip -qr "$GITHUB_WORKSPACE/farm-mod/GW-Auto-Farm-mod-$v.zip" .)
+          ls -la farm-mod/
+      - name: Publish
+        run: node tools/farm-modio.mjs
+      - name: Save result
+        if: always()
+        run: |
+          git config user.name "optimizer-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f farm-mod/*.zip
+          git add farm-mod/
+          git commit -m "Auto Farm mod.io result [skip ci]" || exit 0
+          git pull -q --rebase
+          git push -q

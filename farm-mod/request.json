@@ -1,0 +1,10 @@
+{
+ "mode": "create",
+ "version": "0.1",
+ "zip": "farm-mod/GW-Auto-Farm-mod-0.1.zip",
+ "name": "Golden's Wasteland Auto Farm",
+ "summary": "A farm block that plants and harvests by itself: give it seeds and ice, pick a crop, turn on Repeat. Slower than a vanilla Farm Plot, but nobody has to tend it. Xbox + PC, no scripts.",
+ "changelog": "0.1: First test version. Auto Farm block (large grid 1x1x1) with its own model.",
+ "images": ["farm-mod/img/auto-farm.jpg"],
+ "tags": ["Mod", "Survival", "Experimental", "Block", "NoScripts"]
+}
