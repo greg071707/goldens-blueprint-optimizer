@@ -26,6 +26,10 @@ await step("file " + req.version, async () => {
 await step("details", () => call("PUT", `/games/264/mods/${id}`, form({ name: req.name, summary: req.summary,
   description: fs.readFileSync("oil-mod/description.html", "utf8") }), { "Content-Type": "application/x-www-form-urlencoded" }));
 await step("logo", () => { const f = new FormData(); f.append("logo", blob("oil-mod/img/logo.jpg"), "logo.jpg"); return call("POST", `/games/264/mods/${id}/media`, f); });
+if (req.deleteImages?.length) await step("delete old images", () => {
+  const p = new URLSearchParams(); req.deleteImages.forEach((n) => p.append("images[]", n));
+  return call("DELETE", `/games/264/mods/${id}/media`, p, { "Content-Type": "application/x-www-form-urlencoded" });
+});
 await step("gallery", () => {
   const f = new FormData();
   req.images.forEach((p, i) => f.append("image" + (i + 1), blob(p), p.split("/").pop()));

@@ -1,21 +1,17 @@
 {
  "mode": "release",
  "id": 6582918,
- "version": "0.3",
- "zip": "oil-mod/GW-Oil-Industry-mod-0.3.zip",
+ "version": "0.4",
+ "zip": "oil-mod/GW-Oil-Industry-mod-0.4.zip",
  "name": "Golden's Wasteland Oil Industry",
  "summary": "Crude oil for Space Engineers: distil it into diesel and fuel oil, fly diesel thrusters and jets, and run a cargo-ship marine engine that drives a 300 MW generator. Xbox + PC, no scripts.",
- "changelog": "0.3: Own models for every block, SE-style icons. Diesel thrusters and jets redone in a vanilla style, all with a conveyor port on the back. Oil Power Plant replaced by Marine Diesel Engine + Shaft Generator + Drive Shafts. New: Catalytic Cracker, Diesel Jet Engines, Diesel Jerry Can, Plastic. Bitumen is cracked back into diesel and fuel oil. Fuel Oil is now an ore.",
+ "changelog": "0.4: Every model redone with original designs. Conveyor ports now use the game's own port shape, at least 2 on every block. Moving parts: thruster and jet compressors spin with thrust, Shaft Generator couplings and fan, Drive Shafts turn, Diesel Generator fans and valve springs move. Drive Shafts are now an engine-type block so they can spin. New looks for the tower, still, pumps (fuel dispensers), tanks and cracker.",
  "images": [
-  "oil-mod/img/power-plant.jpg",
-  "oil-mod/img/diesel.jpg",
-  "oil-mod/img/refining.jpg",
-  "oil-mod/img/icons.png"
+  "oil-mod/img/icons-v04.png"
  ],
- "removeTags": [
-  "Modpack"
- ],
- "addTags": [
-  "NoScripts"
+ "removeTags": [],
+ "addTags": [],
+ "deleteImages": [
+  "icons.png"
  ]
 }
