@@ -6,12 +6,9 @@
  "name": "Golden's Wasteland Oil Industry",
  "summary": "Crude oil for Space Engineers: distil it into diesel and fuel oil, fly diesel thrusters and jets, and run a cargo-ship marine engine that drives a 300 MW generator. Xbox + PC, no scripts.",
  "changelog": "0.5: Fixed flickering faces on all blocks and the upside-down port stripes. New Fuel Oil Heater block feeds the Marine Diesel Engine, which now has an open frame with moving crossheads, a turning crankshaft and flywheel. New dropped-item models (drums, bitumen block, naphtha canister, plastic sheets) and 3D icons for every item.",
- "images": [
-  "oil-mod/img/icons-v05.png"
- ],
+ "images": [],
  "removeTags": [],
  "addTags": [],
- "deleteImages": [
-  "icons-v04.png"
- ]
+ "deleteImages": [],
+ "skipFile": true
 }
