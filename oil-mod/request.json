@@ -1,14 +1,16 @@
 {
  "mode": "release",
  "id": 6582918,
- "version": "0.5",
- "zip": "oil-mod/GW-Oil-Industry-mod-0.5.zip",
+ "version": "0.6",
+ "zip": "oil-mod/GW-Oil-Industry-mod-0.6.zip",
  "name": "Golden's Wasteland Oil Industry",
  "summary": "Crude oil for Space Engineers: distil it into diesel and fuel oil, fly diesel thrusters and jets, and run a cargo-ship marine engine that drives a 300 MW generator. Xbox + PC, no scripts.",
- "changelog": "0.5: Fixed flickering faces on all blocks and the upside-down port stripes. New Fuel Oil Heater block feeds the Marine Diesel Engine, which now has an open frame with moving crossheads, a turning crankshaft and flywheel. New dropped-item models (drums, bitumen block, naphtha canister, plastic sheets) and 3D icons for every item.",
- "images": [],
+ "changelog": "0.6: Marine Diesel Engine rebuilt as a V16 with 16 moving crossheads, a turning camshaft, spinning turbochargers, damper and flywheel. New GW Caged Ladder block (climbable, large and small grid). Fixed upside-down symbols and see-through panels on all blocks. Thruster and jet conveyor ports are visible again, and the big ones got a bottom port.",
+ "images": [
+  "oil-mod/img/icons-v06.png"
+ ],
  "removeTags": [],
  "addTags": [],
  "deleteImages": [],
- "skipFile": true
+ "skipFile": false
 }
