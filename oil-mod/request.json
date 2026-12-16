@@ -1,16 +1,26 @@
 {
  "mode": "release",
  "id": 6582918,
- "version": "0.6",
- "zip": "oil-mod/GW-Oil-Industry-mod-0.6.zip",
+ "version": "0.8",
+ "zip": "oil-mod/GW-Oil-Industry-mod-0.8.zip",
  "name": "Golden's Wasteland Oil Industry",
  "summary": "Crude oil for Space Engineers: distil it into diesel and fuel oil, fly diesel thrusters and jets, and run a cargo-ship marine engine that drives a 300 MW generator. Xbox + PC, no scripts.",
- "changelog": "0.6: Marine Diesel Engine rebuilt as a V16 with 16 moving crossheads, a turning camshaft, spinning turbochargers, damper and flywheel. New GW Caged Ladder block (climbable, large and small grid). Fixed upside-down symbols and see-through panels on all blocks. Thruster and jet conveyor ports are visible again, and the big ones got a bottom port.",
+ "changelog": "0.8: every block reworked with plated, chamfered housings, smoother curves and much more detail: panels, bolts, hatches, gauges, warning signs, lights, valves and piping. Fans that were hidden inside housings now show. Fixed faces being lit from behind and parts that could look see-through. 0.7: thruster and jet conveyor ports now sit where a hydrogen thruster has them, intake fans on the V16 and diesel generators, and new sounds for the engine, generators, drive shafts, refinery blocks, pump and heater.",
  "images": [
-  "oil-mod/img/icons-v06.png"
+  "oil-mod/img/icons-v08.png",
+  "oil-mod/img/power-plant-v08.jpg",
+  "oil-mod/img/v16-v08.jpg",
+  "oil-mod/img/diesel-v08.jpg",
+  "oil-mod/img/refining-v08.jpg"
  ],
  "removeTags": [],
  "addTags": [],
- "deleteImages": [],
+ "deleteImages": [
+  "icons-v05.png",
+  "icons-v06.png",
+  "power-plant.jpg",
+  "diesel.jpg",
+  "refining.jpg"
+ ],
  "skipFile": false
 }
