@@ -1,0 +1,5 @@
+ok created 6598191 https://mod.io/g/spaceengineers/m/goldens-wasteland-plane-parts-decor
+  file id 8621426
+ok file 0.2
+ok gallery
+now: Golden's Wasteland Plane Parts (Decor) | https://mod.io/g/spaceengineers/m/goldens-wasteland-plane-parts-decor | visible 1 | file gw-plane-parts-mod-02-7ays.zip v0.2 | tags Mod,Survival,Experimental,Block,NoScripts | images 2
