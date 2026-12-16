@@ -1,0 +1,31 @@
+<h2>Golden's Wasteland Plane Parts</h2>
+<p><strong>Decorative propellers, helicopter rotors, jet engines and VTOL lift fans</strong> for small and large grid planes and helicopters. Made for the <strong>Golden's Wasteland</strong> crossplay server.</p>
+<p><strong>DECORATION ONLY: every block in this mod adds zero propulsion.</strong> They are thruster-type blocks with 1 newton of force (nothing you could ever notice) and almost no power draw, so the blades can spin. <strong>Real thrusters still have to move your ship.</strong> The jet flame does no damage.</p>
+<p><strong>Data only, no scripts: works on Xbox and PC.</strong> Find them in the build menu under <strong>GW Plane Parts (Decor)</strong>, or search "Decor".</p>
+<p><em>Experimental: still being tested on the server.</em></p>
+
+<h2>Blocks (small and large grid, 18 in all)</h2>
+<p>Every part takes <strong>one block</strong> of build space. The model keeps its full size and reaches through the blocks around it, since it is only decoration. Collision is just that one block.</p>
+<table>
+<tr><th>Part</th><th>Small grid</th><th>Large grid</th><th>Attach by</th></tr>
+<tr><td>Propeller, 2 / 3 / 4 blades</td><td>2.4-2.6 m</td><td>7.5-8 m</td><td>back of the housing</td></tr>
+<tr><td>Pusher Propeller</td><td>2.4 m</td><td>7.5 m</td><td>back of the housing (faces the other way)</td></tr>
+<tr><td>Radial Engine with Propeller</td><td>3 m prop</td><td>6.5 m prop</td><td>firewall end</td></tr>
+<tr><td>Helicopter Main Rotor</td><td>9 m, 4 blades</td><td>26 m, 5 blades</td><td>mast foot, on the roof</td></tr>
+<tr><td>Helicopter Tail Rotor</td><td>1.6 m</td><td>5 m</td><td>either end</td></tr>
+<tr><td>Jet Engine (turbofan)</td><td>1.5 x 3.5 m</td><td>2.5 x 7.5 m</td><td>any side (the block is the nacelle centre)</td></tr>
+<tr><td>VTOL Lift Fan</td><td>1.5 m</td><td>2.5 m</td><td>any side</td></tr>
+</table>
+
+<h2>Throttle animation</h2>
+<ul>
+<li>Block on, no throttle its way: the blades turn slowly (idle).</li>
+<li>Throttle in its direction (W for a nose prop, climbing or hovering for a main rotor; dampeners count too): it spins up to full speed over a few seconds, and spins back down when you let go.</li>
+<li>Jet engines: the fan spins up the same way and the exhaust flame grows and shrinks with how much throttle you give.</li>
+<li>Like vanilla atmospheric thrusters, they spin up only inside a planet's atmosphere.</li>
+<li>Point it like a thruster that pushes your ship forward: air goes out the back.</li>
+</ul>
+<p>This uses the game's own propeller system (the one that spins the fan in a vanilla atmospheric thruster), which has an idle and a full speed with a smooth ramp. A blade speed that follows the exact throttle percentage would need a script, and scripted mods don't run on Xbox.</p>
+
+<h2>Lag</h2>
+<p>The spinning is drawn only on each player's own screen (never on the server), and only within 150 m (small grid) or 400 m (large grid). On Golden's Wasteland a server plugin lets <strong>6 spinning parts per ship</strong> run at once; extra ones are switched off and stay on the ship as decoration. Type <strong>!decolimit info</strong> in chat to see the limit.</p>

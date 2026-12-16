@@ -1,0 +1,10 @@
+{
+ "mode": "create",
+ "version": "0.2",
+ "zip": "plane-mod/GW-Plane-Parts-mod-0.2.zip",
+ "name": "Golden's Wasteland Plane Parts (Decor)",
+ "summary": "Decorative propellers, helicopter rotors, jet engines and VTOL lift fans for small and large grid. Zero propulsion: they just look the part and spin with your throttle. One block each. Xbox + PC, no scripts.",
+ "changelog": "0.2: First public test. 18 blocks (props 2/3/4 blade, pusher, radial engine, heli main and tail rotor, jet engine, lift fan; small and large grid), one block of build space each, no propulsion.",
+ "images": ["plane-mod/img/all-parts.jpg", "plane-mod/img/logo.jpg"],
+ "tags": ["Mod", "Survival", "Experimental", "Block", "NoScripts"]
+}

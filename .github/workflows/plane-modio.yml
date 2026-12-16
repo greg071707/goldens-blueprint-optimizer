@@ -1,0 +1,41 @@
+name: GW Plane Parts mod.io
+
+on:
+  push:
+    branches: [tank-example]
+    paths:
+      - 'plane-mod/request.json'
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODIO_WRITE_TOKEN: ${{ secrets.MODIO_WRITE_TOKEN }}
+      MODIO_API_BASE: https://g-264.modapi.io/v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Zip the mod from the trade repo
+        run: |
+          git clone -q --depth 1 -b plane-parts-mod https://github.com/greg071707/goldens-wasteland-component-trade /tmp/trade
+          v=$(node -p "require('./plane-mod/request.json').version")
+          (cd /tmp/trade/planemod/mod && zip -qr "$GITHUB_WORKSPACE/plane-mod/GW-Plane-Parts-mod-$v.zip" .)
+          ls -la plane-mod/
+      - name: Publish
+        run: node tools/plane-modio.mjs
+      - name: Save result
+        if: always()
+        run: |
+          git config user.name "optimizer-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f plane-mod/*.zip
+          git add plane-mod/
+          git commit -m "Plane Parts mod.io result [skip ci]" || exit 0
+          git pull -q --rebase
+          git push -q
