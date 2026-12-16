@@ -1,2 +1,6 @@
+  file id 8621124
+ok file 0.6
 ok details
-now: Golden's Wasteland Oil Industry | file gw-oil-industry-mod-05-isqu.zip v0.5 | tags Mod,Survival,Experimental,Block,NoScripts | images 4
+ok logo
+ok gallery
+now: Golden's Wasteland Oil Industry | file gw-oil-industry-mod-06-0tgk.zip v0.6 | tags Mod,Survival,Experimental,Block,NoScripts | images 5
