@@ -1,7 +1,2 @@
-  file id 8620722
-ok file 0.5
 ok details
-ok logo
-ok delete old images
-ok gallery
 now: Golden's Wasteland Oil Industry | file gw-oil-industry-mod-05-isqu.zip v0.5 | tags Mod,Survival,Experimental,Block,NoScripts | images 4
