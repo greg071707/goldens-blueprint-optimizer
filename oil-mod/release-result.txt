@@ -1,8 +1,7 @@
-  file id 8609857
-ok file 0.3
+  file id 8617793
+ok file 0.4
 ok details
 ok logo
+ok delete old images
 ok gallery
-ok remove tags
-ok add tags
-now: Golden's Wasteland Oil Industry | file gw-oil-industry-mod-03-3gaa.zip v0.3 | tags Mod,Survival,Experimental,Block,NoScripts | images 4
+now: Golden's Wasteland Oil Industry | file gw-oil-industry-mod-04-1uej.zip v0.4 | tags Mod,Survival,Experimental,Block,NoScripts | images 4
