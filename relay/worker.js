@@ -21,7 +21,9 @@ const memHits = new Map();
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    const allowed = (env.ALLOWED_ORIGIN || "").replace(/\/+$/, "");
+    // One address, or several separated by commas (so an old and a new address can both work).
+    const origins = (env.ALLOWED_ORIGIN || "").split(",").map((s) => s.trim().replace(/\/+$/, "")).filter(Boolean);
+    const allowed = origins.includes(origin) ? origin : origins[0];
     const cors = { "Access-Control-Allow-Origin": allowed || "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", Vary: "Origin" };
     const reply = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
