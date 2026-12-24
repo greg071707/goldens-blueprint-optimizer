@@ -12,7 +12,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       MODIO_WRITE_TOKEN: ${{ secrets.MODIO_WRITE_TOKEN }}
       MODIO_API_BASE: https://g-264.modapi.io/v1
@@ -29,7 +29,7 @@ jobs:
         if: ${{ contains(github.event.head_commit.message, 'release') }}
         run: |
           git clone -q --depth 1 -b oil-mod https://github.com/greg071707/goldens-wasteland-component-trade /tmp/trade
-          (cd /tmp/trade/oilmod/mod && zip -qr "$GITHUB_WORKSPACE/oil-mod/GW-Oil-Industry-mod-0.12.zip" .)
+          (cd /tmp/trade/oilmod/mod && zip -qr "$GITHUB_WORKSPACE/oil-mod/GW-Oil-Industry-mod-0.13.zip" .)
           ls -la oil-mod/
           node tools/oil-modio-release.mjs
       - name: Save result
