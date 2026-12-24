@@ -1,6 +1,6 @@
-  file id 8653884
-ok file 0.12
+  file id 8660251
+ok file 0.13
 ok details
 ok logo
 ok gallery
-now: Golden's Wasteland Oil Industry | file gw-oil-industry-mod-012-apc1.zip v0.12 | tags Mod,Survival,Experimental,Block,NoScripts | images 7
+now: Golden's Wasteland Oil Industry | file gw-oil-industry-mod-013-c5rf.zip v0.13 | tags Mod,Survival,Experimental,Block,NoScripts | images 9
