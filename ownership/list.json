@@ -1,0 +1,208 @@
+[
+ {
+  "id": 6610193,
+  "name": "GW Tiered Power &amp; Tools",
+  "by": "GoldensWasteland",
+  "tags": [
+   "Mod",
+   "Safe",
+   "Block",
+   "Production",
+   "NoScripts"
+  ],
+  "file": 8643517,
+  "summary": "Tier 2 and Tier 3 solar panels, wind turbines, drills, grinders, welders and ore detectors for Golden's Wasteland. Vanilla models, data only, works on Xbox and PC.",
+  "description": "<p><strong>GW Tiered Power &amp; Tools</strong> adds stronger versions of the vanilla power blocks and ship tools. Find them in the G-menu under <strong>GW Tiers</strong> (each family is one variant group). Vanilla blocks are Tier 1 and stay as they are.</p>\n<table>\n<thead>\n<tr>\n<th>Block</th>\n<th>Tier 2</th>\n<th>Tier 3</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Solar Panel (large / small)</td>\n<td>2x power (320 / 80 kW)</td>\n<td>4x power (640 / 160 kW)</td>\n</tr>\n<tr>\n<td>Wind Turbine (large)</td>\n<td>2x power (800 kW)</td>\n<td>4x power (1.6 MW)</td>\n</tr>\n<tr>\n<td>Drill (large / small)</td>\n<td>25% bigger cutting radius, about 2x the rock per pass</td>\n<td>50% bigger, about 3.4x the rock per pass</td>\n</tr>\n<tr>\n<td>Grinder (large / small)</td>\n<td>2.0 / 1.8 m reach (vanilla 1.4 / 1.3)</td>\n<td>2.8 / 2.4 m reach</td>\n</tr>\n<tr>\n<td>Welder (large / small)</td>\n<td>3.0 / 1.8 m reach (vanilla 2.26 / 1.3)</td>\n<td>4.0 / 2.4 m reach</td>\n</tr>\n<tr>\n<td>Ore Detector (large / small)</td>\n<td>300 / 100 m (vanilla 150 / 50)</td>\n<td>500 / 200 m</td>\n</tr>\n</tbody>\n</table>\n<p>Cost: Tier 2 takes 2x the vanilla parts plus superconductors, Tier 3 takes 4x plus more superconductors. PCU is the same as vanilla, so higher tiers save PCU and space.</p>\n<p>Tool reach grows forward from the tool head, so a bigger grinder doesn't reach back into your own ship. Weld and grind speed per block is set by the world (welder/grinder speed settings); higher tiers reach more blocks at once.</p>\n<p>Data only, no scripts: works on <strong>Xbox and PC</strong>. Uses the game's own models, so it stays light on older consoles.</p>\n<p>Made for the Golden's Wasteland server as our own replacement for the tiered solar/wind and tiered tools mods we used before.</p>\n<hr>\n<p><strong>Golden's Wasteland</strong></p>\n<ul>\n<li>Discord: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a></li>\n<li>Website: <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></li>\n</ul>"
+ },
+ {
+  "id": 6610189,
+  "name": "GW Speed 1.5x",
+  "by": "GoldensWasteland",
+  "tags": [
+   "Mod",
+   "Safe",
+   "Other",
+   "NoScripts"
+  ],
+  "file": 8643509,
+  "summary": "Faster ships for Golden's Wasteland: large grids 150 m/s, small grids 160 m/s, and rockets 50% faster so they can still catch them. Data only, works on Xbox and PC.",
+  "description": "<p><strong>GW Speed 1.5x</strong> raises the ship speed limit for Golden's Wasteland.</p>\n<ul>\n<li><strong>Large grid:</strong> 150 m/s (vanilla 100)</li>\n<li><strong>Small grid:</strong> 160 m/s (vanilla 100), so small craft keep their edge</li>\n<li><strong>Rockets:</strong> rocket launcher and homing rockets launch, accelerate and fly 50% faster (300 m/s and 225 m/s top speed), so they can still hit a fast ship. Range and damage stay vanilla.</li>\n</ul>\n<p>Data only, no scripts: works on <strong>Xbox and PC</strong>, in personal worlds and on servers. It only changes the two speed values in the game's environment, so it works alongside sky box mods (including the GW Wasteland planet's sky). Torpedoes and turrets are not changed.</p>\n<p>Made for the Golden's Wasteland server as our own replacement for the 1.5x speed mod we used before.</p>\n<hr>\n<p><strong>Golden's Wasteland</strong></p>\n<ul>\n<li>Discord: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a></li>\n<li>Website: <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></li>\n</ul>"
+ },
+ {
+  "id": 6609814,
+  "name": "GW Ballast Tanks &amp; Propellers (Submarines)",
+  "by": "GoldensWasteland",
+  "tags": [
+   "Mod",
+   "Experimental",
+   "Block",
+   "NoScripts"
+  ],
+  "file": 8682808,
+  "summary": "Ballast Tanks and electric ship propellers *** designs, 5 sizes) for submarines and boats on Golden's Wasteland. Only the tanks make ships float and only propellers work under water. Needs the server's GwWater water. Xbox + PC, no scripts.",
+  "description": "<p><strong>Build submarines and boats on Golden's Wasteland.</strong></p>\n<p>This mod adds the blocks you need to sail and dive in the Season 4 ocean (build menu, category \"GW Submarine\"):</p>\n<ul>\n<li><strong>Ballast Tank</strong> (1x1x1, large and small grid): lifts 40 t (large) or 1 t (small) of ship.</li>\n<li><strong>Ballast Tank 3x3x3</strong> (large and small grid): lifts <strong>2,560 t</strong> (large) or <strong>64 t</strong> (small). It takes 27 times the space of a 1x1x1 tank but lifts <strong>64 times</strong> as much, so one big tank beats a pile of small ones.</li>\n<li><strong>Propeller</strong> (large and small grid): an electric propeller that runs on power. <strong>Under water every other thruster stops</strong>, so boats and subs need propellers to move. Near the sea it only runs in the water; away from the sea it is a weak atmospheric thruster, and in space it does nothing.</li>\n</ul>\n<h3>17 ship propellers (new in 1.3)</h3>\n<p>Ship screws with 3, 4 or 5 blades, a controllable pitch screw, a seven-bladed submarine screw, skewed, tip-raked and surface-piercing screws, a Kort nozzle, a pump-jet, contra-rotating screws, a Z-drive, an azipod, a tunnel bow thruster, a rim-drive, a Voith-Schneider propeller and a paddle wheel. All original models with turning blades, in five sizes for large and small grid.</p>\n<p><strong>The design is only looks: same size, same push.</strong> One propeller moves this much at 30 m/s in the Golden's Wasteland sea:</p>\n<ul>\n<li>1x1x1: 25 t (large grid), 1.5 t (small grid)</li>\n<li>2x2x2: 120 t, 7 t</li>\n<li>3x3x3: 800 t, 17 t</li>\n<li>5x5x5: 6,000 t, 50 t</li>\n<li>7x7x7: 20,000 t, 120 t</li>\n</ul>\n<p>They need power. Like the plain Propeller, near the sea they only run in the water.</p>\n<h3>Real waves (new in 1.3)</h3>\n<p>The mod also holds the moving waves that the server's water plugin (GwWater 1.6) puts around players, so boats rock on the very waves you see. You can't build them, and without the plugin they never appear.</p>\n<p><strong>Only Ballast Tanks make a ship float.</strong> A ship without working tanks sinks, and a ship heavier than its tanks can lift sinks too (the Submarine panel says \"TOO HEAVY, add tanks\"). A wrecked tank floods, so shooting a sub's tanks sinks it.</p>\n<h3>The tank slider</h3>\n<p>Open a tank's terminal and move its slider:</p>\n<ul>\n<li><strong>0</strong>: blow the tanks: rise fast and ride high</li>\n<li><strong>100</strong> (default): a normal boat, floats half under water</li>\n<li><strong>140 to 160</strong>: <strong>hold depth</strong>: the sub stays where it is (the tanks trim themselves)</li>\n<li><strong>200</strong>: dive (full)</li>\n<li><strong>Turn the tank off</strong>: it keeps its air and floats like a normal boat</li>\n</ul>\n<p>The change is smooth, like water being pumped in or out. While you sit in the sub, a small \"Submarine\" panel shows your depth, the sea floor below, rising or sinking, tank lift against ship weight, and your propellers (type <code>!water hud off</code> to hide it).</p>\n<p>Tip: put the slider on your toolbar (+ and - actions) to dive and climb while you pilot.</p>\n<blockquote>\n<p><strong>Needs the GwWater water, version 1.3 or newer.</strong> The tanks, the propellers and the \"thrusters stop under water\" rule only work where GwWater runs: on the Golden's Wasteland server (GwWater server plugin). Anywhere else the tank is just a Space Ball with a new name and the propeller is a weak atmospheric thruster.</p>\n</blockquote>\n<p>Data only, no scripts: works on Xbox, PlayStation and PC.</p>\n<p><strong>Experimental:</strong> new for Season 4 and still being tested on the server. Numbers may change. Please report bugs in the Golden's Wasteland Discord.</p>\n<hr>\n<p><strong>Golden's Wasteland</strong><br>Discord: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a><br>Website: <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>"
+ },
+ {
+  "id": 6598191,
+  "name": "Golden's Wasteland Plane Parts (Decor)",
+  "by": "GoldensWasteland",
+  "tags": [
+   "Mod",
+   "Survival",
+   "Experimental",
+   "Block",
+   "NoScripts"
+  ],
+  "file": 8621426,
+  "summary": "Decorative propellers, helicopter rotors, jet engines and VTOL lift fans for small and large grid. Zero propulsion: they just look the part and spin with your throttle. One block each. Xbox + PC, no scripts.",
+  "description": "<h2>Golden's Wasteland Plane Parts</h2>\n<p><strong>Decorative propellers, helicopter rotors, jet engines and VTOL lift fans</strong> for small and large grid planes and helicopters. Made for the <strong>Golden's Wasteland</strong> crossplay server.</p>\n<p><strong>DECORATION ONLY: every block in this mod adds zero propulsion.</strong> They are thruster-type blocks with 1 newton of force (nothing you could ever notice) and almost no power draw, so the blades can spin. <strong>Real thrusters still have to move your ship.</strong> The jet flame does no damage.</p>\n<p><strong>Data only, no scripts: works on Xbox and PC.</strong> Find them in the build menu under <strong>GW Plane Parts (Decor)</strong>, or search \"Decor\".</p>\n<p><em>Experimental: still being tested on the server.</em></p>\n\n<h2>Blocks (small and large grid, 18 in all)</h2>\n<p>Every part takes <strong>one block</strong> of build space. The model keeps its full size and reaches through the blocks around it, since it is only decoration. Collision is just that one block.</p>\n<table>\n<tr><th>Part</th><th>Small grid</th><th>Large grid</th><th>Attach by</th></tr>\n<tr><td>Propeller, 2 / 3 / 4 blades</td><td>2.4-2.6 m</td><td>7.5-8 m</td><td>back of the housing</td></tr>\n<tr><td>Pusher Propeller</td><td>2.4 m</td><td>7.5 m</td><td>back of the housing (faces the other way)</td></tr>\n<tr><td>Radial Engine with Propeller</td><td>3 m prop</td><td>6.5 m prop</td><td>firewall end</td></tr>\n<tr><td>Helicopter Main Rotor</td><td>9 m, 4 blades</td><td>26 m, 5 blades</td><td>mast foot, on the roof</td></tr>\n<tr><td>Helicopter Tail Rotor</td><td>1.6 m</td><td>5 m</td><td>either end</td></tr>\n<tr><td>Jet Engine (turbofan)</td><td>1.5 x 3.5 m</td><td>2.5 x 7.5 m</td><td>any side (the block is the nacelle centre)</td></tr>\n<tr><td>VTOL Lift Fan</td><td>1.5 m</td><td>2.5 m</td><td>any side</td></tr>\n</table>\n\n<h2>Throttle animation</h2>\n<ul>\n<li>Block on, no throttle its way: the blades turn slowly (idle).</li>\n<li>Throttle in its direction (W for a nose prop, climbing or hovering for a main rotor; dampeners count too): it spins up to full speed over a few seconds, and spins back down when you let go.</li>\n<li>Jet engines: the fan spins up the same way and the exhaust flame grows and shrinks with how much throttle you give.</li>\n<li>Like vanilla atmospheric thrusters, they spin up only inside a planet's atmosphere.</li>\n<li>Point it like a thruster that pushes your ship forward: air goes out the back.</li>\n</ul>\n<p>This uses the game's own propeller system (the one that spins the fan in a vanilla atmospheric thruster), which has an idle and a full speed with a smooth ramp. A blade speed that follows the exact throttle percentage would need a script, and scripted mods don't run on Xbox.</p>\n\n<h2>Lag</h2>\n<p>The spinning is drawn only on each player's own screen (never on the server), and only within 150 m (small grid) or 400 m (large grid). On Golden's Wasteland a server plugin lets <strong>6 spinning parts per ship</strong> run at once; extra ones are switched off and stay on the ship as decoration. Type <strong>!decolimit info</strong> in chat to see the limit.</p>"
+ },
+ {
+  "id": 6595113,
+  "name": "Golden's Wasteland Auto Farm",
+  "by": "GoldensWasteland",
+  "tags": [
+   "Mod",
+   "Survival",
+   "Experimental",
+   "Block",
+   "NoScripts"
+  ],
+  "file": 8646378,
+  "summary": "A farm block that plants and harvests by itself: give it seeds and ice, pick a crop, turn on Repeat. Slower than a vanilla Farm Plot, but nobody has to tend it. Xbox + PC, no scripts.",
+  "description": "<h2>Golden's Wasteland Auto Farm</h2>\n<p><strong>A farm block that plants and harvests by itself.</strong> It is slower than a vanilla Farm Plot, but nobody has to tend it. Made for the <strong>Golden's Wasteland</strong> crossplay server.</p>\n<p><strong>Data only, no scripts: works on Xbox and PC.</strong> Find it in the build menu under <strong>GW Farming</strong>: the <strong>Auto Farm</strong>, a large grid 1x1x1 planter bed with a robot gantry.</p>\n<p><em>Experimental: still being tested on the server. Numbers may change.</em></p>\n<h2>How to use it</h2>\n<ol>\n<li>Build an Auto Farm and connect it to cargo with a conveyor. The ports are on the <strong>bottom</strong> and on the <strong>back</strong> (the side with the tank and pump).</li>\n<li>Put <strong>seeds</strong> and <strong>ice</strong> in that cargo. Seeds come from the vanilla Food Processor (Garden tab: 1 crop makes 1 seed).</li>\n<li>Open the Auto Farm's production tab, queue the crop you want and turn on <strong>Repeat</strong>.</li>\n<li>That's it. It plants a seed, grows it, harvests the crop into cargo and plants the next seed, for as long as it has seeds, ice and power.</li>\n</ol>\n<h2>Crops</h2>\n<table>\n<tbody>\n<tr>\n<th>Crop</th>\n<th>Auto Farm</th>\n<th>Vanilla Farm Plot</th>\n<th>Ice per seed</th>\n</tr>\n<tr>\n<td>Mushrooms</td>\n<td>18 min, 2 crops</td>\n<td>12 min, 2-3 crops</td>\n<td>9 kg</td>\n</tr>\n<tr>\n<td>Vegetables</td>\n<td>30 min, 2 crops</td>\n<td>20 min, 2-3 crops</td>\n<td>15 kg</td>\n</tr>\n<tr>\n<td>Grain</td>\n<td>45 min, 2 crops</td>\n<td>30 min, 2-3 crops</td>\n<td>22.5 kg</td>\n</tr>\n<tr>\n<td>Fruit</td>\n<td>52.5 min, 2 crops</td>\n<td>35 min, 2-3 crops</td>\n<td>26.2 kg</td>\n</tr>\n</tbody>\n</table>\n<p>Each harvest uses 1 seed, like vanilla. An Auto Farm makes about half the food of a Farm Plot that someone keeps replanting. Power: 0.05 MW while growing.</p>\n<h2>Water Tanks (new in 0.2)</h2>\n<p>Connect a <strong>Water Tank</strong> to your Irrigation System and Farm Plots with conveyors. It fills while the irrigation system runs and keeps your plots watered when it runs out of ice or is switched off. Find them under <strong>GW Farming</strong>.</p>\n<ul>\n<li><strong>Water Tank</strong> (large grid): 100,000 L</li>\n<li><strong>Water Tank XL</strong> (large grid 3x3x3): 1,500,000 L</li>\n<li><strong>Water Tank</strong> (small grid): 5,000 L</li>\n<li><strong>Water Tank XL</strong> (small grid 3x3x3): 50,000 L</li>\n</ul>\n<p>Uses the game's tank models. Water tanks don't take gas bottles.</p>\n<h2>Server settings</h2>\n<p>The times above are real minutes on the Golden's Wasteland server, which runs assemblers at 18x speed. In a world with a different assembler speed the times change with it (at 1x they are 18 times longer). The world's assembler efficiency setting does not change the seed and ice cost, and crops can't be disassembled back into seeds.</p>\n<p><em>Report problems in the <a href=\"https://discord.gg/eTD9NEyC9s\">Golden's Wasteland Discord</a>.</em></p>\n<hr>\n<h2>Golden's Wasteland</h2>\n<p>Join the community, report bugs and get help on our <strong>Discord</strong>: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a></p>\n<p>Server website (Season 4 news, to-do list, votes): <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>"
+ },
+ {
+  "id": 6582918,
+  "name": "Golden's Wasteland Oil Industry",
+  "by": "GoldensWasteland",
+  "tags": [
+   "Mod",
+   "Survival",
+   "Experimental",
+   "Block",
+   "NoScripts"
+  ],
+  "file": 8660251,
+  "summary": "Crude oil for Space Engineers: distil it into diesel and fuel oil, fly diesel thrusters and jets, and run a cargo-ship marine engine that drives a 300 MW generator. Xbox + PC, no scripts.",
+  "description": "<h2>Golden's Wasteland Oil Industry</h2>\n<p><strong>Crude oil as a new power source.</strong> Mine it, distil it, burn it. Diesel for your thrusters and jet engines, and a cargo-ship marine engine that spins a generator for reactor-sized power. Made for the <strong>Golden's Wasteland</strong> crossplay server.</p>\n<p><strong>Data only, no scripts: works on Xbox and PC.</strong> Every block has its own detailed model, built to look like real equipment: plated housings with hatches, gauges, warning signs, lights and piping, game-style conveyor ports, and moving parts: spinning compressors in the thrusters and jets, turning shafts and couplings, intake and radiator fans, and valve springs on the diesel generators. Each machine has its own sound. Everything is in the build menu under <strong>GW Oil Industry</strong>.</p>\n<p><em>Experimental: still being tested on the server. Numbers may change.</em></p>\n\n<h2>How it works</h2>\n<ol>\n<li><strong>Mine Crude Oil</strong> from oil deposits, like ice.</li>\n<li><strong>Distil it</strong> in the Oil Distillation Tower (or the cheap Oil Field Still). 100 kg Crude Oil gives 35 kg Refined Diesel, 30 kg Fuel Oil, 15 kg Bitumen and 10 kg Naphtha.</li>\n<li><strong>Refined Diesel</strong> goes into a Diesel Pump, which fills Diesel Tanks for thrusters, jets and generators.</li>\n<li><strong>Fuel Oil</strong> feeds the Marine Diesel Engine, which drives a Shaft Generator.</li>\n<li><strong>Naphtha</strong> becomes Plastic in the assembler. <strong>Bitumen</strong> goes back in the tower and is cracked into more diesel and fuel oil.</li>\n</ol>\n\n<h2>Oil power plant</h2>\n<ul>\n<li><strong>Fuel Oil Heater</strong>: purifier skid that heats and cleans Fuel Oil and feeds the engine.</li>\n<li><strong>Marine Diesel Engine</strong> (3x4x6): a V16 marine diesel. All 16 crossheads and piston rods slide in their guides, the camshaft turns in the V, and the twin turbochargers, front damper and flywheel spin. Takes heated fuel from the Fuel Oil Heater (ports at the front: bottom and both sides) and turns the shaft flange at the back.</li>\n<li><strong>Marine V16 Engines: Front End, Link and Back End</strong> (3x4x5, 3x4x4, 3x4x5): three full working V16s that join front to back into one long engine. Each makes 300 MW large / 15 MW small on its own. The joint faces carry a shaft port exactly one block above a conveyor port, so fuel and shaft power flow along the row. Front End + Back End looks like one 32-cylinder engine; add Link V16s between them to make it as long as you like.</li>\n<li><strong>Shaft Generator</strong> (3x3x4): 300 MW on large grid, 15 MW on small grid, the same as a large reactor.</li>\n<li><strong>Drive Shaft</strong> (1 or 3 blocks long): links the engine and the generator at a distance. The shaft turns while power flows.</li>\n</ul>\n<p>Put the generator straight onto the engine's flange (both on the same floor), or run Drive Shafts between them. A large engine at full load burns about 1,200 kg of Fuel Oil an hour.</p>\n\n<h2>Diesel blocks</h2>\n<ul>\n<li><strong>Diesel Thrusters</strong> (4 sizes): the same push as hydrogen thrusters for a third of the litres. Work in space and atmosphere.</li>\n<li><strong>Diesel Jet Engines</strong> (4 sizes): atmosphere only, 25% more push than atmospheric thrusters, low fuel use.</li>\n<li>Conveyor ports sit <strong>where a hydrogen thruster has them</strong>: on the back, and on the big ones also on the bottom and both sides.</li>\n<li><strong>Diesel Tanks</strong> (4 sizes), <strong>Diesel Pump</strong>, <strong>Diesel Generator</strong> (twice a hydrogen engine).</li>\n<li><strong>Diesel Jerry Can</strong>: carry 150 L by hand. Optional; nothing needs it.</li>\n</ul>\n\n<h2>Access</h2>\n<ul>\n<li><strong>GW Caged Ladder</strong> (large and small grid): a climbable safety-yellow caged ladder. Stack it up the side of the tall oil blocks to reach the top without a jetpack.</li>\n</ul>\n\n<h2>Refining</h2>\n<ul>\n<li><strong>Oil Distillation Tower</strong>: crude column with platforms and a fired heater. Has upgrade ports on the back.</li>\n<li><strong>Oil Field Still</strong>: cheap early-game still. Slower and wastes a quarter of the oil.</li>\n<li><strong>Catalytic Cracker</strong>: upgrade module for the tower. +15% output, more power use.</li>\n<li><strong>Plastic</strong>: new component made from Naphtha. Used in the oil blocks.</li>\n</ul>\n\n<h2>Notes</h2>\n<ul>\n<li>Crude Oil spawns in asteroids. On a planet it only appears where the planet's ore map includes it.</li>\n<li>Blocks collide as their full box for now.</li>\n<li>Please report bugs in the Golden's Wasteland Discord.</li>\n</ul>"
+ },
+ {
+  "id": 6582801,
+  "name": "GW Modded Guns &amp; Handhelds",
+  "by": "GoldensWasteland",
+  "tags": [
+   "Mod"
+  ],
+  "file": 8664053,
+  "summary": "yes its all here",
+  "description": "<p>The modded guns and handheld tools used on the Golden's Wasteland server.</p>\n<hr>\n<h2>Golden's Wasteland</h2>\n<p>Join the community, report bugs and get help on our <strong>Discord</strong>: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a></p>\n<p>Server website (Season 4 news, to-do list, votes): <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>"
+ },
+ {
+  "id": 6582790,
+  "name": "GW Modded Blocks &amp; Ores",
+  "by": "GoldensWasteland",
+  "tags": [
+   "Mod"
+  ],
+  "file": 8664065,
+  "summary": "Condensed concrete, condensed heavy armor, Reinforced concrete, Aluminum armor, Aluminum conveyors, Warheads, Ore generators, Tools Custom ore generation and more.",
+  "description": "<p>The modded blocks and ores used on the Golden's Wasteland server. Also needed by the GW Wasteland Planet (Season 4) for its Sulfur, Aluminum and Titanium ores.</p>\n<hr>\n<h2>Golden's Wasteland</h2>\n<p>Join the community, report bugs and get help on our <strong>Discord</strong>: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a></p>\n<p>Server website (Season 4 news, to-do list, votes): <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>"
+ },
+ {
+  "id": 6577441,
+  "name": "GW Wasteland Planet (Season 4 test)",
+  "by": "GoldensWasteland",
+  "tags": [
+   "Mod",
+   "Planet",
+   "NoScripts"
+  ],
+  "file": 8682810,
+  "summary": "WW1 wasteland ocean planet for Golden's Wasteland Season 4. Test build 0.1. No scripts: works on Xbox and PC.",
+  "description": "<h2>GW Wasteland Planet: Season 4 (version 1.5)</h2>\n<p>The planet for the Golden's Wasteland Season 4 server. Golden's Wasteland, original work. No scripts (data only), so it loads on Xbox and PC.</p>\n<p><strong>⚠ Some features need the server's plugins.</strong> The sea you see is a visible surface layer only. Ships floating and water drag come from the GwWater plugin on the Golden's Wasteland server. In single player or on other servers grids sink straight through the sea to the seabed. Base-building cave systems (GwCaves) and the mining-hole refill with the Sunday ore reset (GwVoxelRefill) are also server plugins and don't happen in other worlds. Everything else (terrain, landmarks, ores, trees, weather, sky) works anywhere.</p>\n<p><strong>Sulfur, Aluminum and Titanium:</strong> these three ores come from the separate GW Modded Blocks &amp; Ores mod. Add that mod to your world too if you want them.</p>\n<h2>The world</h2>\n<ul>\n<li>A WW1 wasteland: front-line belts of shell-cratered mud and trench clay, dead-grass lowlands, burnt ground, radioactive blast craters, green oases with frozen ice ponds.</li>\n<li>Five continents and six islands, at least 8 km of sea between them. Sea floor about 1,000 m down.</li>\n<li>Tall hills, mesas, spires and sea cliffs; beaches, boulder shores and white chalk cliffs on the coasts.</li>\n<li>A shield volcano island over 3,500 m high, a spiral plateau with one ledge road, a 76 km canyon and a deep slot ravine.</li>\n<li>Landmarks to find: Sentinel Stones, Widow's Veil Falls (frozen), Rosewater Lagoon, Painted Ridges, Hundred Steps, Broken Gate, Silent Watch, Old Kings' Tombs, glowing grottoes, and one landmark on every small island.</li>\n<li>Dense dead forests and Thornwalls, long walls of dead forest and boulders you can only cross at a few passes.</li>\n<li>Ores: iron, nickel and silicon everywhere; cobalt and magnesium in hills and around the volcano; silver and gold in the mountains; uranium and platinum in the blast zones; ice under oasis ponds, the seabed and the poles; plus Sulfur, Aluminum and Titanium.</li>\n<li>Two huge open-pit mines on the equator: one only uranium, one only platinum.</li>\n<li>Breathable air up to about 12 km. Atmospheric thrusters work at full power up to about 4 km.</li>\n<li>Moonlit sky, and every weather lets wind turbines make power.</li>\n</ul>\n<h2>How to try it</h2>\n<p>Subscribe, make a Creative world with this mod added, open the spawn menu, choose Planets, pick the GW Wasteland planet and place it.</p>\n<hr>\n<h2>Golden's Wasteland</h2>\n<p>Join the community, report bugs and get help on our <strong>Discord</strong>: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a></p>\n<p>Server website (Season 4 news, to-do list, votes): <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>"
+ },
+ {
+  "id": 6575526,
+  "name": "Silo (New Concrete)",
+  "by": "GoldensWasteland",
+  "tags": [
+   "Blueprint",
+   "Base",
+   "Large_Grid",
+   "Safe"
+  ],
+  "file": 8573793,
+  "summary": "Converted copy of \"Silo\" by Ericules1998, requested by Ericules1998 on the Golden's Wasteland Blueprint Optimizer: old AQD concrete blocks changed to Golden's Building Blocks Mod. Not the original; all credit to the creator.",
+  "description": "<p><strong>Converted copy.</strong> This blueprint was converted on the Golden's Wasteland Blueprint Optimizer at the request of <strong>Ericules1998</strong>. It is not the original.</p>\n<p><strong>Original build:</strong> <a href=\"https://mod.io/g/spaceengineers/m/silo\">Silo</a> by <strong>Ericules1998</strong>. All credit for the design goes to them.</p>\n<p><strong>Changes:</strong></p>\n<ul>\n<li>241 old concrete blocks converted to Golden's Building Blocks Mod</li>\n</ul>\n<p>Blocks 2,067 → 2,067, PCU 8,473 → 8,473, mass 1,589,150 kg → 1,589,150 kg.</p>\n<p><strong>Converted from the old AQD concrete IDs to Golden's Building Blocks Mod (mod.io 6572679). Needs that mod.</strong></p>\n<p><strong>Temporary copy: this item is deleted automatically at 2026-12-06 ***** UTC.</strong> Subscribe and save your own copy of the blueprint in game before then.</p>\n<p><em>Disclaimer: automated conversion, use at your own risk. Check conveyors and subgrids before relying on it. Mode: Golden's mods.</em></p>\n<hr>\n<h2>Golden's Wasteland</h2>\n<p>Join the community, report bugs and get help on our <strong>Discord</strong>: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a></p>\n<p>Server website (Season 4 news, to-do list, votes): <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>"
+ },
+ {
+  "id": 6575048,
+  "name": "Golden's Wasteland Tank template (GW Tank Tracks)",
+  "by": "GoldensWasteland",
+  "tags": [
+   "Blueprint",
+   "Rover",
+   "Small_Grid",
+   "Safe"
+  ],
+  "file": 8576601,
+  "summary": "GW Tank Tracks example: copy of \"Golden's Wasteland Tank template\" by christian031501 with GW track wheels and track links. Needs the GW Tank Tracks mod. All credit to the creator.",
+  "description": "<p><strong>⚠ Needs the GW Tank Tracks mod, and a server plugin for tank steering.</strong> This blueprint turns like a tank only on a server running the GwTracks plugin (the Golden's Wasteland server). In single player or on other servers it drives forward and back but can't turn.</p>\n<p><strong>GW Tank Tracks example.</strong> A copy of <a href=\"https://mod.io/g/spaceengineers/m/goldens-wasteland-tank-template\">Golden's Wasteland Tank template</a> by <strong>christian031501</strong>, made for the Golden's Wasteland server. All credit for the design goes to them.</p>\n<p><strong>What changed:</strong> its 12 wheels are now GW Tank Tracks pieces with the track belt built in: an idler end at the front and a drive sprocket end at the back of each side, road wheel pieces between. Nothing else was changed.</p>\n<p><strong>Needs the <a href=\"https://mod.io/g/spaceengineers/m/gw-tank-tracks\">GW Tank Tracks</a> mod</strong> (version 1.2 or later) in the world.</p>\n<p><strong>Driving:</strong> on the Golden's Wasteland server it turns like a tank with left/right (left stick on Xbox, A/D on PC). Sit in it and type <code>!tracks</code> for the commands. In other worlds it only drives forward and back.</p>\n<hr>\n<h2>Golden's Wasteland</h2>\n<p>Join the community, report bugs and get help on our <strong>Discord</strong>: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a></p>\n<p>Server website (Season 4 news, to-do list, votes): <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>"
+ },
+ {
+  "id": 6574187,
+  "name": "GW Tank Tracks",
+  "by": "GoldensWasteland",
+  "tags": [
+   "Mod",
+   "Block"
+  ],
+  "file": 8576600,
+  "summary": "Tank tracks for Golden's Wasteland: road wheel pieces with the track belt built in, plus sprocket and idler ends. Tanks turn with left/right on the GW server.",
+  "description": "<p><strong>⚠ Tank steering needs a server plugin.</strong> The blocks load anywhere (Xbox and PC, no scripts), but tank-style turning (skid steer, turning on the spot, the !tracks chat commands) comes from the GwTracks plugin on the Golden's Wasteland server. In single player or on other servers a vehicle with only track wheels drives forward and back but can't turn. Add normal steering wheels at the front (a half-track) if you want it to turn there.</p>\n<p><strong>GW Tank Tracks</strong> adds original track blocks, made for the Golden's Wasteland server. Find them under <strong>GW Tank Tracks</strong> in the build menu.</p>\n<p>Every GW track wheel has a ring of track links round its rim that rolls with the wheel, so the track moves as you drive (works on Xbox and PC, no scripts). A track guard runs over the top and round the ends. All of it is cosmetic: grip and collision are the game's normal wheel.</p>\n<ul>\n<li><strong>Track Road Wheel</strong> (1x1, 3x3): a road wheel with the belt over and under it. Put them wheel to wheel along each side.</li>\n<li><strong>Track Drive Sprocket End A / End B</strong>: the belt wraps round a drive sprocket. Use at one end (usually the back). Most of the pull.</li>\n<li><strong>Track Idler End A / End B</strong>: the belt wraps round an idler. Use at the other end (usually the front). No drive.</li>\n</ul>\n<p>End A and End B curve opposite ways. If the curve faces into the track, swap to the other one. All come in large and small grid, with left and right versions. Suspension height is fixed so the belt stays lined up with the wheel. Vanilla wheels are not changed.</p>\n<h3>Driving</h3>\n<p>Track wheels can't steer. On the Golden's Wasteland server the GwTracks plugin drives each side from your left/right input (left stick on Xbox, A/D on PC), so the tank skids and turns on the spot. Put at least 2 track wheels on each side. Add normal steering wheels at the front for a half-track. In other worlds (single player, other servers) a track tank only drives forward and back.</p>\n<h3>Chat commands (Golden's Wasteland server)</h3>\n<p>Sit in the tank's cockpit or seat, open chat and type:</p>\n<ul>\n<li><code>!tracks</code> : help</li>\n<li><code>!tracks heavy</code> / <code>!tracks fast</code> / <code>!tracks climb</code> : driving mode for all track wheels.</li>\n<li><code>!tracks setup</code> : use the default mode.</li>\n<li><code>!tracks turn 1-10</code> : how sharp it turns (1 gentle, 10 sharpest).</li>\n<li><code>!tracks off</code> / <code>!tracks on</code> : tank turning off or on for this vehicle.</li>\n<li><code>!tracks info</code> : shows if it counts as a tank, half-track or normal vehicle.</li>\n<li><code>!tracks remove</code> : forget this vehicle's mode and turn settings.</li>\n</ul>\n<h3>Controller toolbar switches (no typing)</h3>\n<ul>\n<li>Name any block <strong>[Tracks]</strong> and put its On/Off on your toolbar: switches tank turning on and off.</li>\n<li>Name another block <strong>[Tracks Mode]</strong> and put its On/Off on your toolbar: each press changes the driving mode.</li>\n</ul>\n<h3>Admin commands</h3>\n<ul>\n<li><code>!tracks admin reload</code> : reload GwTracks.json.</li>\n<li><code>!tracks admin list</code> : list tanks.</li>\n<li><code>!tracks admin flip</code> / <code>!tracks admin swap</code> : fix the turn direction if tanks turn the wrong way.</li>\n</ul>\n<p><em>Version 1.2 (test). Report problems in the Golden's Wasteland Discord.</em></p>\n<hr>\n<h2>Golden's Wasteland</h2>\n<p>Join the community, report bugs and get help on our <strong>Discord</strong>: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a></p>\n<p>Server website (Season 4 news, to-do list, votes): <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>"
+ },
+ {
+  "id": 6573418,
+  "name": "Golden's Wasteland Tank template (GwTracks)",
+  "by": "GoldensWasteland",
+  "tags": [
+   "Blueprint",
+   "Rover",
+   "Small_Grid",
+   "Safe"
+  ],
+  "file": 8570080,
+  "summary": "GwTracks example: copy of \"Golden's Wasteland Tank template\" by christian031501 with all 12 wheels set as track wheels, so it turns like a tank on the Golden's Wasteland server. All credit to the creator.",
+  "description": "<p><strong>⚠ Tank steering needs a server plugin.</strong> This blueprint turns like a tank only on a server running the GwTracks plugin (the Golden's Wasteland server). In single player or on other servers it drives forward and back but can't turn, because steering is off on every wheel.</p>\n<p><strong>GwTracks example.</strong> A copy of <a href=\"https://mod.io/g/spaceengineers/m/goldens-wasteland-tank-template\">Golden's Wasteland Tank template</a> by <strong>christian031501</strong>, made for the Golden's Wasteland server. It is not the original; all credit for the design goes to them.</p>\n<p><strong>What changed:</strong> Steering is turned off on all 12 wheels (4 were still steering), so every wheel is a track wheel. Nothing else was changed.</p>\n<p><strong>How it drives on Golden's Wasteland:</strong> the server's GwTracks plugin turns it like a tank. Forward and back drive as normal, and left/right (A/D or the controller's left stick) push one side forward and the other back. Standing still, it turns on the spot. No setup needed.</p>\n<p><strong>Optional:</strong> sit in it and type <code>!tracks heavy</code>, <code>!tracks fast</code> or <code>!tracks climb</code> for a driving mode, or <code>!tracks info</code> to check it counts as a tank. Want a half-track? Turn Steering back on for the front two wheels.</p>\n<p><em>Only works as a tank on a server running GwTracks. In other worlds the wheels can't steer, so it won't turn.</em></p>\n<hr>\n<h2>Golden's Wasteland</h2>\n<p>Join the community, report bugs and get help on our <strong>Discord</strong>: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a></p>\n<p>Server website (Season 4 news, to-do list, votes): <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>"
+ },
+ {
+  "id": 6572679,
+  "name": "Golden's Building Blocks Mod",
+  "by": "GoldensWasteland",
+  "tags": [
+   "Mod",
+   "Large_Grid",
+   "Safe",
+   "Block",
+   "NoScripts"
+  ],
+  "file": 8568770,
+  "summary": "TEST BUILD for Golden's Wasteland. Three concrete tiers (Concrete, Reinforced, Condensed Reinforced), condensed heavy armor, and BRASS ramps, slopes and panels for large and small grids. All blocks 1 PCU. Shapes from the BRASS mod, used with permissi",
+  "description": "<p>Test build for the Golden's Wasteland server. Not for general use yet.</p>\n<p> </p>\n<p>Contents: Concrete, Reinforced Concrete and Condensed Reinforced Concrete tiers; condensed heavy armor; BRASS ramps, slopes, extenders and panels for large and small grids. All blocks are 1 PCU. Adds a Concrete component (20 Stone -&gt; 1 Concrete in the assembler).</p>\n<p> </p>\n<p>Credit: the ramp, slope, extender and panel shapes come from the BRASS mod (commissioned by XDOC), used with the permission of its creators. Please support the original BRASS mod.</p>\n<hr>\n<h2>Golden's Wasteland</h2>\n<p>Join the community, report bugs and get help on our <strong>Discord</strong>: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a></p>\n<p>Server website (Season 4 news, to-do list, votes): <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>"
+ },
+ {
+  "id": 6570919,
+  "name": "Flakturm Tower (Optimized)",
+  "by": "GoldensWasteland",
+  "tags": [
+   "Blueprint",
+   "Base",
+   "Large_Grid",
+   "Safe"
+  ],
+  "file": 8565168,
+  "summary": "Re-optimized copy of \"Flakturm Tower\" by christian031501, requested by Admin test on the Golden's Wasteland Blueprint Optimizer. Not the original; all credit to the creator.",
+  "description": "<p><strong>Re-optimized copy.</strong> This blueprint was re-optimized on the Golden's Wasteland Blueprint Optimizer at the request of <strong>Admin test</strong>. It is not the original.</p>\n<p><strong>Original build:</strong> <a href=\"https://mod.io/g/spaceengineers/m/flakturm-tower\">Flakturm Tower</a> by <strong>christian031501</strong>. All credit for the design goes to them.</p>\n<p><strong>Changes:</strong></p>\n<ul>\n<li>1,243 concrete blocks → 115 Thick concrete panels (5x5 and 3x3)</li>\n<li>735 armor blocks → Reinforced Concrete (AQD Concrete mod)</li>\n</ul>\n<p>Blocks 6,427 → 5,299, PCU 22,430 → 21,302, mass 18,924,058 kg → 19,853,182 kg.</p>\n<p><strong>Concrete:</strong> Concrete is for large grids only and works best on stations. It needs the AQD Concrete mod (Golden's take) to load; small grids were left as they were.</p>\n<p><em>Disclaimer: automated conversion, use at your own risk. Check conveyors and subgrids before relying on it. Mode: Golden's mods.</em></p>\n<hr>\n<h2>Golden's Wasteland</h2>\n<p>Join the community, report bugs and get help on our <strong>Discord</strong>: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a></p>\n<p>Server website (Season 4 news, to-do list, votes): <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>"
+ }
+]
