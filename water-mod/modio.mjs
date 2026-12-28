@@ -124,6 +124,19 @@ async function ballast(me) {
   return zip;
 }
 
+/** What all mods of the server weigh with the new files among them. Consoles take 3 GB at most. */
+async function sizes(ids, fresh) {
+  const limit = 3 * 1024 ** 3, rows = [];
+  for (const id of ids) {
+    const m = await call("GET", `/games/264/mods/${id}`), f = m.modfile, zip = fresh[id];
+    rows.push({ id, name: m.name, version: zip ? "new" : f.version, download: zip ? zip.length : f.filesize, unpacked: zip ? [...list(zip).values()].reduce((sum, x) => sum + x.full, 0) : f.filesize_uncompressed, before: [f.filesize, f.filesize_uncompressed] });
+  }
+  const sum = (of) => rows.reduce((all, r) => all + of(r), 0), mb = (n) => Math.round(n / 1e6) + " MB";
+  result.sizes = rows;
+  say(`all ${rows.length} mods of the server: download ${mb(sum((r) => r.before[0]))} before, ${mb(sum((r) => r.download))} now; unpacked ${mb(sum((r) => r.before[1]))} before, ${mb(sum((r) => r.unpacked))} now; limit ${mb(limit)}`);
+  need(sum((r) => r.download) < limit, "the mods are over the 3 GB that consoles take");
+}
+
 async function upload(what, key, zip) {
   need((await call("GET", `/games/264/mods/${what.id}`)).modfile.id === what.expects, `${key}: the live file changed in the last minute`);
   const f = new FormData();
@@ -155,6 +168,7 @@ try {
   if (req.compare) await compare(req.compare);
   const p = await planet(me), b = await ballast(me);
   say(`ready: ${req.planet.name} ${p.length} bytes, ${req.ballast.name} ${b.length} bytes`);
+  if (req.serverMods) await sizes(req.serverMods, { [req.planet.id]: p, [req.ballast.id]: b });
   if (req.mode === "release") {
     need(result.planet.content === req.planet.content, "the new planet is not the one that was checked");
     await upload(req.ballast, "ballast", b);
