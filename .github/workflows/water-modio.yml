@@ -1,0 +1,42 @@
+name: Planet and Ballast Tank mod on mod.io
+
+# "check" in water-mod/request.json reads the live files, builds the new ones and compares them. It changes nothing on mod.io.
+# "release" does the same and then uploads the two files, but only if they are byte for byte the ones the last check saw.
+
+on:
+  push:
+    branches: [water-modio]
+    paths: ['water-mod/request.json']
+
+permissions:
+  contents: write
+
+concurrency: water-modio
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MODIO_WRITE_TOKEN: ${{ secrets.MODIO_WRITE_TOKEN }}
+      MODIO_API_BASE: https://g-264.modapi.io/v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Get the tools and the new files
+        run: |
+          git clone -q --depth 1 -b gwwater-1.6 https://github.com/greg071707/goldens-wasteland-component-trade "$RUNNER_TEMP/tools"
+          git clone -q --depth 1 -b gwwater-1.6-dist https://github.com/greg071707/goldens-wasteland-component-trade "$RUNNER_TEMP/files"
+      - name: Build, check and (only for a release) upload
+        run: node water-mod/modio.mjs
+      - name: Save the result
+        if: always()
+        run: |
+          git config user.name "water-mod-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add water-mod/result.json || exit 0
+          git commit -m "mod.io result [skip ci]" || exit 0
+          git pull -q --rebase
+          git push -q
