@@ -1,0 +1,70 @@
+{
+ "mode": "check",
+ "at": "2026-12-28T13:08:15.050Z",
+ "log": [
+  "signed in as GoldensWasteland",
+  "GW Wasteland Planet (Season 4 test): live is 1.8, gw-wasteland-planet-18-xbox-mo-5jwt.zip, 192973448 bytes, added 2026-12-27T08:31:19.000Z",
+  "GW-Wasteland-Planet-1.8.zip: 89 files kept as they were, 4 sea files new, 5 old ones out (Models/GW/GW_SeaFoam.mwm, Textures/GW/Water/GW_Sea_stormFoam_alphamask.dds, Textures/GW/Water/GW_Sea_stormFoam_cm.dds, Textures/GW/Water/GW_Sea_storm_cm.dds, Textures/GW/Water/GW_Sea_storm_alphamask.dds), 197 MB",
+  "planet: gone Models/GW/GW_SeaFoam.mwm, Textures/GW/Water/GW_Sea_stormFoam_alphamask.dds, Textures/GW/Water/GW_Sea_stormFoam_cm.dds, Textures/GW/Water/GW_Sea_storm_cm.dds, Textures/GW/Water/GW_Sea_storm_alphamask.dds; new Textures/GW/Water/GW_Sea_cm.dds, Textures/GW/Water/GW_Sea_alphamask.dds; changed Models/GW/GW_SeaSphere.mwm, Data/GW_PlanetGeneratorDefinitions.sbc",
+  "planet: 93 files, content 843a3012a1a05d340c1386ab30a3d765b605e58a68321f918777571ca09d2ab7",
+  "GW Ballast Tanks &amp; Propellers (Submarines): live is 1.2, gw-ballast-tank-12-modio-uploa-6hcx.zip, 55667 bytes, added 2026-12-23T04:34:39.000Z",
+  "Ballast Tank mod: 5 files before, 1150 now; all 8 definitions that are live today are still in it, 184 are new",
+  "ready: GW-Wasteland-Planet-1.8.zip 197065828 bytes, GW-Ballast-Tank-1.3.zip 70107402 bytes",
+  "check only: nothing was changed on mod.io"
+ ],
+ "planet": {
+  "name": "GW Wasteland Planet (Season 4 test)",
+  "page": "https://mod.io/g/spaceengineers/m/gw-wasteland-planet-season-4-test",
+  "summary": "WW1 wasteland ocean planet for Golden's Wasteland Season 4. Test build 0.1. No scripts: works on Xbox and PC.",
+  "description": "<h2>GW Wasteland Planet: Season 4 (version 1.5)</h2>\n<p>The planet for the Golden's Wasteland Season 4 server. Golden's Wasteland, original work. No scripts (data only), so it loads on Xbox and PC.</p>\n<p><strong>⚠ Some features need the server's plugins.</strong> The sea you see is a visible surface layer only. Ships floating and water drag come from the GwWater plugin on the Golden's Wasteland server. In single player or on other servers grids sink straight through the sea to the seabed. Base-building cave systems (GwCaves) and the mining-hole refill with the Sunday ore reset (GwVoxelRefill) are also server plugins and don't happen in other worlds. Everything else (terrain, landmarks, ores, trees, weather, sky) works anywhere.</p>\n<p><strong>Sulfur, Aluminum and Titanium:</strong> these three ores come from the separate GW Modded Blocks &amp; Ores mod. Add that mod to your world too if you want them.</p>\n<h2>The world</h2>\n<ul>\n<li>A WW1 wasteland: front-line belts of shell-cratered mud and trench clay, dead-grass lowlands, burnt ground, radioactive blast craters, green oases with frozen ice ponds.</li>\n<li>Five continents and six islands, at least 8 km of sea between them. Sea floor about 1,000 m down.</li>\n<li>Tall hills, mesas, spires and sea cliffs; beaches, boulder shores and white chalk cliffs on the coasts.</li>\n<li>A shield volcano island over 3,500 m high, a spiral plateau with one ledge road, a 76 km canyon and a deep slot ravine.</li>\n<li>Landmarks to find: Sentinel Stones, Widow's Veil Falls (frozen), Rosewater Lagoon, Painted Ridges, Hundred Steps, Broken Gate, Silent Watch, Old Kings' Tombs, glowing grottoes, and one landmark on every small island.</li>\n<li>Dense dead forests and Thornwalls, long walls of dead forest and boulders you can only cross at a few passes.</li>\n<li>Ores: iron, nickel and silicon everywhere; cobalt and magnesium in hills and around the volcano; silver and gold in the mountains; uranium and platinum in the blast zones; ice under oasis ponds, the seabed and the poles; plus Sulfur, Aluminum and Titanium.</li>\n<li>Two huge open-pit mines on the equator: one only uranium, one only platinum.</li>\n<li>Breathable air up to about 12 km. Atmospheric thrusters work at full power up to about 4 km.</li>\n<li>Moonlit sky, and every weather lets wind turbines make power.</li>\n</ul>\n<h2>How to try it</h2>\n<p>Subscribe, make a Creative world with this mod added, open the spawn menu, choose Planets, pick the GW Wasteland planet and place it.</p>\n<hr>\n<h2>Golden's Wasteland</h2>\n<p>Join the community, report bugs and get help on our <strong>Discord</strong>: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a></p>\n<p>Server website (Season 4 news, to-do list, votes): <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>",
+  "tags": [
+   "Mod",
+   "Planet",
+   "NoScripts"
+  ],
+  "images": [],
+  "file": {
+   "id": 8676032,
+   "version": "1.8",
+   "name": "gw-wasteland-planet-18-xbox-mo-5jwt.zip",
+   "bytes": 192973448,
+   "md5": "fbdef1e22fd3b61799ea00980221a67f",
+   "added": "2026-12-27T08:31:19.000Z"
+  },
+  "earlier": [
+   "8676032 1.8 gw-wasteland-planet-18-xbox-mo-5jwt.zip 2026-12-27T08:31:19.000Z",
+   "8661839 1.7 gw-wasteland-planet-17-xbox-mo-46bv.zip 2026-12-24T17:35:35.000Z",
+   "8659099 1.6 gw-wasteland-planet-16-xbox-mo-msef.zip 2026-12-24T02:37:53.000Z",
+   "8618000 null gw-wasteland-planet-15-xbox-mo-6rhy.zip 2026-12-16T01:33:59.000Z",
+   "8615070 4 gw-wasteland-planet-14-xbox-mo-c557.zip 2026-12-15T09:56:25.000Z"
+  ],
+  "definitionLines": "472 before, 448 now, 5 of the old ones gone",
+  "content": "843a3012a1a05d340c1386ab30a3d765b605e58a68321f918777571ca09d2ab7"
+ },
+ "ballast": {
+  "name": "GW Ballast Tanks &amp; Propellers (Submarines)",
+  "page": "https://mod.io/g/spaceengineers/m/gw-ballast-tanks-propellers-submarines",
+  "summary": "Ballast Tanks (1x1x1 and a 64x stronger 3x3x3) and electric Propellers for submarines and boats on Golden's Wasteland. Only the tanks make ships float and only propellers work under water. Needs GwWater 1.3. Xbox + PC, no scripts.",
+  "description": "<p><strong>Build submarines and boats on Golden's Wasteland.</strong></p>\n<p>This mod adds the blocks you need to sail and dive in the Season 4 ocean (build menu, category \"GW Submarine\"):</p>\n<ul>\n<li><strong>Ballast Tank</strong> (1x1x1, large and small grid): lifts 40 t (large) or 1 t (small) of ship.</li>\n<li><strong>Ballast Tank 3x3x3</strong> (large and small grid): lifts <strong>2,560 t</strong> (large) or <strong>64 t</strong> (small). It takes 27 times the space of a 1x1x1 tank but lifts <strong>64 times</strong> as much, so one big tank beats a pile of small ones.</li>\n<li><strong>Propeller</strong> (large and small grid): an electric propeller that runs on power. <strong>Under water every other thruster stops</strong>, so boats and subs need propellers to move. Near the sea it only runs in the water; away from the sea it is a weak atmospheric thruster, and in space it does nothing.</li>\n</ul>\n<p><strong>Only Ballast Tanks make a ship float.</strong> A ship without working tanks sinks, and a ship heavier than its tanks can lift sinks too (the Submarine panel says \"TOO HEAVY, add tanks\"). A wrecked tank floods, so shooting a sub's tanks sinks it.</p>\n<h3>The tank slider</h3>\n<p>Open a tank's terminal and move its slider:</p>\n<ul>\n<li><strong>0</strong>: blow the tanks: rise fast and ride high</li>\n<li><strong>100</strong> (default): a normal boat, floats half under water</li>\n<li><strong>140 to 160</strong>: <strong>hold depth</strong>: the sub stays where it is (the tanks trim themselves)</li>\n<li><strong>200</strong>: dive (full)</li>\n<li><strong>Turn the tank off</strong>: it keeps its air and floats like a normal boat</li>\n</ul>\n<p>The change is smooth, like water being pumped in or out. While you sit in the sub, a small \"Submarine\" panel shows your depth, the sea floor below, rising or sinking, tank lift against ship weight, and your propellers (type <code>!water hud off</code> to hide it).</p>\n<p>Tip: put the slider on your toolbar (+ and - actions) to dive and climb while you pilot.</p>\n<blockquote>\n<p><strong>Needs the GwWater water, version 1.3 or newer.</strong> The tanks, the propellers and the \"thrusters stop under water\" rule only work where GwWater runs: on the Golden's Wasteland server (GwWater server plugin). Anywhere else the tank is just a Space Ball with a new name and the propeller is a weak atmospheric thruster.</p>\n</blockquote>\n<p>Data only, no scripts: works on Xbox, PlayStation and PC.</p>\n<p><strong>Experimental:</strong> new for Season 4 and still being tested on the server. Numbers may change. Please report bugs in the Golden's Wasteland Discord.</p>\n<hr>\n<p><strong>Golden's Wasteland</strong><br>Discord: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a><br>Website: <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>",
+  "tags": [
+   "Mod",
+   "Experimental",
+   "Block",
+   "NoScripts"
+  ],
+  "images": [],
+  "file": {
+   "id": 8653873,
+   "version": "1.2",
+   "name": "gw-ballast-tank-12-modio-uploa-6hcx.zip",
+   "bytes": 55667,
+   "md5": "f4bd262de3c2d76682674744539beef2",
+   "added": "2026-12-23T04:34:39.000Z"
+  },
+  "earlier": [
+   "8653873 1.2 gw-ballast-tank-12-modio-uploa-6hcx.zip 2026-12-23T04:34:39.000Z",
+   "8642678 1.1 gw-ballast-tank-11-modio-uploa-2xtb.zip 2026-12-21T03:56:19.000Z"
+  ],
+  "content": "2537f5b251c7567c6a4fc4d16b999fdbc7f79e401501b1be2d2465e76a3d0d97"
+ }
+}
