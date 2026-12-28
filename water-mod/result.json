@@ -1,6 +1,6 @@
 {
  "mode": "check",
- "at": "2026-12-28T13:14:05.441Z",
+ "at": "2026-12-28T13:23:26.818Z",
  "log": [
   "signed in as GoldensWasteland",
   "GW Wasteland Planet (Season 4 test): live is 1.8, gw-wasteland-planet-18-xbox-mo-5jwt.zip, 192973448 bytes, added 2026-12-27T08:31:19.000Z",
@@ -10,6 +10,7 @@
   "GW Ballast Tanks &amp; Propellers (Submarines): live is 1.2, gw-ballast-tank-12-modio-uploa-6hcx.zip, 55667 bytes, added 2026-12-23T04:34:39.000Z",
   "Ballast Tank mod: 5 files before, 1150 now; all 8 definitions that are live today are still in it, 184 are new",
   "ready: GW-Wasteland-Planet-1.9.zip 197065827 bytes, GW-Ballast-Tank-1.3.zip 70107402 bytes",
+  "all 14 mods of the server: download 628 MB before, 702 MB now; unpacked 1953 MB before, 2187 MB now; limit 3221 MB",
   "check only: nothing was changed on mod.io"
  ],
  "planet": {
@@ -66,5 +67,161 @@
    "8642678 1.1 gw-ballast-tank-11-modio-uploa-2xtb.zip 2026-12-21T03:56:19.000Z"
   ],
   "content": "2537f5b251c7567c6a4fc4d16b999fdbc7f79e401501b1be2d2465e76a3d0d97"
- }
+ },
+ "sizes": [
+  {
+   "id": 6565455,
+   "name": "Golden's Basic sytnethic ingots",
+   "version": "2",
+   "download": 111675,
+   "unpacked": 166505,
+   "before": [
+    111675,
+    166505
+   ]
+  },
+  {
+   "id": 6572679,
+   "name": "Golden's Building Blocks Mod",
+   "version": null,
+   "download": 7002733,
+   "unpacked": 27409825,
+   "before": [
+    7002733,
+    27409825
+   ]
+  },
+  {
+   "id": 6581987,
+   "name": "Golden's Generators",
+   "version": "2",
+   "download": 34128879,
+   "unpacked": 122190040,
+   "before": [
+    34128879,
+    122190040
+   ]
+  },
+  {
+   "id": 6586776,
+   "name": "Golden's 100m sensor range",
+   "version": "2",
+   "download": 1599,
+   "unpacked": 7398,
+   "before": [
+    1599,
+    7398
+   ]
+  },
+  {
+   "id": 6577441,
+   "name": "GW Wasteland Planet (Season 4 test)",
+   "version": "new",
+   "download": 197065827,
+   "unpacked": 380929509,
+   "before": [
+    192973448,
+    380622423
+   ]
+  },
+  {
+   "id": 6582918,
+   "name": "Golden's Wasteland Oil Industry",
+   "version": "0.13",
+   "download": 136206734,
+   "unpacked": 791515899,
+   "before": [
+    136206734,
+    791515899
+   ]
+  },
+  {
+   "id": 6595113,
+   "name": "Golden's Wasteland Auto Farm",
+   "version": "0.3",
+   "download": 655735,
+   "unpacked": 4249559,
+   "before": [
+    655735,
+    4249559
+   ]
+  },
+  {
+   "id": 6582801,
+   "name": "GW Modded Guns &amp; Handhelds",
+   "version": "25",
+   "download": 248225246,
+   "unpacked": 597553213,
+   "before": [
+    248225246,
+    597553213
+   ]
+  },
+  {
+   "id": 6555560,
+   "name": "Golden's Boosted Tools",
+   "version": "9",
+   "download": 1546466,
+   "unpacked": 3298397,
+   "before": [
+    1546466,
+    3298397
+   ]
+  },
+  {
+   "id": 6609814,
+   "name": "GW Ballast Tanks &amp; Propellers (Submarines)",
+   "version": "new",
+   "download": 70107402,
+   "unpacked": 233875987,
+   "before": [
+    55667,
+    157840
+   ]
+  },
+  {
+   "id": 1568642,
+   "name": "Armored Hangar Doors",
+   "version": "v1.401",
+   "download": 1965331,
+   "unpacked": 5884141,
+   "before": [
+    1965331,
+    5884141
+   ]
+  },
+  {
+   "id": 6483494,
+   "name": "Golden's Armor mod",
+   "version": "1",
+   "download": 4666894,
+   "unpacked": 14207319,
+   "before": [
+    4666894,
+    14207319
+   ]
+  },
+  {
+   "id": 6610189,
+   "name": "GW Speed 1.5x",
+   "version": "1.0",
+   "download": 81812,
+   "unpacked": 115954,
+   "before": [
+    81812,
+    115954
+   ]
+  },
+  {
+   "id": 6610193,
+   "name": "GW Tiered Power &amp; Tools",
+   "version": "1.0",
+   "download": 323688,
+   "unpacked": 5988287,
+   "before": [
+    323688,
+    5988287
+   ]
+  }
+ ]
 }
