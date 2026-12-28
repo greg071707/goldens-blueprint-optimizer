@@ -1,14 +1,14 @@
 {
  "mode": "release",
  "id": 6582918,
- "version": "0.13",
- "zip": "oil-mod/GW-Oil-Industry-mod-0.13.zip",
+ "version": "0.15",
+ "zip": "oil-mod/GW-Oil-Industry-mod-0.15.zip",
  "name": "Golden's Wasteland Oil Industry",
  "summary": "Crude oil for Space Engineers: distil it into diesel and fuel oil, fly diesel thrusters and jets, and run a cargo-ship marine engine that drives a 300 MW generator. Xbox + PC, no scripts.",
- "changelog": "0.13: fixed texture problems seen in game. The distance (LOD) models no longer fold plates into slanted strips or turn round parts six-sided; they now keep the full shape. Half-built blocks no longer show long dark spikes or see-through panels while welding. 0.12: Marine V16 Engines (Front End, Link, Back End), each a full working V16 that joins front to back.",
+ "changelog": "0.15: new Fuel Oil Tanks (4 sizes), lagged and steam-heated. The Fuel Oil Heater fills them and the marine engines and Shaft Generators draw from them, so a power plant can stock up and ships can carry fuel. The heater's output now shows as Heated Fuel Oil. Parts that poked out past the edge of their block (Field Still, Diesel Jet, generators, heater, thrusters) now stay inside, so they no longer clip into the block next to them.",
  "images": [
-  "oil-mod/img/lod-fix-v013.jpg",
-  "oil-mod/img/build-stage-fix-v013.jpg"
+  "oil-mod/img/fuel-oil-tanks-v015.jpg",
+  "oil-mod/img/block-edge-fix-v014.jpg"
  ],
  "removeTags": [],
  "addTags": [],
