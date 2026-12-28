@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // The planet mod and the Ballast Tank mod on mod.io. What to do is in request.json: see the workflow.
 import fs from "node:fs";
 import path from "node:path";
