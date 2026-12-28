@@ -1,0 +1,42 @@
+Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin).
+All rights reserved.
+
+This work is the property of Golden's Wasteland. "This work" means the code,
+plugins, mods, 3D models, textures, icons, sounds, maps, pictures, text and
+website designs in this folder that were made by or for Golden's Wasteland.
+
+You may:
+  - play with our mods, and use them in your own worlds and on your own servers,
+    as we published them on mod.io;
+  - use our websites and tools as they are meant to be used;
+  - link to our pages and show our work in videos, streams and screenshots.
+
+Without written permission from Golden's Wasteland you may not:
+  - sell this work, or put it in anything that is sold, rented, or locked behind
+    a payment, donation, subscription or paid rank;
+  - upload it again anywhere, whole or in part, changed or not;
+  - publish a changed version, or use its code, models or textures in another
+    mod, plugin, game, server package or website;
+  - remove or change this notice or the names above, or say you made it.
+
+To ask for permission, message the staff on the Golden's Wasteland Discord:
+https://discord.gg/eTD9NEyC9s
+
+What this notice does not cover:
+  - Parts made by other people stay theirs, under their own licenses. Where a
+    file or folder has its own license or credit, that one applies to it. Any
+    such parts we know of are listed below.
+  - Space Engineers, its game files and its trademarks belong to Keen Software
+    House. Roblox and Minecraft belong to their owners. Golden's Wasteland is
+    not connected to any of them.
+  - Rights you already have by law, or under the terms of the site you got this
+    from, are not taken away.
+
+The work is provided as it is, without any warranty.
+
+Other people's work in here:
+  - Everything in node_modules/: its authors, under the license in each folder.
+  - Block data in blockdata.json and server/: Keen Software House and the makers of
+    each mod.
+  - Blueprints that go through the Optimizer, and the copies it makes: they belong
+    to the players who built them, not to Golden's Wasteland.

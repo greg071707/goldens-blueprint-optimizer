@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // Seals a player's mod.io token so only the relay and the GitHub Action can read it.
 // AES-256-GCM with the shared secret TOKEN_KEY (base64, 32 bytes), set in both the Cloudflare
 // Worker and this repo's Actions secrets. The sealed text is safe to show in the browser and in

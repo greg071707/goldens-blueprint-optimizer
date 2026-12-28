@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // Golden's mode: BRASS shapes from Golden's Building Blocks Mod (mod.io 6572679), large and small grids.
 //   1) flat one-thick sheets of plain cubes → that family's Thick panels (8x8 down to 2x2)
 //   2) straight runs of the cubes left over → that family's Block Extenders (1x8 down to 1x2)

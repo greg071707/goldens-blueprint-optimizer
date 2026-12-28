@@ -14,3 +14,7 @@ Secrets (Settings → Secrets and variables → Actions): `MODIO_API_KEY` (bot a
 - **Golden's Wasteland account** (default): public on the bot account.
 - **My own mod.io account**: the player signs in with a mod.io email code. The relay seals their token (AES-GCM, `TOKEN_KEY`) before it reaches the page; only the relay and the Action can open it, and it's never stored. They can tick "Keep it hidden", but mod.io won't let anyone subscribe to a hidden item, so they must make it public to load it. Shown only when the relay has `MODIO_API_KEY` and `TOKEN_KEY` set (see `relay/worker.js`).
 - **Delete timer**: 1 hour (default), 3 hours, 1 day, 1 week or never. Bot copies are deleted by the "Delete expired copies" workflow (every 15 min) using the time written in the copy's description. Own-account copies are deleted by the publishing run itself, so they're limited to 3 hours or never.
+
+## Ownership
+
+Property of Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. No copying, re-uploading, changing for release or selling without written permission. See [LICENSE.txt](LICENSE.txt), which also lists the parts made by other people.

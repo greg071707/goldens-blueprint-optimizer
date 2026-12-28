@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // One quiet ad spot per page. Nothing loads and nothing shows until both values below are filled in.
 // They come from Google AdSense: Ads > By ad unit > Display ads. Leave "Auto ads" off in AdSense,
 // or Google will add its own pop-up style ads on top of this one.

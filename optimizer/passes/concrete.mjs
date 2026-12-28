@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // Golden's mode, large grids only: armor → Golden's Building Blocks Mod (6572679) (3 variants), shape for shape.
 // Basic shapes: vanilla light/heavy armor → GW_LG_<variant>_<shape>.
 // Ramps/extenders: GW_BR_Light_/Heavy_/HeavyArmor_<shape> → GW_BR_<variant>_<shape>.

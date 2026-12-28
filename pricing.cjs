@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 /* Golden's Wasteland component-trade pricing engine.
    Shared by the website (window.GWP) and the GitHub bot (require). Pass a DOMParser class to the parse functions. */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.GWP=factory()})(typeof self!=="undefined"?self:this,function(){

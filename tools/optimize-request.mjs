@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // Runs one optimizer request (GitHub Actions): downloads the blueprint, optimizes it, saves the
 // preview to optimize/<id>.json, and with PUBLISH=true also publishes the copy to mod.io.
 // Env: LINK, PLAYER, OPTIONS (JSON), PUBLISH, REQUEST_ID, MODIO_API_KEY, MODIO_WRITE_TOKEN,

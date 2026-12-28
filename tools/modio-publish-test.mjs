@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // One-off test (plan Task 0): can the bot account publish a Space Engineers blueprint through the mod.io API?
 // Downloads a public mod.io blueprint with the read key, re-uploads it unchanged as a HIDDEN mod named
 // "TEST - <name>" with the bot's write token, and prints the new mod's URL.

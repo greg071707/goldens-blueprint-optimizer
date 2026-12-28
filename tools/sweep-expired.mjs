@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // Deletes bot-account copies whose time is up. The delete time is read from the copy's own
 // description ("deleted automatically at ... UTC"), so items without that notice (older permanent
 // copies, copies set to never expire, anything else on the bot account) are never touched.

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // Reads and writes Space Engineers blueprint XML (bp.sbc). Blocks keep a reference to their XML
 // element, so anything the optimizer doesn't touch is written back exactly as it was.
 import { DOMParser, XMLSerializer } from "@xmldom/xmldom";

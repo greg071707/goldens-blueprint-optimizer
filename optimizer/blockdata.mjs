@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // Lookups over blockdata.json (built by tools/build-blockdata.mjs).
 export class BlockData {
   constructor(data) {

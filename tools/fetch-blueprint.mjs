@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // Downloads a Space Engineers blueprint from a mod.io or Steam Workshop link and returns its bp.sbc XML.
 // mod.io is the main source (needs MODIO_API_KEY). Steam is optional: it tries Steam's public file link,
 // then SteamCMD if a logged-in SteamCMD is set up (STEAMCMD + STEAM_USERNAME).

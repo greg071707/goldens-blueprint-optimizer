@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // optimize(xml, options, blockdata, rules) → {xml, stats}
 // options: {mode: "vanilla"|"goldens", conveyors, platforms, combo, armor: "toHeavy"|"toLight"|undefined, targetKg,
 //           concrete: "concrete"|"reinforced"|"condensed"|undefined (Golden's mode, large grids only),

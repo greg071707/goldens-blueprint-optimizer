@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { optimize } from "../optimizer/index.mjs";

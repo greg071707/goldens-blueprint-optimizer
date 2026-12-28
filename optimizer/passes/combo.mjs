@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // Golden's 1x2 combo block: two adjacent blocks (parts[0] then parts[1] along the combo block's
 // long axis, same orientation, color and skin) → one combo block. Rules: [{to, parts:[a, b]}].
 import { axes } from "../orient.mjs";

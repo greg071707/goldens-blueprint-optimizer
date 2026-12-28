@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // Deletes a copy on a player's own mod.io account once its time is up. Runs as the last step of
 // the same "Optimize blueprint" run, so the player's sealed sign-in never has to be stored anywhere.
 // Bot-account copies are deleted by tools/sweep-expired.mjs instead.

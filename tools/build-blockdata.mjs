@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // Builds blockdata.json: every block's size, components, PCU, block pair and mount sides, plus each
 // component's mass, from the game's vanilla definitions (VANILLA_DIR) and every mod in
 // server/Sandbox_config.sbc (downloaded from mod.io). Mods higher in the server's mod list win.

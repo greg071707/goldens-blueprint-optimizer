@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // 3 single straight conveyors in a row → one 3-long conveyor of the same kind.
 // The run direction is the 3-long block's long local axis (game data: large tubes are 1x3x1,
 // small tubes 1x1x3). The 3-long block keeps the first tube's orientation, so its ports line up.

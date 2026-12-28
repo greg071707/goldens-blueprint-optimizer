@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // Light ↔ heavy armor: full conversion, and fitting a target mass.
 import { footprint } from "../orient.mjs";
 

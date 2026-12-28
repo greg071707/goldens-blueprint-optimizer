@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // Publishes an optimized blueprint to mod.io under the bot account, crediting the original.
 import JSZip from "jszip";
 import { CONCRETE_VARIANTS } from "../optimizer/passes/concrete.mjs";

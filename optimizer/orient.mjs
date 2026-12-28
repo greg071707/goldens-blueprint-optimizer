@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // Space Engineers block orientation. A block's local axes are x→Right, y→Up, z→Backward, where
 // Right = Forward × Up. Grid directions follow Base6Directions.
 export const DIRS = {

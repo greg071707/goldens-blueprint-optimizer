@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // "Convert old concrete": rewrites the old AQD concrete IDs in a blueprint to the new
 // "Golden's Building Blocks Mod (6572679)" mod's IDs. Plain text work on the blueprint XML (no parsing), so
 // everything that isn't an old ID is left byte for byte as it was.

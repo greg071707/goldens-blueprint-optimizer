@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). All rights reserved. See LICENSE.txt.
 // Flat sheets of light armor cubes (one block thick) → platforms / floor slabs. Rules list the
 // replacement blocks biggest first (large grid: 5x5 platform, 3x3 floor slab; small grid: 3x3 slab).
 // Footprints come from the game data. For each flat area every "start from size N" strategy is
