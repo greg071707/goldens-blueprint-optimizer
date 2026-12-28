@@ -2,6 +2,7 @@ name: Planet and Ballast Tank mod on mod.io
 
 # "check" in water-mod/request.json reads the live files, builds the new ones and compares them. It changes nothing on mod.io.
 # "release" does the same and then uploads the two files, but only if they are byte for byte the ones the last check saw.
+# "status" only looks at the two live files: the virus scan, and whether they come down whole.
 
 on:
   push:
@@ -36,7 +37,7 @@ jobs:
         run: |
           git config user.name "water-mod-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add water-mod/result.json || exit 0
+          git add water-mod/*.json || exit 0
           git commit -m "mod.io result [skip ci]" || exit 0
           git pull -q --rebase
           git push -q

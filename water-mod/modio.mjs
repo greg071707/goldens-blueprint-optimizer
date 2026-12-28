@@ -161,10 +161,24 @@ async function upload(what, key, zip) {
   say(`${key}: live is now ${m.modfile.version}, file ${m.modfile.id}`);
 }
 
+/** After a release: which files are live, what the virus scan says and whether they come down whole. */
+async function status() {
+  for (const what of [req.planet, req.ballast]) {
+    const m = await call("GET", `/games/264/mods/${what.id}`), f = m.modfile, scan = ["not scanned yet", "done", "running", "too large", "file not found", "error"][f.virus_status] ?? f.virus_status;
+    const r = await get(f.download.binary_url, { Authorization: auth.Authorization }), zip = r.ok ? Buffer.from(await r.arrayBuffer()) : null;
+    say(`${m.name}: live is ${f.version}, file ${f.id}, scan ${scan}${f.virus_positive ? ", FOUND SOMETHING" : ""}, download ${r.status}${zip ? `, ${zip.length} bytes, ${hash("md5", zip) === f.filehash.md5 ? "whole" : "DAMAGED"}, metadata ${/<ModVersion>([^<]*)/.exec(list(zip).get("metadata.mod").read().toString("utf8"))?.[1]}` : ""}`);
+  }
+}
+
 try {
-  need(["check", "release"].includes(req.mode), "mode must be check or release");
+  need(["check", "release", "status"].includes(req.mode), "mode must be check, release or status");
   const me = await call("GET", "/me");
   say(`signed in as ${me.username}`);
+  if (req.mode === "status") {
+    await status();
+    fs.writeFileSync(path.join(here, "status.json"), JSON.stringify(result, null, 1) + "\n");
+    process.exit(0);
+  }
   if (req.compare) await compare(req.compare);
   const p = await planet(me), b = await ballast(me);
   say(`ready: ${req.planet.name} ${p.length} bytes, ${req.ballast.name} ${b.length} bytes`);
