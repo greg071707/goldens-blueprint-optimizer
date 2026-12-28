@@ -23,7 +23,7 @@ async function get(url, headers) {
 }
 
 async function call(method, url, body, extra = {}) {
-  const r = method === "GET" ? await get(base + url, auth) : await fetch(base + url, { method, headers: { ...auth, ...extra }, body });
+  const r = method === "GET" ? await get(base + url, { ...auth, ...extra }) : await fetch(base + url, { method, headers: { ...auth, ...extra }, body });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(`${method} ${url}: ${r.status} ${JSON.stringify(j.error || j).slice(0, 500)}`);
   return j;
@@ -161,8 +161,23 @@ async function upload(what, key, zip) {
   say(`${key}: live is now ${m.modfile.version}, file ${m.modfile.id}`);
 }
 
+/** Which file each kind of machine gets: as the page lists it, and as the answer to a machine that asks. */
+async function machines(what) {
+  const m = await call("GET", `/games/264/mods/${what.id}`), files = await call("GET", `/games/264/mods/${what.id}/files?_sort=-date_added&_limit=3`), asked = [];
+  say(`${m.name}: live file per machine: ${(m.platforms || []).map((p) => `${p.platform} ${p.modfile_live}`).join(", ") || "none listed"}`);
+  for (const f of files.data) say(`  file ${f.id} ${f.version}: ${(f.platforms || []).map((p) => `${p.platform} ${["waiting", "approved", "refused"][p.status] ?? p.status}`).join(", ") || "no machine named"}`);
+  for (const machine of ["Windows", "XboxOne", "XboxSeriesX", "PS5"]) {
+    const x = await call("GET", `/games/264/mods/${what.id}`, undefined, { "X-Modio-Platform": machine }).catch((e) => ({ failed: e.message.slice(0, 160) }));
+    asked.push(`${machine} ${x.failed ?? (x.modfile?.id ? `${x.modfile.version} (${x.modfile.id})` : "no file")}`);
+  }
+  say(`  asked as: ${asked.join(", ")}`);
+}
+
 /** After a release: which files are live, what the virus scan says and whether they come down whole. */
 async function status() {
+  const game = await call("GET", "/games/264");
+  say(`the game's machines: ${(game.platforms || []).map((p) => `${p.platform}${p.moderated ? " (files need a yes)" : ""}${p.locked ? " (locked)" : ""}`).join(", ") || "none listed"}`);
+  for (const what of [req.planet, req.ballast]) await machines(what);
   for (const what of [req.planet, req.ballast]) {
     const m = await call("GET", `/games/264/mods/${what.id}`), f = m.modfile, scan = ["not scanned yet", "done", "running", "too large", "file not found", "error"][f.virus_status] ?? f.virus_status;
     const r = await get(f.download.binary_url, { Authorization: auth.Authorization }), zip = r.ok ? Buffer.from(await r.arrayBuffer()) : null;
