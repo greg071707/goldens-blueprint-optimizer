@@ -109,6 +109,7 @@ async function planet(me) {
   result.planet.definitionLines = `${was.length} before, ${now.length} now, ${was.filter((l) => !now.includes(l)).length} of the old ones gone`;
   // the same content in a stable order and with a fixed date gives the same bytes on every run
   result.planet.content = hash("sha256", [...b].sort(([x], [y]) => (x < y ? -1 : 1)).map(([n, f]) => `${n} ${f.crc} ${f.full}`).join("\n"));
+  need(b.has("COPYRIGHT.txt"), "the new planet has no COPYRIGHT.txt at its root");
   say(`planet: ${b.size} files, content ${result.planet.content}`);
   return zip;
 }
@@ -119,6 +120,7 @@ async function ballast(me) {
   need(hash("sha256", zip) === req.ballast.sha256, "the Ballast Tank zip is not the one that was tested");
   const a = list(old), b = list(zip), was = definitions(a), now = definitions(b), lost = [...was].filter((d) => !now.has(d));
   need(!lost.length, "blocks that are live today are missing in the new file: " + lost.join(", "));
+  need(b.has("COPYRIGHT.txt"), "the new Ballast Tank mod has no COPYRIGHT.txt at its root");
   say(`Ballast Tank mod: ${a.size} files before, ${b.size} now; all ${was.size} definitions that are live today are still in it, ${now.size - was.size} are new`);
   result.ballast.content = hash("sha256", zip);
   return zip;
@@ -137,8 +139,16 @@ async function sizes(ids, fresh) {
   need(sum((r) => r.download) < limit, "the mods are over the 3 GB that consoles take");
 }
 
+/** Our page text, plus every line about who owns the mod that stands on the live page and not in our text. */
+function withOwner(ours, live) {
+  const plain = (h) => h.replace(/<[^>]*>|&[#\w]+;/g, " ").replace(/[^a-z0-9]+/gi, " ").trim().toLowerCase();
+  const lines = [...(live || "").matchAll(/<p[^>]*>(?:(?!<\/p>)[^])*?(?:©|&copy;|copyright|property of|all rights reserved)[^]*?<\/p>/gi)].map((m) => m[0]);
+  return ours + lines.filter((l) => !plain(ours).includes(plain(l))).map((l) => `\n${l}`).join("");
+}
+
 async function upload(what, key, zip) {
-  need((await call("GET", `/games/264/mods/${what.id}`)).modfile.id === what.expects, `${key}: the live file changed in the last minute`);
+  const before = await call("GET", `/games/264/mods/${what.id}`);
+  need(before.modfile.id === what.expects, `${key}: the live file changed in the last minute`);
   const f = new FormData();
   f.append("filedata", new Blob([zip]), what.name);
   f.append("version", what.version);
@@ -149,7 +159,7 @@ async function upload(what, key, zip) {
   say(`${key}: uploaded ${j.filename} ${j.version}, file ${j.id}, ${j.filesize} bytes`);
   const text = new URLSearchParams();
   if (what.summary) text.set("summary", what.summary);
-  if (what.description) text.set("description", fs.readFileSync(path.join(here, what.description), "utf8"));
+  if (what.description) text.set("description", withOwner(fs.readFileSync(path.join(here, what.description), "utf8"), before.description));
   if ([...text].length) await call("PUT", `/games/264/mods/${what.id}`, text, { "Content-Type": "application/x-www-form-urlencoded" }).then(() => say(`${key}: page text updated`));
   if (what.images?.length) {
     const g = new FormData();
