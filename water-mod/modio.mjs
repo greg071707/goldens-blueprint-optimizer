@@ -166,6 +166,9 @@ async function status() {
   for (const what of [req.planet, req.ballast]) {
     const m = await call("GET", `/games/264/mods/${what.id}`), f = m.modfile, scan = ["not scanned yet", "done", "running", "too large", "file not found", "error"][f.virus_status] ?? f.virus_status;
     const r = await get(f.download.binary_url, { Authorization: auth.Authorization }), zip = r.ok ? Buffer.from(await r.arrayBuffer()) : null;
+    // the server and the players come without our sign-in
+    const open = await get(f.download.binary_url), got = open.ok ? Buffer.from(await open.arrayBuffer()) : null, files = await call("GET", `/games/264/mods/${what.id}/files?_sort=-date_added&_limit=4`);
+    say(`without a sign-in: ${open.status}${got ? `, ${got.length} bytes, ${hash("md5", got) === f.filehash.md5 ? "whole" : "DAMAGED"}` : ""}; scans of the newest files: ${files.data.map((x) => `${x.version} ${["not yet", "done", "running", "too large", "not found", "error"][x.virus_status] ?? x.virus_status}`).join(", ")}`);
     say(`${m.name}: live is ${f.version}, file ${f.id}, scan ${scan}${f.virus_positive ? ", FOUND SOMETHING" : ""}, download ${r.status}${zip ? `, ${zip.length} bytes, ${hash("md5", zip) === f.filehash.md5 ? "whole" : "DAMAGED"}, metadata ${/<ModVersion>([^<]*)/.exec(list(zip).get("metadata.mod").read().toString("utf8"))?.[1]}` : ""}`);
   }
 }
