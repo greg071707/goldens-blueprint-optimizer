@@ -2,18 +2,25 @@
  "mode": "check",
  "planet": {
   "id": 6577441,
-  "expects": 0,
+  "expects": 8676032,
   "content": "",
-  "name": "GW-Wasteland-Planet-1.8.zip",
-  "version": "1.8",
+  "name": "GW-Wasteland-Planet-1.9.zip",
+  "version": "1.9",
   "changelog": "test"
  },
  "ballast": {
   "id": 6609814,
-  "expects": 0,
+  "expects": 8653873,
   "sha256": "2537f5b251c7567c6a4fc4d16b999fdbc7f79e401501b1be2d2465e76a3d0d97",
   "name": "GW-Ballast-Tank-1.3.zip",
   "version": "1.3",
   "changelog": "test"
+ },
+ "compare": {
+  "id": 6577441,
+  "files": [
+   8661839,
+   8676032
+  ]
  }
 }

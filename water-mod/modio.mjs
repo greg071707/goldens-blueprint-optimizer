@@ -77,6 +77,26 @@ async function live(what, me) {
   return zip;
 }
 
+/** What somebody changed between two files of a mod: request.json { "compare": { "id": mod, "files": [older, newer] } } */
+async function compare({ id, files }) {
+  const pair = [];
+  for (const n of files) {
+    const f = await call("GET", `/games/264/mods/${id}/files/${n}`), r = await get(f.download.binary_url, { Authorization: auth.Authorization });
+    need(r.ok, `download of file ${n}: ${r.status}`);
+    pair.push(list(Buffer.from(await r.arrayBuffer())));
+    say(`file ${n}: ${f.version}, ${f.filename}, changelog: ${f.changelog || "none"}`);
+  }
+  const [a, b] = pair, out = { gone: [...a.keys()].filter((n) => !b.has(n)), added: [...b.keys()].filter((n) => !a.has(n)), changed: [], lines: {} };
+  for (const [n, f] of b) if (a.has(n) && a.get(n).crc !== f.crc) {
+    out.changed.push(`${n} ${a.get(n).full} -> ${f.full}`);
+    if (!/\.(sbc|mod|xml)$/i.test(n)) continue;
+    const [was, now] = [a, b].map((z) => z.get(n).read().toString("utf8").replaceAll("\r", "").split("\n").map((l) => l.trim()));
+    out.lines[n] = { gone: was.filter((l) => l && !now.includes(l)).slice(0, 80), added: now.filter((l) => l && !was.includes(l)).slice(0, 80) };
+  }
+  result.compare = out;
+  say(`compared: ${out.gone.length} gone, ${out.added.length} added, ${out.changed.length} changed`);
+}
+
 async function planet(me) {
   const old = await live({ ...req.planet, key: "planet" }, me), src = path.join(temp, "live-planet.zip"), out = path.join(temp, req.planet.name);
   fs.writeFileSync(src, old);
@@ -132,6 +152,7 @@ try {
   need(["check", "release"].includes(req.mode), "mode must be check or release");
   const me = await call("GET", "/me");
   say(`signed in as ${me.username}`);
+  if (req.compare) await compare(req.compare);
   const p = await planet(me), b = await ballast(me);
   say(`ready: ${req.planet.name} ${p.length} bytes, ${req.ballast.name} ${b.length} bytes`);
   if (req.mode === "release") {
