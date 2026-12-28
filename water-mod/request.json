@@ -1,10 +1,10 @@
 {
- "mode": "check",
+ "mode": "release",
  "serverMods": [6565455, 6572679, 6581987, 6586776, 6577441, 6582918, 6595113, 6582801, 6555560, 6609814, 1568642, 6483494, 6610189, 6610193],
  "planet": {
   "id": 6577441,
   "expects": 8676032,
-  "content": "",
+  "content": "42c99749658e2c6128d915c60f8165a6094f5175d1031f7dca73c034cc093503",
   "name": "GW-Wasteland-Planet-1.9.zip",
   "version": "1.9",
   "changelog": "1.9 (built on 1.8, keeps the redwoods, the Sea Storm weather and the new ore pockets)\n- New sea, smooth and round: no hard line on the water, no swirls, no white blotches far away.\n- New look: steel grey water, like heavy weather at sea.\n- The water now stands at the level the map was drawn for. The dark mud on the beaches is gone, and at some beaches the waterline is further inland.\nDiscord: https://discord.gg/eTD9NEyC9s\nWebsite: https://greg071707.github.io/goldens-wasteland-hub/"
