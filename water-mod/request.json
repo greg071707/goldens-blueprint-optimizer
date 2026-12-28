@@ -6,7 +6,7 @@
   "content": "",
   "name": "GW-Wasteland-Planet-1.9.zip",
   "version": "1.9",
-  "changelog": "test"
+  "changelog": "1.9 (built on 1.8, keeps the redwoods, the Sea Storm weather and the new ore pockets)\n- New sea, smooth and round: no hard line on the water, no swirls, no white blotches far away.\n- New look: deep blue water with turquoise crests.\n- The water now stands at the level the map was drawn for. The dark mud on the beaches is gone, and at some beaches the waterline is further inland.\nDiscord: https://discord.gg/eTD9NEyC9s\nWebsite: https://greg071707.github.io/goldens-wasteland-hub/"
  },
  "ballast": {
   "id": 6609814,
@@ -14,13 +14,11 @@
   "sha256": "2537f5b251c7567c6a4fc4d16b999fdbc7f79e401501b1be2d2465e76a3d0d97",
   "name": "GW-Ballast-Tank-1.3.zip",
   "version": "1.3",
-  "changelog": "test"
- },
- "compare": {
-  "id": 6577441,
-  "files": [
-   8661839,
-   8676032
+  "changelog": "1.3\n- 17 ship propeller designs in five sizes, 1x1x1 to 7x7x7, for large and small grid: ship screws, Kort nozzle, pump-jet, contra-rotating screws, Z-drive, azipod, bow thruster, Voith-Schneider, paddle wheel and more. The design is only looks: same size, same push.\n- Real waves for servers with GwWater 1.6. Without that plugin they never appear.\n- Ballast Tanks and the plain Propeller are unchanged.\nDiscord: https://discord.gg/eTD9NEyC9s\nWebsite: https://greg071707.github.io/goldens-wasteland-hub/",
+  "summary": "Ballast Tanks and electric ship propellers (17 designs, 5 sizes) for submarines and boats on Golden's Wasteland. Only the tanks make ships float and only propellers work under water. Needs the server's GwWater water. Xbox + PC, no scripts.",
+  "description": "ballast.html",
+  "images": [
+   "ship-propellers.jpg"
   ]
  }
 }
