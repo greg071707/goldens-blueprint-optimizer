@@ -100,7 +100,7 @@ async function compare({ id, files }) {
 async function planet(me) {
   const old = await live({ ...req.planet, key: "planet" }, me), src = path.join(temp, "live-planet.zip"), out = path.join(temp, req.planet.name);
   fs.writeFileSync(src, old);
-  const built = await promisify(execFile)("python3", ["-I", path.join(temp, "tools/gwwater-pc/sea/build_planet.py"), src, path.join(temp, "files/sea-ocean"), out, req.planet.version]);
+  const built = await promisify(execFile)("python3", ["-I", path.join(temp, "tools/gwwater-pc/sea/build_planet.py"), src, path.join(temp, "files/sea"), out, req.planet.version]);
   say(built.stdout.trim().replaceAll(temp + "/", ""));
   const zip = fs.readFileSync(out), a = list(old), b = list(zip);
   const gone = [...a.keys()].filter((n) => !b.has(n)), more = [...b.keys()].filter((n) => !a.has(n)), other = [...b].filter(([n, f]) => a.has(n) && a.get(n).crc !== f.crc).map(([n]) => n);
