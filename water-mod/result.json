@@ -1,15 +1,15 @@
 {
  "mode": "check",
- "at": "2026-12-28T13:23:26.818Z",
+ "at": "2026-12-28T13:33:02.563Z",
  "log": [
   "signed in as GoldensWasteland",
   "GW Wasteland Planet (Season 4 test): live is 1.8, gw-wasteland-planet-18-xbox-mo-5jwt.zip, 192973448 bytes, added 2026-12-27T08:31:19.000Z",
   "GW-Wasteland-Planet-1.9.zip: 88 files kept as they were, 5 new or changed, 5 old ones out (Models/GW/GW_SeaFoam.mwm, Textures/GW/Water/GW_Sea_stormFoam_alphamask.dds, Textures/GW/Water/GW_Sea_stormFoam_cm.dds, Textures/GW/Water/GW_Sea_storm_cm.dds, Textures/GW/Water/GW_Sea_storm_alphamask.dds), 197 MB",
   "planet: gone Models/GW/GW_SeaFoam.mwm, Textures/GW/Water/GW_Sea_stormFoam_alphamask.dds, Textures/GW/Water/GW_Sea_stormFoam_cm.dds, Textures/GW/Water/GW_Sea_storm_cm.dds, Textures/GW/Water/GW_Sea_storm_alphamask.dds; new Textures/GW/Water/GW_Sea_cm.dds, Textures/GW/Water/GW_Sea_alphamask.dds; changed Models/GW/GW_SeaSphere.mwm, Data/GW_PlanetGeneratorDefinitions.sbc, metadata.mod",
-  "planet: 93 files, content a3ffc18c403f77ffb06e897b1488d97c37acd96e1a5a5522a617120420e1fee2",
+  "planet: 93 files, content 42c99749658e2c6128d915c60f8165a6094f5175d1031f7dca73c034cc093503",
   "GW Ballast Tanks &amp; Propellers (Submarines): live is 1.2, gw-ballast-tank-12-modio-uploa-6hcx.zip, 55667 bytes, added 2026-12-23T04:34:39.000Z",
   "Ballast Tank mod: 5 files before, 1150 now; all 8 definitions that are live today are still in it, 184 are new",
-  "ready: GW-Wasteland-Planet-1.9.zip 197065827 bytes, GW-Ballast-Tank-1.3.zip 70107402 bytes",
+  "ready: GW-Wasteland-Planet-1.9.zip 196996023 bytes, GW-Ballast-Tank-1.3.zip 69630092 bytes",
   "all 14 mods of the server: download 628 MB before, 702 MB now; unpacked 1953 MB before, 2187 MB now; limit 3221 MB",
   "check only: nothing was changed on mod.io"
  ],
@@ -40,7 +40,7 @@
    "8615070 4 gw-wasteland-planet-14-xbox-mo-c557.zip 2026-12-15T09:56:25.000Z"
   ],
   "definitionLines": "472 before, 448 now, 6 of the old ones gone",
-  "content": "a3ffc18c403f77ffb06e897b1488d97c37acd96e1a5a5522a617120420e1fee2"
+  "content": "42c99749658e2c6128d915c60f8165a6094f5175d1031f7dca73c034cc093503"
  },
  "ballast": {
   "name": "GW Ballast Tanks &amp; Propellers (Submarines)",
@@ -66,7 +66,7 @@
    "8653873 1.2 gw-ballast-tank-12-modio-uploa-6hcx.zip 2026-12-23T04:34:39.000Z",
    "8642678 1.1 gw-ballast-tank-11-modio-uploa-2xtb.zip 2026-12-21T03:56:19.000Z"
   ],
-  "content": "2537f5b251c7567c6a4fc4d16b999fdbc7f79e401501b1be2d2465e76a3d0d97"
+  "content": "f715121bd1ab907c76d59b96e9092c0a465ede4056cac0b53c4df524f6381bda"
  },
  "sizes": [
   {
@@ -117,7 +117,7 @@
    "id": 6577441,
    "name": "GW Wasteland Planet (Season 4 test)",
    "version": "new",
-   "download": 197065827,
+   "download": 196996023,
    "unpacked": 380929509,
    "before": [
     192973448,
@@ -172,8 +172,8 @@
    "id": 6609814,
    "name": "GW Ballast Tanks &amp; Propellers (Submarines)",
    "version": "new",
-   "download": 70107402,
-   "unpacked": 233875987,
+   "download": 69630092,
+   "unpacked": 233875990,
    "before": [
     55667,
     157840
