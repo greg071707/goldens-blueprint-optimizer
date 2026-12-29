@@ -1,6 +1,6 @@
 {
- "mode": "check",
- "at": "2026-12-29T03:42:45.952Z",
+ "mode": "release",
+ "at": "2026-12-29T07:28:26.479Z",
  "log": [
   "signed in as GoldensWasteland",
   "GW Wasteland Planet (Season 4 test): live is 1.9, gw-wasteland-planet-19-hiro.zip, 196996023 bytes, added 2026-12-28T13:36:22.000Z",
@@ -9,7 +9,8 @@
   "planet: 101 files, content 0284d3a2a5cfc90e15e8237989b540e9222fe613e9ffccf110ae0f7bf02af323",
   "ready: GW-Wasteland-Planet-2.0.zip 263999800 bytes",
   "all 14 mods of the server: download 717 MB before, 784 MB now; unpacked 2288 MB before, 2409 MB now; limit 3221 MB",
-  "check only: nothing was changed on mod.io"
+  "planet: uploaded gw-wasteland-planet-20-2vnk.zip 2.0, file 8687559, 263999800 bytes",
+  "planet: live is now 2.0, file 8687559"
  ],
  "planet": {
   "name": "GW Wasteland Planet (Season 4 test)",
@@ -38,7 +39,15 @@
    "8618000 null gw-wasteland-planet-15-xbox-mo-6rhy.zip 2026-12-16T01:33:59.000Z"
   ],
   "definitionLines": "448 before, 494 now, 4 of the old ones gone",
-  "content": "0284d3a2a5cfc90e15e8237989b540e9222fe613e9ffccf110ae0f7bf02af323"
+  "content": "0284d3a2a5cfc90e15e8237989b540e9222fe613e9ffccf110ae0f7bf02af323",
+  "now": {
+   "id": 8687559,
+   "version": "2.0",
+   "name": "gw-wasteland-planet-20-2vnk.zip",
+   "bytes": 263999800,
+   "virusStatus": 0,
+   "virusPositive": 0
+  }
  },
  "sizes": [
   {
