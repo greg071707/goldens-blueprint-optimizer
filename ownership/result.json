@@ -1,41 +1,10 @@
 [
  {
   "id": 6633491,
-  "name": "GW Weapons, Blocks and more",
-  "result": "ok",
-  "before": 0,
-  "after": 668,
-  "visible": [
-   1,
-   1
-  ],
-  "sameFile": true,
-  "tail": "b/</a></p>\n<p><strong>Ownership</strong><br>This mod is the property of Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). © 2026, all rights reserved. Play with it and use it on your own server as it is. Please don't re-upload it, use its parts in another mod, or sell it or a changed version without our written permission. Space Engineers game assets, and anything credited to another maker, stay theirs.</p>"
- },
- {
-  "id": 6582801,
-  "name": "GW Modded Guns &amp; Handhelds",
-  "result": "ok",
-  "before": 448,
-  "after": 858,
-  "visible": [
-   0,
-   0
-  ],
-  "sameFile": true,
-  "tail": "b/</a></p>\n<p><strong>Ownership</strong><br>This mod is the property of Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). © 2026, all rights reserved. Play with it and use it on your own server as it is. Please don't re-upload it, use its parts in another mod, or sell it or a changed version without our written permission. Space Engineers game assets, and anything credited to another maker, stay theirs.</p>"
- },
- {
-  "id": 6582790,
-  "name": "GW Modded Blocks &amp; Ores",
-  "result": "ok",
-  "before": 534,
-  "after": 944,
-  "visible": [
-   0,
-   0
-  ],
-  "sameFile": true,
-  "tail": "b/</a></p>\n<p><strong>Ownership</strong><br>This mod is the property of Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). © 2026, all rights reserved. Play with it and use it on your own server as it is. Please don't re-upload it, use its parts in another mod, or sell it or a changed version without our written permission. Space Engineers game assets, and anything credited to another maker, stay theirs.</p>"
+  "status": 200,
+  "before": 668,
+  "description": "<p><strong>Golden's Wasteland</strong><br>Discord: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a><br>Website: <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>",
+  "visible": 1,
+  "sameFile": true
  }
 ]
