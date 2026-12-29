@@ -4,61 +4,6 @@
  "owner": "GoldensWasteland",
  "before": [
   {
-   "id": 6555560,
-   "name": "Golden's Boosted Tools"
-  },
-  {
-   "id": 6565455,
-   "name": "Golden's Basic sytnethic ingots"
-  },
-  {
-   "id": 6572679,
-   "name": "Golden's Building Blocks Mod"
-  },
-  {
-   "id": 6577441,
-   "name": "GW Wasteland Planet (Season 4 test)"
-  },
-  {
-   "id": 6581987,
-   "name": "Golden's Generators"
-  },
-  {
-   "id": 6582801,
-   "name": "GW Modded Guns &amp; Handhelds"
-  },
-  {
-   "id": 6582918,
-   "name": "Golden's Wasteland Oil Industry"
-  },
-  {
-   "id": 6586776,
-   "name": "Golden's 100m sensor range"
-  },
-  {
-   "id": 6595113,
-   "name": "Golden's Wasteland Auto Farm"
-  },
-  {
-   "id": 6609814,
-   "name": "GW Ballast Tanks &amp; Propellers (Submarines)"
-  },
-  {
-   "id": 6610189,
-   "name": "GW Speed 1.5x"
-  },
-  {
-   "id": 6610193,
-   "name": "GW Tiered Power &amp; Tools"
-  },
-  {
-   "id": 6632387,
-   "name": "GW Music"
-  }
- ],
- "status": 200,
- "after": [
-  {
    "id": 1568642,
    "name": "Armored Hangar Doors"
   },
@@ -105,6 +50,57 @@
   {
    "id": 6610193,
    "name": "GW Tiered Power &amp; Tools"
+  },
+  {
+   "id": 6632387,
+   "name": "GW Music"
+  },
+  {
+   "id": 6633491,
+   "name": "GW Weapons, Blocks and more"
+  }
+ ],
+ "status": 200,
+ "after": [
+  {
+   "id": 1568642,
+   "name": "Armored Hangar Doors"
+  },
+  {
+   "id": 6483494,
+   "name": "Golden's Armor mod"
+  },
+  {
+   "id": 6565455,
+   "name": "Golden's Basic sytnethic ingots"
+  },
+  {
+   "id": 6577441,
+   "name": "GW Wasteland Planet (Season 4 test)"
+  },
+  {
+   "id": 6581987,
+   "name": "Golden's Generators"
+  },
+  {
+   "id": 6582918,
+   "name": "Golden's Wasteland Oil Industry"
+  },
+  {
+   "id": 6586776,
+   "name": "Golden's 100m sensor range"
+  },
+  {
+   "id": 6595113,
+   "name": "Golden's Wasteland Auto Farm"
+  },
+  {
+   "id": 6609814,
+   "name": "GW Ballast Tanks &amp; Propellers (Submarines)"
+  },
+  {
+   "id": 6610189,
+   "name": "GW Speed 1.5x"
   },
   {
    "id": 6632387,
