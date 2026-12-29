@@ -1,1 +1,1 @@
-{ "mode": "check", "names": "tool|torped|range|weapon|gun|block" }
+{ "mode": "hide", "ids": [6582790, 6582801], "keep": [6633491, 6610193, 6555560] }
