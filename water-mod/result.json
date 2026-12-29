@@ -1,10 +1,15 @@
 {
  "mode": "check",
- "at": "2026-12-29T02:16:38.946Z",
+ "at": "2026-12-29T02:26:21.179Z",
  "log": [
   "signed in as GoldensWasteland",
   "GW Wasteland Planet (Season 4 test): live is 1.9, gw-wasteland-planet-19-hiro.zip, 196996023 bytes, added 2026-12-28T13:36:22.000Z",
-  "FAILED: Command failed: python3 -I /home/runner/work/_temp/tools/gwwater-pc/sea/build_planet.py /home/runner/work/_temp/live-planet.zip /home/runner/work/_temp/files/sea /home/runner/work/_temp/GW-Wasteland-Planet-2.0.zip 2.0\nfront_mat.png changed: run make_round_sea.py and paint_round_sea.py again with the new maps first\n"
+  "GW-Wasteland-Planet-2.0.zip: 88 files kept as they were, 13 new or changed, 0 old ones out (), 264 MB",
+  "planet: gone nothing; new Models/GW/GW_SeaWaves.mwm, Models/GW/GW_SeaCoast.mwm, Textures/GW/Water/GW_SeaWaves_cm.dds, Textures/GW/Water/GW_SeaWaves_alphamask.dds, Textures/GW/Water/GW_SeaCoast_cm.dds, Textures/GW/Water/GW_SeaCoast_alphamask.dds, COPYRIGHT.txt, Data/GW_WaterHaze.sbc; changed Models/GW/GW_SeaSphere.mwm, Textures/GW/Water/GW_Sea_cm.dds, Data/GW_PlanetGeneratorDefinitions.sbc, metadata.mod",
+  "planet: 101 files, content fff04af277a3be6a7e01c4fe88cb8acbaf78d80abb8869eba4cf47c2b1732e4e",
+  "ready: GW-Wasteland-Planet-2.0.zip 263593168 bytes",
+  "all 14 mods of the server: download 717 MB before, 784 MB now; unpacked 2288 MB before, 2408 MB now; limit 3221 MB",
+  "check only: nothing was changed on mod.io"
  ],
  "planet": {
   "name": "GW Wasteland Planet (Season 4 test)",
@@ -31,6 +36,164 @@
    "8661839 1.7 gw-wasteland-planet-17-xbox-mo-46bv.zip 2026-12-24T17:35:35.000Z",
    "8659099 1.6 gw-wasteland-planet-16-xbox-mo-msef.zip 2026-12-24T02:37:53.000Z",
    "8618000 null gw-wasteland-planet-15-xbox-mo-6rhy.zip 2026-12-16T01:33:59.000Z"
-  ]
- }
+  ],
+  "definitionLines": "448 before, 494 now, 4 of the old ones gone",
+  "content": "fff04af277a3be6a7e01c4fe88cb8acbaf78d80abb8869eba4cf47c2b1732e4e"
+ },
+ "sizes": [
+  {
+   "id": 6565455,
+   "name": "Golden's Basic sytnethic ingots",
+   "version": "2",
+   "download": 111675,
+   "unpacked": 166505,
+   "before": [
+    111675,
+    166505
+   ]
+  },
+  {
+   "id": 6572679,
+   "name": "Golden's Building Blocks Mod",
+   "version": null,
+   "download": 7002733,
+   "unpacked": 27409825,
+   "before": [
+    7002733,
+    27409825
+   ]
+  },
+  {
+   "id": 6581987,
+   "name": "Golden's Generators",
+   "version": "2",
+   "download": 34128879,
+   "unpacked": 122190040,
+   "before": [
+    34128879,
+    122190040
+   ]
+  },
+  {
+   "id": 6586776,
+   "name": "Golden's 100m sensor range",
+   "version": "2",
+   "download": 1599,
+   "unpacked": 7398,
+   "before": [
+    1599,
+    7398
+   ]
+  },
+  {
+   "id": 6577441,
+   "name": "GW Wasteland Planet (Season 4 test)",
+   "version": "new",
+   "download": 263593168,
+   "unpacked": 499992270,
+   "before": [
+    196996023,
+    380929509
+   ]
+  },
+  {
+   "id": 6582918,
+   "name": "Golden's Wasteland Oil Industry",
+   "version": "0.15",
+   "download": 151962120,
+   "unpacked": 892614606,
+   "before": [
+    151962120,
+    892614606
+   ]
+  },
+  {
+   "id": 6595113,
+   "name": "Golden's Wasteland Auto Farm",
+   "version": "0.3",
+   "download": 655735,
+   "unpacked": 4249559,
+   "before": [
+    655735,
+    4249559
+   ]
+  },
+  {
+   "id": 6582801,
+   "name": "GW Modded Guns &amp; Handhelds",
+   "version": "25",
+   "download": 248225246,
+   "unpacked": 597553213,
+   "before": [
+    248225246,
+    597553213
+   ]
+  },
+  {
+   "id": 6555560,
+   "name": "Golden's Boosted Tools",
+   "version": "9",
+   "download": 1546466,
+   "unpacked": 3298397,
+   "before": [
+    1546466,
+    3298397
+   ]
+  },
+  {
+   "id": 6609814,
+   "name": "GW Ballast Tanks &amp; Propellers (Submarines)",
+   "version": "1.3",
+   "download": 69630092,
+   "unpacked": 233875990,
+   "before": [
+    69630092,
+    233875990
+   ]
+  },
+  {
+   "id": 1568642,
+   "name": "Armored Hangar Doors",
+   "version": "v1.401",
+   "download": 1965331,
+   "unpacked": 5884141,
+   "before": [
+    1965331,
+    5884141
+   ]
+  },
+  {
+   "id": 6483494,
+   "name": "Golden's Armor mod",
+   "version": "1",
+   "download": 4666894,
+   "unpacked": 14207319,
+   "before": [
+    4666894,
+    14207319
+   ]
+  },
+  {
+   "id": 6610189,
+   "name": "GW Speed 1.5x",
+   "version": "1.0",
+   "download": 81812,
+   "unpacked": 115954,
+   "before": [
+    81812,
+    115954
+   ]
+  },
+  {
+   "id": 6610193,
+   "name": "GW Tiered Power &amp; Tools",
+   "version": "1.0",
+   "download": 323688,
+   "unpacked": 5988287,
+   "before": [
+    323688,
+    5988287
+   ]
+  }
+ ]
 }
