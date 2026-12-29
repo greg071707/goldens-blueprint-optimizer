@@ -9,7 +9,8 @@ out = {}
 for mid in json.load(open("visibility/request.json"))["compare"]:
     m = api(f"/games/264/mods/{mid}")
     path = f"/tmp/{mid}.zip"
-    urllib.request.urlretrieve(m["modfile"]["download"]["binary_url"], path)
+    import subprocess
+    subprocess.run(["curl", "-sSfL", "--retry", "2", "-o", path, m["modfile"]["download"]["binary_url"]], check=True)
     z = zipfile.ZipFile(path); defs, bad = {}, []
     for n in z.namelist():
         if not re.search(r"(^|/)Data/.*\.sbc$", n, re.I): continue
