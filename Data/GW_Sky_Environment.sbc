@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <!-- GW Moonlit Sky 0.1: merged into the vanilla environment by the game; only these values change. -->
+  <Definition xsi:type="EnvironmentDefinition">
+    <Id>
+      <TypeId>EnvironmentDefinition</TypeId>
+      <SubtypeId>Default</SubtypeId>
+    </Id>
+    <SunProperties>
+      <EnvironmentLight>
+        <SkyboxBrightness>0.8</SkyboxBrightness>
+        <EnvSkyboxBrightness>12</EnvSkyboxBrightness>
+      </EnvironmentLight>
+    </SunProperties>
+    <EnvironmentTexture>Textures\BackgroundCube\Final\GW_MoonlitSky.dds</EnvironmentTexture>
+    <EnvironmentOrientation Yaw="0" Pitch="0" Roll="0" />
+  </Definition>
+</Definitions>

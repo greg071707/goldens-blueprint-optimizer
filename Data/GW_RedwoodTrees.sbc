@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Definition xsi:type="MyObjectBuilder_TreeDefinition">
+    <Id><TypeId>TreeDefinition</TypeId><SubtypeId>GW_Redwood</SubtypeId></Id>
+    <DisplayName>Redwood</DisplayName>
+    <Model>Models\GW_Redwood\GW_Redwood.mwm</Model>
+    <PhysicalMaterial>Tree</PhysicalMaterial>
+    <BranchesStartHeight>30</BranchesStartHeight>
+    <HitPoints>400</HitPoints>
+    <CutEffect>ChipOff_Wood</CutEffect>
+    <FallSound>ImpTreeFall</FallSound>
+    <BreakSound>ImpTreeBreak</BreakSound>
+  </Definition>
+  <Definition xsi:type="MyObjectBuilder_TreeDefinition">
+    <Id><TypeId>TreeDefinition</TypeId><SubtypeId>GW_RedwoodSnapped</SubtypeId></Id>
+    <DisplayName>Redwood</DisplayName>
+    <Model>Models\GW_Redwood\GW_RedwoodSnapped.mwm</Model>
+    <PhysicalMaterial>Tree</PhysicalMaterial>
+    <BranchesStartHeight>30</BranchesStartHeight>
+    <HitPoints>400</HitPoints>
+    <CutEffect>ChipOff_Wood</CutEffect>
+    <FallSound>ImpTreeFall</FallSound>
+    <BreakSound>ImpTreeBreak</BreakSound>
+  </Definition>
+  <Definition xsi:type="MyObjectBuilder_TreeDefinition">
+    <Id><TypeId>TreeDefinition</TypeId><SubtypeId>GW_RedwoodSnag</SubtypeId></Id>
+    <DisplayName>Redwood</DisplayName>
+    <Model>Models\GW_Redwood\GW_RedwoodSnag.mwm</Model>
+    <PhysicalMaterial>Tree</PhysicalMaterial>
+    <BranchesStartHeight>30</BranchesStartHeight>
+    <HitPoints>400</HitPoints>
+    <CutEffect>ChipOff_Wood</CutEffect>
+    <FallSound>ImpTreeFall</FallSound>
+    <BreakSound>ImpTreeBreak</BreakSound>
+  </Definition>
+</Definitions>

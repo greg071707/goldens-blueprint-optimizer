@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <EnvironmentItemsDefinitions>
+    <Definition>
+      <Id><TypeId>MyObjectBuilder_Trees</TypeId><SubtypeId>GWDeadTrees</SubtypeId></Id>
+      <MaxViewDistance>500</MaxViewDistance><SectorSize>1500</SectorSize><PhysicalMaterial>Wood</PhysicalMaterial><ItemSize>20</ItemSize>
+    </Definition>
+    <Definition>
+      <Id><TypeId>MyObjectBuilder_DestroyableItems</TypeId><SubtypeId>GWDeadBushes</SubtypeId></Id>
+      <MaxViewDistance>50</MaxViewDistance><SectorSize>1500</SectorSize><PhysicalMaterial>Wood</PhysicalMaterial><ItemSize>8</ItemSize>
+    </Definition>
+  </EnvironmentItemsDefinitions>
+  <EnvironmentItemsEntries>
+    <Entry Type="MyObjectBuilder_Trees" Subtype="GWDeadTrees" ItemSubtype="AlienDesertTreeDead" Frequency="1"/>
+    <Entry Type="MyObjectBuilder_Trees" Subtype="GWDeadTrees" ItemSubtype="AlienDesertTreeDeadMedium" Frequency="1"/>
+    <Entry Type="MyObjectBuilder_DestroyableItems" Subtype="GWDeadBushes" ItemSubtype="AlienDesertBushDeadSmall" Frequency="1"/>
+    <Entry Type="MyObjectBuilder_DestroyableItems" Subtype="GWDeadBushes" ItemSubtype="AlienDesertBushDeadMedium" Frequency="1"/>
+  </EnvironmentItemsEntries>
+</Definitions>

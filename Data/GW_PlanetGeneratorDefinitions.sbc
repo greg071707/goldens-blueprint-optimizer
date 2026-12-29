@@ -1,0 +1,447 @@
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Definition xsi:type="PlanetGeneratorDefinition">
+    <Id>
+      <TypeId>PlanetGeneratorDefinition</TypeId>
+      <SubtypeId>GWWastelandS4</SubtypeId>
+    </Id>
+    <DisplayName>GW Wasteland S4 v1.9</DisplayName>
+    <Public>true</Public>
+    <AllowSurfaceEconomyStations>false</AllowSurfaceEconomyStations>
+    <AllowOrbitalEconomyStations>false</AllowOrbitalEconomyStations>
+    <MesherPostprocessing xsi:type="MyObjectBuilder_VoxelMesherComponentDefinition">
+			<PostprocessingSteps>
+				<Step xsi:type="MyObjectBuilder_VoxelPostprocessingDecimate" ForPhysics="true">
+					<LodSettings>
+						<Settings FromLod="0">
+							<FeatureAngle>15</FeatureAngle>
+							<EdgeThreshold>.04</EdgeThreshold>
+							<PlaneThreshold>.02</PlaneThreshold>
+						</Settings>
+						<Settings FromLod="1">
+							<FeatureAngle>15</FeatureAngle>
+							<EdgeThreshold>.04</EdgeThreshold>
+							<PlaneThreshold>.04</PlaneThreshold>
+						</Settings>
+						<Settings FromLod="2">
+							<FeatureAngle>15</FeatureAngle>
+							<EdgeThreshold>.06</EdgeThreshold>
+							<PlaneThreshold>.06</PlaneThreshold>
+						</Settings>
+					</LodSettings>
+				</Step>
+			</PostprocessingSteps>
+		</MesherPostprocessing>
+    <SurfaceDetail>
+      <Texture>Data/PlanetDataFiles/Extra/material_detail_4</Texture>
+      <Size>384</Size>
+      <Scale>4</Scale>
+      <Slope Min="30" Max="80"/>
+      <Transition>10</Transition>
+    </SurfaceDetail>
+    <PlanetMaps Material="true" Ores="true" Biome="true" Occlusion="false"/>
+    <CustomMaterialTable>
+      <Material Material="GW_SeabedSilt" Value="10" MaxDepth="3"/>
+      <Material Material="GW_ShoreGravel" Value="20" MaxDepth="3"/>
+      <Material Material="GW_DeadGrass" Value="30" MaxDepth="3"/>
+      <Material Material="GW_NoMansMud" Value="40" MaxDepth="3"/>
+      <Material Material="GW_ShellEarth" Value="50" MaxDepth="3"/>
+      <Material Material="GW_TrenchClay" Value="60" MaxDepth="3"/>
+      <Material Material="GW_Chalk" Value="70" MaxDepth="3"/>
+      <Material Material="GW_MountainRock" Value="80" MaxDepth="3"/>
+      <Material Material="GW_RadSoil" Value="90" MaxDepth="3"/>
+      <Material Material="GW_RadGlass" Value="100" MaxDepth="6"/>
+      <Material Material="GW_AshSnow" Value="110" MaxDepth="3"/>
+      <Material Material="GW_BurntGrass" Value="120" MaxDepth="3"/>
+      <Material Material="GW_OasisGrass" Value="130" MaxDepth="3"/>
+      <Material Material="GW_PondIce" Value="140" MaxDepth="6"/>
+      <Material Material="GW_PondIceShallow" Value="145" MaxDepth="6"/>
+      <Material Material="GW_VolcanicAsh" Value="150" MaxDepth="3"/>
+      <Material Material="GW_CooledLava" Value="160" MaxDepth="6"/>
+      <Material Material="GW_TanDust" Value="170" MaxDepth="3"/>
+      <Material Material="GW_PinkSalt" Value="180" MaxDepth="3"/>
+      <Material Material="GW_BandRed" Value="185" MaxDepth="3"/>
+      <Material Material="GW_BandOchre" Value="190" MaxDepth="3"/>
+      <Material Material="GW_BandTeal" Value="195" MaxDepth="3"/>
+      <Material Material="GW_BandLavender" Value="200" MaxDepth="3"/>
+      <Material Material="GW_Sandstone" Value="205" MaxDepth="3"/>
+      <Material Material="GW_DuneSand" Value="210" MaxDepth="3"/>
+      <Material Material="GW_GlowRock" Value="215" MaxDepth="6"/>
+    </CustomMaterialTable>
+    <OreMappings>
+      <Ore Value="1" Type="Ice_01" Start="2" Depth="12"/>
+      <Ore Value="2" Type="Iron_02" Start="3" Depth="8"/>
+      <Ore Value="3" Type="Nickel_01" Start="3" Depth="8"/>
+      <Ore Value="4" Type="Silicon_01" Start="3" Depth="8"/>
+      <Ore Value="5" Type="Cobalt_01" Start="12" Depth="6"/>
+      <Ore Value="6" Type="Magnesium_01" Start="12" Depth="6"/>
+      <Ore Value="7" Type="Silver_01" Start="18" Depth="6"/>
+      <Ore Value="8" Type="Gold_01" Start="25" Depth="5"/>
+      <Ore Value="9" Type="Platinum_01" Start="8" Depth="20"/>
+      <Ore Value="10" Type="Uraninite_01" Start="8" Depth="20"/>
+      <Ore Value="11" Type="Ice_01" Start="6" Depth="12"/>
+      <Ore Value="12" Type="Uraninite_01" Start="2" Depth="0.0076"/>
+      <Ore Value="13" Type="Uraninite_01" Start="2" Depth="0.0076"/>
+      <Ore Value="14" Type="Platinum_01" Start="2" Depth="0.0096"/>
+      <Ore Value="15" Type="Platinum_01" Start="2" Depth="0.0096"/>
+      <Ore Value="16" Type="Sulfur_01" Start="4" Depth="8"/>
+      <Ore Value="17" Type="Aluminum_01" Start="6" Depth="8"/>
+      <Ore Value="18" Type="Titanium_01" Start="15" Depth="6"/>
+    </OreMappings>
+    <SoundRules>
+			<SoundRule>
+				<Height Min="0.0" Max="0.3287"/>
+				<Latitude Min="55" Max="80"/>
+				<SunAngleFromZenith Min="0" Max="180"/>
+				<EnvironmentSound>AmbIcelandDay</EnvironmentSound>
+			</SoundRule>
+
+			<SoundRule>
+				<Height Min="0.0" Max="0.3287"/>
+				<Latitude Min="80" Max="90"/>
+				<SunAngleFromZenith Min="0" Max="180"/>
+				<EnvironmentSound>AmbPoleDay</EnvironmentSound>
+			</SoundRule>
+
+			<SoundRule>
+				<Height Min="0.0" Max="0.3287"/>
+				<Latitude Min="15" Max="55"/>
+				<SunAngleFromZenith Min="0" Max="90"/>
+				<EnvironmentSound>AmbForestDay</EnvironmentSound>
+			</SoundRule>
+
+			<SoundRule>
+				<Height Min="0.0" Max="0.3287"/>
+				<Latitude Min="15" Max="55"/>
+				<SunAngleFromZenith Min="90" Max="180"/>
+				<EnvironmentSound>AmbForestNight</EnvironmentSound>
+			</SoundRule>
+
+			<SoundRule>
+				<Height Min="0.0" Max="0.3287"/>
+				<Latitude Min="0" Max="15"/>
+				<SunAngleFromZenith Min="0" Max="90"/>
+				<EnvironmentSound>AmbDesertDay</EnvironmentSound>
+			</SoundRule>
+
+			<SoundRule>
+				<Height Min="0.0" Max="0.3287"/>
+				<Latitude Min="0" Max="15"/>
+				<SunAngleFromZenith Min="90" Max="180"/>
+				<EnvironmentSound>AmbDesertNight</EnvironmentSound>
+			</SoundRule>
+
+			<SoundRule>
+				<Height Min="0.3287" Max="1.0"/>
+				<Latitude Min="0" Max="90"/>
+				<SunAngleFromZenith Min="0" Max="180"/>
+				<EnvironmentSound>AmbHigh</EnvironmentSound>
+			</SoundRule>
+		</SoundRules>
+    <MusicCategories>
+      <MusicCategory Category="Calm" Frequency="1"/>
+    </MusicCategories>
+    <EnvironmentItems>
+      <!-- oasis core: green trees around the frozen ponds (unchanged) -->
+      <Item>
+        <Biomes><Biome>10</Biome></Biomes>
+        <Materials><Material>GW_OasisGrass</Material></Materials>
+        <Items>
+          <Item TypeId="MyObjectBuilder_Trees" SubtypeId="GrassForestMedium" Density="0.35"/>
+          <Item TypeId="MyObjectBuilder_DestroyableItems" SubtypeId="GrassBushForestMedium" Density="0.3"/>
+          <Item TypeId="MyObjectBuilder_DestroyableItems" SubtypeId="GrassFoliage" Density="0.3"/>
+        </Items>
+        <Rule><Height Min="0.3274" Max="1.0"/><Latitude Min="0" Max="90"/><Slope Min="0" Max="25"/></Rule>
+      </Item>
+      <!-- oasis edge (unchanged) -->
+      <Item>
+        <Biomes><Biome>20</Biome></Biomes>
+        <Materials><Material>GW_OasisGrass</Material><Material>GW_DeadGrass</Material></Materials>
+        <Items>
+          <Item TypeId="MyObjectBuilder_Trees" SubtypeId="GrassOldForestEdge" Density="0.15"/>
+          <Item TypeId="MyObjectBuilder_DestroyableItems" SubtypeId="GrassOldBushForestEdge" Density="0.2"/>
+        </Items>
+        <Rule><Height Min="0.3274" Max="1.0"/><Latitude Min="0" Max="90"/><Slope Min="0" Max="25"/></Rule>
+      </Item>
+      <!-- burnt land and volcanic ash: scattered dead trees (0.6: 0.12) -->
+      <Item>
+        <Biomes><Biome>30</Biome></Biomes>
+        <Materials><Material>GW_BurntGrass</Material><Material>GW_TanDust</Material><Material>GW_VolcanicAsh</Material></Materials>
+        <Items>
+          <Item TypeId="MyObjectBuilder_Trees" SubtypeId="GWDeadTrees" Density="0.2"/>
+          <Item TypeId="MyObjectBuilder_DestroyableItems" SubtypeId="GWDeadBushes" Density="0.12"/>
+        </Items>
+        <Rule><Height Min="0.3274" Max="1.0"/><Latitude Min="0" Max="90"/><Slope Min="0" Max="25"/></Rule>
+      </Item>
+      <!-- open wasteland: sparse dead trees everywhere (0.6: 0.04) -->
+      <Item>
+        <Biomes><Biome>40</Biome></Biomes>
+        <Materials><Material>GW_DeadGrass</Material><Material>GW_TanDust</Material></Materials>
+        <Items>
+          <Item TypeId="MyObjectBuilder_Trees" SubtypeId="GWDeadTrees" Density="0.08"/>
+          <Item TypeId="MyObjectBuilder_DestroyableItems" SubtypeId="GWDeadBushes" Density="0.08"/>
+        </Items>
+        <Rule><Height Min="0.3274" Max="1.0"/><Latitude Min="0" Max="90"/><Slope Min="0" Max="25"/></Rule>
+      </Item>
+      <!-- NEW: shattered dead woods, patches of dense burnt trunks (still below vanilla forests 0.4-0.6) -->
+      <Item>
+        <Biomes><Biome>50</Biome></Biomes>
+        <Materials><Material>GW_BurntGrass</Material><Material>GW_DeadGrass</Material><Material>GW_ShellEarth</Material><Material>GW_NoMansMud</Material></Materials>
+        <Items>
+          <Item TypeId="MyObjectBuilder_Trees" SubtypeId="GWDeadTrees" Density="0.3"/>
+          <Item TypeId="MyObjectBuilder_DestroyableItems" SubtypeId="GWDeadBushes" Density="0.1"/>
+        </Items>
+        <Rule><Height Min="0.3274" Max="1.0"/><Latitude Min="0" Max="90"/><Slope Min="0" Max="25"/></Rule>
+      </Item>
+      <!-- 1.0 dense dead forests (biome 60): thick stands of dead trees, few bushes -->
+      <Item>
+        <Biomes><Biome>60</Biome></Biomes>
+        <Materials><Material>GW_BurntGrass</Material><Material>GW_DeadGrass</Material><Material>GW_NoMansMud</Material><Material>GW_TanDust</Material></Materials>
+        <Items>
+          <Item TypeId="MyObjectBuilder_Trees" SubtypeId="GWDeadTrees" Density="0.45"/>
+          <Item TypeId="MyObjectBuilder_DestroyableItems" SubtypeId="GWDeadBushes" Density="0.1"/>
+        </Items>
+        <Rule><Height Min="0.3274" Max="1.0"/><Latitude Min="0" Max="90"/><Slope Min="0" Max="25"/></Rule>
+      </Item>
+      <!-- 1.5 Thornwalls (biome 70): impassable bands of dense dead forest -->
+      <Item>
+        <Biomes><Biome>70</Biome></Biomes>
+        <Materials><Material>GW_BurntGrass</Material><Material>GW_DeadGrass</Material></Materials>
+        <Items>
+          <Item TypeId="MyObjectBuilder_Trees" SubtypeId="GWWallTrees" Density="0.7"/>
+          <Item TypeId="MyObjectBuilder_DestroyableItems" SubtypeId="GWDeadBushes" Density="0.15"/>
+        </Items>
+        <Rule><Height Min="0.3274" Max="1.0"/><Latitude Min="0" Max="90"/><Slope Min="0" Max="35"/></Rule>
+      </Item>
+      <!-- 1.5 Titan Grove (biome 80): tall trees, widely spaced -->
+      <Item>
+        <Biomes><Biome>80</Biome></Biomes>
+        <Materials><Material>GW_OasisGrass</Material><Material>GW_DeadGrass</Material></Materials>
+        <Items>
+          <Item TypeId="MyObjectBuilder_Trees" SubtypeId="GWGroveTrees" Density="0.08"/>
+        </Items>
+        <Rule><Height Min="0.3274" Max="1.0"/><Latitude Min="0" Max="90"/><Slope Min="0" Max="25"/></Rule>
+      </Item>
+    </EnvironmentItems>
+    <SurfaceGravity>1.0</SurfaceGravity>
+    <DefaultSurfaceMaterial Material="GW_DeadGrass" MaxDepth="2"/>
+    <DefaultSubSurfaceMaterial Material="Stone"/>
+    <AllowMeteors>true</AllowMeteors>
+    <SolarRadiationProtectionFactor>1.8</SolarRadiationProtectionFactor>
+    <HasAtmosphere>true</HasAtmosphere>
+    <Atmosphere>
+      <Breathable>true</Breathable>
+      <OxygenDensity>0.9</OxygenDensity>
+      <Density>1.5</Density>
+      <LimitAltitude>3.243243</LimitAltitude>
+      <MaxWindSpeed>60</MaxWindSpeed>
+    </Atmosphere>
+    <AtmosphereSettings>
+			<RayleighScattering>
+				<X>100</X>
+				<Y>84</Y>
+				<Z>63</Z>
+			</RayleighScattering>
+			<MieScattering>50</MieScattering>
+			<MieColorScattering>
+				<X>44</X>
+				<Y>62</Y>
+				<Z>150</Z>
+			</MieColorScattering>
+			<RayleighHeight>50</RayleighHeight>
+			<RayleighHeightSpace>45</RayleighHeightSpace>
+			<RayleighTransitionModifier>1.0</RayleighTransitionModifier>
+			<MieHeight>300</MieHeight>
+			<MieG>0.999832332</MieG>
+			<Intensity>6</Intensity>
+			<SeaLevelModifier>1.0</SeaLevelModifier>
+			<AtmosphereTopModifier>1.1</AtmosphereTopModifier>
+			<FogIntensity>1.0</FogIntensity>
+			<Scale>1</Scale>
+			<SunColor>
+				<X>1</X>
+				<Y>1</Y>
+				<Z>1</Z>
+			</SunColor>
+			<SunSpecularColor>
+				<X>1</X>
+				<Y>0.984</Y>
+				<Z>0.843</Z>
+			</SunSpecularColor>
+		</AtmosphereSettings>
+    <CloudLayers>
+			<!-- GW sea surface: sea level (0 m on the height maps). Read by the GwWater server plugin. Never fades. -->
+			<CloudLayer>
+				<Model>Models/GW/GW_SeaSphere.mwm</Model>
+				<Textures>
+					<Texture>Textures/GW/Water/GW_Sea.dds</Texture>
+				</Textures>
+				<RelativeAltitude>-1.0</RelativeAltitude>
+				<RotationAxis>
+					<X>0</X>
+					<Y>1</Y>
+					<Z>0</Z>
+				</RotationAxis>
+				<AngularVelocity>0</AngularVelocity>
+				<InitialRotation>0</InitialRotation>
+				<ScalingEnabled>false</ScalingEnabled>
+				<FadeOutRelativeAltitudeStart>0</FadeOutRelativeAltitudeStart>
+				<FadeOutRelativeAltitudeEnd>0</FadeOutRelativeAltitudeEnd>
+				<Color>
+					<X>1</X>
+					<Y>1</Y>
+					<Z>1</Z>
+					<W>1000000000</W>
+				</Color>
+			</CloudLayer>
+
+			<CloudLayer>
+				<!-- Far layer -->
+				<Model>Models/Environment/Sky/CloudSphere.mwm</Model>
+				<Textures>
+					<Texture>Textures/Models/Environment/Sky/EarthFarClouds.dds</Texture>
+				</Textures>
+				<RelativeAltitude>-0.28108</RelativeAltitude>
+				<RotationAxis>
+					<X>-0.2</X>
+					<Y>1</Y>
+					<Z>0.2</Z>
+				</RotationAxis>
+				<AngularVelocity>0.0002</AngularVelocity>
+				<InitialRotation>1.2</InitialRotation>
+				<ScalingEnabled>false</ScalingEnabled>
+				<FadeOutRelativeAltitudeStart>2.0</FadeOutRelativeAltitudeStart>
+				<FadeOutRelativeAltitudeEnd>1.4</FadeOutRelativeAltitudeEnd>
+				<ApplyFogRelativeDistance>0.05</ApplyFogRelativeDistance>
+			</CloudLayer>
+
+			<!-- Near layers -->
+			<CloudLayer>
+				<Model>Models/Environment/Sky/CloudSphere.mwm</Model>
+				<Textures>
+					<Texture>Textures/Models/Environment/Sky/Landsky_texture.dds</Texture>
+				</Textures>
+				<RelativeAltitude>-0.24324</RelativeAltitude>
+				<RotationAxis>
+					<X>0</X>
+					<Y>1</Y>
+					<Z>0</Z>
+				</RotationAxis>
+				<AngularVelocity>0.0006</AngularVelocity>
+				<InitialRotation>0.15</InitialRotation>
+				<ScalingEnabled>false</ScalingEnabled>
+				<FadeOutRelativeAltitudeStart>0.5</FadeOutRelativeAltitudeStart>
+				<FadeOutRelativeAltitudeEnd>1.6</FadeOutRelativeAltitudeEnd>
+			</CloudLayer>
+
+			<CloudLayer>
+				<Model>Models/Environment/Sky/CloudSphere.mwm</Model>
+				<Textures>
+					<Texture>Textures/Models/Environment/Sky/Landsky_texture.dds</Texture>
+				</Textures>
+				<RelativeAltitude>0.13514</RelativeAltitude>
+				<RotationAxis>
+					<X>0.2</X>
+					<Y>1</Y>
+					<Z>-0.2</Z>
+				</RotationAxis>
+				<AngularVelocity>0.0006</AngularVelocity>
+				<InitialRotation>0.5</InitialRotation>
+				<ScalingEnabled>false</ScalingEnabled>
+				<FadeOutRelativeAltitudeStart>0.7</FadeOutRelativeAltitudeStart>
+				<FadeOutRelativeAltitudeEnd>1.5</FadeOutRelativeAltitudeEnd>
+			</CloudLayer>
+
+			<CloudLayer>
+				<Model>Models/Environment/Sky/CloudSphere.mwm</Model>
+				<Textures>
+					<Texture>Textures/Models/Environment/Sky/Landsky_texture.dds</Texture>
+				</Textures>
+				<RelativeAltitude>0.51351</RelativeAltitude>
+				<RotationAxis>
+					<X>-0.2</X>
+					<Y>1</Y>
+					<Z>0.2</Z>
+				</RotationAxis>
+				<AngularVelocity>0.0006</AngularVelocity>
+				<InitialRotation>1.2</InitialRotation>
+				<ScalingEnabled>false</ScalingEnabled>
+				<FadeOutRelativeAltitudeStart>0.8</FadeOutRelativeAltitudeStart>
+				<FadeOutRelativeAltitudeEnd>1.4</FadeOutRelativeAltitudeEnd>
+			</CloudLayer>
+		</CloudLayers>
+    <WeatherFrequencyMin>1200</WeatherFrequencyMin>
+    <WeatherFrequencyMax>2400</WeatherFrequencyMax>
+    <WeatherGenerators>
+      <WeatherGenerator>
+        <Voxel>GrassDry</Voxel>
+        <Weathers>
+          <Weather><Name>HighWinds</Name><Weight>3</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>GW_ShellSmoke</Name><Weight>2</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>GW_GroundFog</Name><Weight>2</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>GW_LightFog</Name><Weight>1</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>GW_TrenchDrizzle</Name><Weight>1</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+        </Weathers>
+      </WeatherGenerator>
+      <WeatherGenerator>
+        <Voxel>Sand</Voxel>
+        <Weathers>
+          <Weather><Name>HighWinds</Name><Weight>4</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>GW_ShellSmoke</Name><Weight>2</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>GW_AshFall</Name><Weight>1</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+        </Weathers>
+      </WeatherGenerator>
+      <WeatherGenerator>
+        <Voxel>Soil</Voxel>
+        <Weathers>
+          <Weather><Name>GW_GroundFog</Name><Weight>3</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>GW_TrenchDrizzle</Name><Weight>2</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>GW_ShellSmoke</Name><Weight>1</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>HighWinds</Name><Weight>1</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+        </Weathers>
+      </WeatherGenerator>
+      <WeatherGenerator>
+        <Voxel>Rock</Voxel>
+        <Weathers>
+          <Weather><Name>HighWinds</Name><Weight>4</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>GW_ShellSmoke</Name><Weight>1</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>GW_LightFog</Name><Weight>1</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+        </Weathers>
+      </WeatherGenerator>
+      <WeatherGenerator>
+        <Voxel>Snow</Voxel>
+        <Weathers>
+          <Weather><Name>GW_AshFall</Name><Weight>3</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>HighWinds</Name><Weight>2</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>GW_LightFog</Name><Weight>1</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+        </Weathers>
+      </WeatherGenerator>
+      <WeatherGenerator>
+        <Voxel>Grass</Voxel>
+        <Weathers>
+          <Weather><Name>RainLight</Name><Weight>2</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>GW_LightFog</Name><Weight>2</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>HighWinds</Name><Weight>1</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+        </Weathers>
+      </WeatherGenerator>
+      <WeatherGenerator>
+        <Voxel>Ice</Voxel>
+        <Weathers>
+          <Weather><Name>GW_LightFog</Name><Weight>3</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>GW_GroundFog</Name><Weight>1</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+        </Weathers>
+      </WeatherGenerator>
+      <WeatherGenerator>
+        <Voxel>Seabed</Voxel>
+        <Weathers>
+          <Weather><Name>GW_SeaStorm</Name><Weight>4</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>HighWinds</Name><Weight>2</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>GW_LightFog</Name><Weight>1</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+          <Weather><Name>RainLight</Name><Weight>1</Weight><MinLength>300</MinLength><MaxLength>600</MaxLength><SpawnOffset>1000</SpawnOffset></Weather>
+        </Weathers>
+      </WeatherGenerator>
+    </WeatherGenerators>
+    <HillParams Min="-0.03" Max="0.0616667"/>
+    <MinimumSurfaceLayerDepth>5</MinimumSurfaceLayerDepth>
+  </Definition>
+</Definitions>
