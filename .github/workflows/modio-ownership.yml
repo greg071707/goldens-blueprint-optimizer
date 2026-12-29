@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node ownership/run.mjs
+      - run: if grep -q compare ownership/request.json; then python3 ownership/compare.py; else node ownership/run.mjs; fi
       - name: Save the result
         if: always()
         run: |
