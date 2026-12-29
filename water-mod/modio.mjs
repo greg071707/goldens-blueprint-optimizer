@@ -115,6 +115,20 @@ async function planet(me) {
   return zip;
 }
 
+/** The live planet without its pictures, for the test server and the tools: the workflow puts it on the branch live-planet-data. */
+async function data(me) {
+  const files = list(await live({ ...req.planet, key: "planet" }, me)), to = path.join(temp, "planet-data");
+  let n = 0;
+  for (const [name, f] of files) {
+    if (/^textures\//i.test(name) || name.split("/").includes("..")) continue;
+    const p = path.join(to, name);
+    fs.mkdirSync(path.dirname(p), { recursive: true });
+    fs.writeFileSync(p, f.read());
+    n++;
+  }
+  say(`${n} of ${files.size} files of the live planet saved, without its pictures`);
+}
+
 async function ballast(me) {
   const old = await live({ ...req.ballast, key: "ballast" }, me), dir = path.join(temp, "files/mod");
   const zip = Buffer.concat(fs.readdirSync(dir).filter((n) => n.includes(".zip.part")).sort().map((n) => fs.readFileSync(path.join(dir, n))));
@@ -201,11 +215,16 @@ async function status() {
 }
 
 try {
-  need(["check", "release", "status"].includes(req.mode), "mode must be check, release or status");
+  need(["check", "release", "status", "data"].includes(req.mode), "mode must be check, release, status or data");
   const me = await call("GET", "/me");
   say(`signed in as ${me.username}`);
   if (req.mode === "status") {
     await status();
+    fs.writeFileSync(path.join(here, "status.json"), JSON.stringify(result, null, 1) + "\n");
+    process.exit(0);
+  }
+  if (req.mode === "data") {
+    await data(me);
     fs.writeFileSync(path.join(here, "status.json"), JSON.stringify(result, null, 1) + "\n");
     process.exit(0);
   }
