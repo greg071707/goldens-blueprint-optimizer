@@ -1,0 +1,990 @@
+{
+ "6633491": {
+  "name": "GW Weapons, Blocks and more",
+  "file": "gw_weapons_and_blocks_modio_v40.zip",
+  "scripts": [],
+  "bad": [],
+  "count": 4099,
+  "tools": {
+   "CubeBlocks|Drill/LG_King_T1_Drill": "Golds Advanced Drill",
+   "CubeBlocks|Drill/SG_King_T1_Drill": "Golds Advanced Drill",
+   "CubeBlocks|Drill/LG_King_T3_Drill": "Golds Boosted Drill",
+   "CubeBlocks|Drill/SG_King_T3_Drill": "Golds Boosted Drill",
+   "CubeBlocks|ShipGrinder/LG_King_T3_Grinder": "Golds Boosted Grinder",
+   "CubeBlocks|ShipGrinder/SG_King_T3_Grinder": "Golds Boosted Grinder",
+   "CubeBlocks|ShipWelder/LG_King_T3_Welder": "Golds Boosted Welder",
+   "CubeBlocks|ShipWelder/SG_King_T3_Welder": "Golds Boosted Welder",
+   "CubeBlocks|OreDetector/LG_King_T3_OreDetector": "Golds Boosted Ore Detector",
+   "CubeBlocks|OreDetector/SG_King_T3_OreDetector": "Golds Boosted Ore Detector",
+   "CubeBlocks|SolarPanel/LG_King_T2_Solar": "Golds Advanced Solar Panel",
+   "CubeBlocks|SolarPanel/SG_King_T2_Solar": "Golds Advanced Solar Panel",
+   "CubeBlocks|SolarPanel/LG_King_T3_Solar": "Golds Boosted Solar Panel",
+   "CubeBlocks|SolarPanel/SG_King_T3_Solar": "Golds Boosted Solar Panel",
+   "CubeBlocks|WindTurbine/LG_King_T2_Wind": "Golds Advanced Wind Turbine",
+   "CubeBlocks|WindTurbine/LG_King_T3_Wind": "Golds Boosted Wind Turbine",
+   "CubeBlocks|ShipGrinder/LG_King_T2_Grinder": "Golds Advanced Grinder",
+   "CubeBlocks|ShipGrinder/SG_King_T2_Grinder": "Golds Advanced Grinder",
+   "CubeBlocks|ShipWelder/LG_King_T2_Welder": "Golds Advanced Welder",
+   "CubeBlocks|ShipWelder/SG_King_T2_Welder": "Golds Advanced Welder",
+   "CubeBlocks|OreDetector/LG_King_T2_OreDetector": "Golds Advanced Ore Detector",
+   "CubeBlocks|OreDetector/SG_King_T2_OreDetector": "Golds Advanced Ore Detector"
+  }
+ },
+ "6610193": {
+  "name": "GW Tiered Power &amp; Tools",
+  "file": "gw-tiered-power-tools-10-modio-b1un.zip",
+  "bad": [],
+  "count": 29,
+  "same": [],
+  "changed": {
+   "CategoryClasses|GuiBlockCategoryDefinition/": [
+    {
+     "kind": "CategoryClasses",
+     "file": "Data/GW_Tiered_BlockCategories.sbc",
+     "hash": "d624a776",
+     "name": "GW Tiers"
+    },
+    {
+     "kind": "CategoryClasses",
+     "file": "Data/SO_BlockCategories.sbc",
+     "hash": "bb429fa6",
+     "name": "Admin - S Ore Gen"
+    }
+   ]
+  },
+  "missing": {
+   "CubeBlocks|SolarPanel/GW_Solar_T2_Large": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "bec9bca1",
+    "name": "Solar Panel Tier 2",
+    "PCU": "55",
+    "BlockPairName": "GW_Solar_T2",
+    "MaxPowerOutput": "0.32",
+    "comp": [
+     "SteelPlate:8",
+     "Construction:20",
+     "Girder:24",
+     "Computer:8",
+     "SolarCell:64",
+     "Construction:8",
+     "Superconductor:8",
+     "BulletproofGlass:8"
+    ]
+   },
+   "CubeBlocks|SolarPanel/GW_Solar_T2_Small": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "830e9bfe",
+    "name": "Solar Panel Tier 2",
+    "PCU": "55",
+    "BlockPairName": "GW_Solar_T2",
+    "MaxPowerOutput": "0.08",
+    "comp": [
+     "SteelPlate:4",
+     "Construction:2",
+     "Girder:8",
+     "Computer:2",
+     "SolarCell:16",
+     "Construction:2",
+     "Superconductor:2",
+     "BulletproofGlass:2"
+    ]
+   },
+   "CubeBlocks|SolarPanel/GW_Solar_T3_Large": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "8b6dc6ce",
+    "name": "Solar Panel Tier 3",
+    "PCU": "55",
+    "BlockPairName": "GW_Solar_T3",
+    "MaxPowerOutput": "0.64",
+    "comp": [
+     "SteelPlate:16",
+     "Construction:40",
+     "Girder:48",
+     "Computer:16",
+     "SolarCell:128",
+     "Construction:16",
+     "Superconductor:24",
+     "BulletproofGlass:16"
+    ]
+   },
+   "CubeBlocks|SolarPanel/GW_Solar_T3_Small": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "9766777a",
+    "name": "Solar Panel Tier 3",
+    "PCU": "55",
+    "BlockPairName": "GW_Solar_T3",
+    "MaxPowerOutput": "0.16",
+    "comp": [
+     "SteelPlate:8",
+     "Construction:4",
+     "Girder:16",
+     "Computer:4",
+     "SolarCell:32",
+     "Construction:4",
+     "Superconductor:6",
+     "BulletproofGlass:4"
+    ]
+   },
+   "CubeBlocks|WindTurbine/GW_Wind_T2_Large": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "79e67233",
+    "name": "Wind Turbine Tier 2",
+    "PCU": "55",
+    "BlockPairName": "GW_Wind_T2",
+    "MaxPowerOutput": "0.8",
+    "comp": [
+     "InteriorPlate:20",
+     "Motor:16",
+     "Construction:40",
+     "Girder:48",
+     "Computer:4",
+     "Superconductor:10",
+     "InteriorPlate:60"
+    ]
+   },
+   "CubeBlocks|WindTurbine/GW_Wind_T3_Large": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "e7a8968f",
+    "name": "Wind Turbine Tier 3",
+    "PCU": "55",
+    "BlockPairName": "GW_Wind_T3",
+    "MaxPowerOutput": "1.6",
+    "comp": [
+     "InteriorPlate:40",
+     "Motor:32",
+     "Construction:80",
+     "Girder:96",
+     "Computer:8",
+     "Superconductor:30",
+     "InteriorPlate:120"
+    ]
+   },
+   "CubeBlocks|Drill/GW_Drill_T2_Large": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "99968e46",
+    "name": "Drill Tier 2",
+    "PCU": "190",
+    "BlockPairName": "GW_Drill_T2",
+    "SensorRadius": "2.4",
+    "CutOutRadius": "2.4",
+    "comp": [
+     "SteelPlate:360",
+     "Construction:80",
+     "LargeTube:24",
+     "Motor:10",
+     "Computer:10",
+     "Superconductor:4",
+     "SteelPlate:240"
+    ]
+   },
+   "CubeBlocks|Drill/GW_Drill_T2_Small": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "e2fdc8fd",
+    "name": "Drill Tier 2",
+    "PCU": "190",
+    "BlockPairName": "GW_Drill_T2",
+    "SensorRadius": "1.6",
+    "CutOutRadius": "1.6",
+    "comp": [
+     "SteelPlate:40",
+     "Construction:60",
+     "LargeTube:8",
+     "Motor:2",
+     "Computer:2",
+     "Superconductor:1",
+     "SteelPlate:24"
+    ]
+   },
+   "CubeBlocks|Drill/GW_Drill_T3_Large": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "d4803c3a",
+    "name": "Drill Tier 3",
+    "PCU": "190",
+    "BlockPairName": "GW_Drill_T3",
+    "SensorRadius": "2.85",
+    "CutOutRadius": "2.85",
+    "comp": [
+     "SteelPlate:720",
+     "Construction:160",
+     "LargeTube:48",
+     "Motor:20",
+     "Computer:20",
+     "Superconductor:12",
+     "SteelPlate:480"
+    ]
+   },
+   "CubeBlocks|Drill/GW_Drill_T3_Small": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "4b313441",
+    "name": "Drill Tier 3",
+    "PCU": "190",
+    "BlockPairName": "GW_Drill_T3",
+    "SensorRadius": "1.95",
+    "CutOutRadius": "1.95",
+    "comp": [
+     "SteelPlate:80",
+     "Construction:120",
+     "LargeTube:16",
+     "Motor:4",
+     "Computer:4",
+     "Superconductor:3",
+     "SteelPlate:48"
+    ]
+   },
+   "CubeBlocks|ShipGrinder/GW_Grinder_T2_Large": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "a839590d",
+    "name": "Grinder Tier 2",
+    "PCU": "100",
+    "BlockPairName": "GW_Grinder_T2",
+    "SensorRadius": "2",
+    "comp": [
+     "SteelPlate:30",
+     "Construction:50",
+     "LargeTube:2",
+     "Motor:8",
+     "Computer:4",
+     "Construction:10",
+     "Superconductor:4",
+     "SteelPlate:10"
+    ]
+   },
+   "CubeBlocks|ShipGrinder/GW_Grinder_T2_Small": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "d316284c",
+    "name": "Grinder Tier 2",
+    "PCU": "100",
+    "BlockPairName": "GW_Grinder_T2",
+    "SensorRadius": "1.8",
+    "comp": [
+     "SteelPlate:20",
+     "Construction:30",
+     "SmallTube:8",
+     "Motor:8",
+     "Computer:4",
+     "Construction:4",
+     "Superconductor:1",
+     "SteelPlate:4"
+    ]
+   },
+   "CubeBlocks|ShipGrinder/GW_Grinder_T3_Large": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "5de65633",
+    "name": "Grinder Tier 3",
+    "PCU": "100",
+    "BlockPairName": "GW_Grinder_T3",
+    "SensorRadius": "2.8",
+    "comp": [
+     "SteelPlate:60",
+     "Construction:100",
+     "LargeTube:4",
+     "Motor:16",
+     "Computer:8",
+     "Construction:20",
+     "Superconductor:12",
+     "SteelPlate:20"
+    ]
+   },
+   "CubeBlocks|ShipGrinder/GW_Grinder_T3_Small": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "2ab08d07",
+    "name": "Grinder Tier 3",
+    "PCU": "100",
+    "BlockPairName": "GW_Grinder_T3",
+    "SensorRadius": "2.4",
+    "comp": [
+     "SteelPlate:40",
+     "Construction:60",
+     "SmallTube:16",
+     "Motor:16",
+     "Computer:8",
+     "Construction:8",
+     "Superconductor:3",
+     "SteelPlate:8"
+    ]
+   },
+   "CubeBlocks|ShipWelder/GW_Welder_T2_Large": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "7d1bbd99",
+    "name": "Welder Tier 2",
+    "PCU": "150",
+    "BlockPairName": "GW_Welder_T2",
+    "SensorRadius": "3",
+    "comp": [
+     "SteelPlate:30",
+     "Construction:50",
+     "LargeTube:2",
+     "Motor:4",
+     "Computer:4",
+     "Construction:10",
+     "Superconductor:4",
+     "SteelPlate:10"
+    ]
+   },
+   "CubeBlocks|ShipWelder/GW_Welder_T2_Small": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "dc38db90",
+    "name": "Welder Tier 2",
+    "PCU": "150",
+    "BlockPairName": "GW_Welder_T2",
+    "SensorRadius": "1.8",
+    "comp": [
+     "SteelPlate:20",
+     "Construction:30",
+     "SmallTube:12",
+     "Motor:4",
+     "Computer:4",
+     "Construction:4",
+     "Superconductor:1",
+     "SteelPlate:4"
+    ]
+   },
+   "CubeBlocks|ShipWelder/GW_Welder_T3_Large": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "c0a3b7dc",
+    "name": "Welder Tier 3",
+    "PCU": "150",
+    "BlockPairName": "GW_Welder_T3",
+    "SensorRadius": "4",
+    "comp": [
+     "SteelPlate:60",
+     "Construction:100",
+     "LargeTube:4",
+     "Motor:8",
+     "Computer:8",
+     "Construction:20",
+     "Superconductor:12",
+     "SteelPlate:20"
+    ]
+   },
+   "CubeBlocks|ShipWelder/GW_Welder_T3_Small": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "d0f2a1b2",
+    "name": "Welder Tier 3",
+    "PCU": "150",
+    "BlockPairName": "GW_Welder_T3",
+    "SensorRadius": "2.4",
+    "comp": [
+     "SteelPlate:40",
+     "Construction:60",
+     "SmallTube:24",
+     "Motor:8",
+     "Computer:8",
+     "Construction:8",
+     "Superconductor:3",
+     "SteelPlate:8"
+    ]
+   },
+   "CubeBlocks|OreDetector/GW_OreDetector_T2_Large": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "c0c74616",
+    "name": "Ore Detector Tier 2",
+    "PCU": "40",
+    "BlockPairName": "GW_OreDetector_T2",
+    "MaximumRange": "300",
+    "comp": [
+     "SteelPlate:60",
+     "Construction:80",
+     "Motor:10",
+     "Computer:50",
+     "Detector:40",
+     "Superconductor:6",
+     "SteelPlate:40"
+    ]
+   },
+   "CubeBlocks|OreDetector/GW_OreDetector_T2_Small": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "a8b4c887",
+    "name": "Ore Detector Tier 2",
+    "PCU": "40",
+    "BlockPairName": "GW_OreDetector_T2",
+    "MaximumRange": "100",
+    "comp": [
+     "SteelPlate:2",
+     "Construction:4",
+     "Motor:2",
+     "Computer:2",
+     "Detector:2",
+     "Superconductor:1",
+     "SteelPlate:4"
+    ]
+   },
+   "CubeBlocks|OreDetector/GW_OreDetector_T3_Large": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "cbe9d05a",
+    "name": "Ore Detector Tier 3",
+    "PCU": "40",
+    "BlockPairName": "GW_OreDetector_T3",
+    "MaximumRange": "500",
+    "comp": [
+     "SteelPlate:120",
+     "Construction:160",
+     "Motor:20",
+     "Computer:100",
+     "Detector:80",
+     "Superconductor:18",
+     "SteelPlate:80"
+    ]
+   },
+   "CubeBlocks|OreDetector/GW_OreDetector_T3_Small": {
+    "kind": "CubeBlocks",
+    "file": "Data/GW_Tiered_CubeBlocks.sbc",
+    "hash": "b0752e4f",
+    "name": "Ore Detector Tier 3",
+    "PCU": "40",
+    "BlockPairName": "GW_OreDetector_T3",
+    "MaximumRange": "200",
+    "comp": [
+     "SteelPlate:4",
+     "Construction:8",
+     "Motor:4",
+     "Computer:4",
+     "Detector:4",
+     "Superconductor:3",
+     "SteelPlate:8"
+    ]
+   },
+   "BlockVariantGroups|BlockVariantGroup/GW_Tier_Solar": {
+    "kind": "BlockVariantGroups",
+    "file": "Data/GW_Tiered_BlockVariantGroups.sbc",
+    "hash": "92479b75",
+    "name": "Solar Panel (GW Tiers)"
+   },
+   "BlockVariantGroups|BlockVariantGroup/GW_Tier_Wind": {
+    "kind": "BlockVariantGroups",
+    "file": "Data/GW_Tiered_BlockVariantGroups.sbc",
+    "hash": "7e5d0788",
+    "name": "Wind Turbine (GW Tiers)"
+   },
+   "BlockVariantGroups|BlockVariantGroup/GW_Tier_Drill": {
+    "kind": "BlockVariantGroups",
+    "file": "Data/GW_Tiered_BlockVariantGroups.sbc",
+    "hash": "f4bb318a",
+    "name": "Drill (GW Tiers)"
+   },
+   "BlockVariantGroups|BlockVariantGroup/GW_Tier_Grinder": {
+    "kind": "BlockVariantGroups",
+    "file": "Data/GW_Tiered_BlockVariantGroups.sbc",
+    "hash": "94aea2e5",
+    "name": "Grinder (GW Tiers)"
+   },
+   "BlockVariantGroups|BlockVariantGroup/GW_Tier_Welder": {
+    "kind": "BlockVariantGroups",
+    "file": "Data/GW_Tiered_BlockVariantGroups.sbc",
+    "hash": "f8775911",
+    "name": "Welder (GW Tiers)"
+   },
+   "BlockVariantGroups|BlockVariantGroup/GW_Tier_OreDetector": {
+    "kind": "BlockVariantGroups",
+    "file": "Data/GW_Tiered_BlockVariantGroups.sbc",
+    "hash": "2e42dbc9",
+    "name": "Ore Detector (GW Tiers)"
+   }
+  }
+ },
+ "6555560": {
+  "name": "Golden's Boosted Tools",
+  "file": "golds_boosted_core_mod-n0eq.zip",
+  "bad": [],
+  "count": 16,
+  "same": [
+   "Blueprints|BlueprintDefinition/King_T3_Core"
+  ],
+  "changed": {
+   "CategoryClasses|GuiBlockCategoryDefinition/": [
+    {
+     "kind": "CategoryClasses",
+     "file": "Data/BlockCategories.sbc",
+     "hash": "0989e35f",
+     "name": "DisplayName_Category_ShipTools"
+    },
+    {
+     "kind": "CategoryClasses",
+     "file": "Data/SO_BlockCategories.sbc",
+     "hash": "bb429fa6",
+     "name": "Admin - S Ore Gen"
+    }
+   ],
+   "Components|Component/KingT3Core": [
+    {
+     "kind": "Components",
+     "file": "Data/Components.sbc",
+     "hash": "fe4965f9",
+     "name": "Golds Boosted Core"
+    },
+    {
+     "kind": "Components",
+     "file": "Data/Golds_Components.sbc",
+     "hash": "a9fd35c1",
+     "name": "Golds Boosted Core"
+    }
+   ],
+   "CubeBlocks|Drill/LG_King_T1_Drill": [
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "d4b9cdd1",
+     "name": "Golds Drill",
+     "PCU": "3",
+     "BlockPairName": "KingT1Drill",
+     "SensorRadius": "3",
+     "CutOutRadius": "3",
+     "comp": [
+      "SteelPlate:180",
+      "Construction:40",
+      "LargeTube:12",
+      "MetalGrid:15",
+      "Motor:5",
+      "Computer:5",
+      "SteelPlate:120"
+     ]
+    },
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "5b17741e",
+     "name": "Golds Advanced Drill",
+     "PCU": "3",
+     "BlockPairName": "KingT1Drill",
+     "SensorRadius": "5.16",
+     "CutOutRadius": "5.16",
+     "comp": [
+      "SteelPlate:360",
+      "Construction:80",
+      "LargeTube:24",
+      "Motor:10",
+      "MetalGrid:15",
+      "Superconductor:4",
+      "KingT3Core:1",
+      "Computer:10",
+      "SteelPlate:240"
+     ]
+    }
+   ],
+   "CubeBlocks|Drill/SG_King_T1_Drill": [
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "9d0dfc2b",
+     "name": "Golds Drill",
+     "PCU": "2",
+     "BlockPairName": "KingT1Drill",
+     "SensorRadius": "2.0",
+     "CutOutRadius": "2.0",
+     "comp": [
+      "SteelPlate:20",
+      "Construction:30",
+      "LargeTube:4",
+      "MetalGrid:5",
+      "Motor:1",
+      "Computer:1",
+      "SteelPlate:12"
+     ]
+    },
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "3c7bf142",
+     "name": "Golds Advanced Drill",
+     "PCU": "2",
+     "BlockPairName": "KingT1Drill",
+     "SensorRadius": "3.3",
+     "CutOutRadius": "3.3",
+     "comp": [
+      "SteelPlate:40",
+      "Construction:60",
+      "LargeTube:8",
+      "Motor:2",
+      "MetalGrid:5",
+      "Superconductor:1",
+      "KingT3Core:1",
+      "Computer:2",
+      "SteelPlate:24"
+     ]
+    }
+   ],
+   "CubeBlocks|Drill/LG_King_T3_Drill": [
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "55513d82",
+     "name": "Golds Boosted Drill",
+     "PCU": "10",
+     "BlockPairName": "KingT3Drill",
+     "SensorRadius": "14",
+     "CutOutRadius": "14",
+     "comp": [
+      "SteelPlate:180",
+      "Construction:40",
+      "LargeTube:12",
+      "MetalGrid:15",
+      "Superconductor:10",
+      "KingT3Core:3",
+      "Motor:5",
+      "Computer:5",
+      "SteelPlate:120"
+     ]
+    },
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "1cc8e73a",
+     "name": "Golds Boosted Drill",
+     "PCU": "10",
+     "BlockPairName": "KingT3Drill",
+     "SensorRadius": "14",
+     "CutOutRadius": "14",
+     "comp": [
+      "SteelPlate:720",
+      "Construction:160",
+      "LargeTube:48",
+      "Motor:20",
+      "MetalGrid:30",
+      "Superconductor:12",
+      "KingT3Core:3",
+      "Computer:20",
+      "SteelPlate:480"
+     ]
+    }
+   ],
+   "CubeBlocks|Drill/SG_King_T3_Drill": [
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "77d12ea9",
+     "name": "Golds Boosted Drill",
+     "PCU": "6",
+     "BlockPairName": "KingT3Drill",
+     "SensorRadius": "8.4",
+     "CutOutRadius": "8.4",
+     "comp": [
+      "SteelPlate:20",
+      "Construction:30",
+      "LargeTube:4",
+      "MetalGrid:5",
+      "KingT3Core:1",
+      "Motor:1",
+      "Computer:1",
+      "SteelPlate:12"
+     ]
+    },
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "0ecf857b",
+     "name": "Golds Boosted Drill",
+     "PCU": "6",
+     "BlockPairName": "KingT3Drill",
+     "SensorRadius": "8.4",
+     "CutOutRadius": "8.4",
+     "comp": [
+      "SteelPlate:80",
+      "Construction:120",
+      "LargeTube:16",
+      "Motor:4",
+      "MetalGrid:10",
+      "Superconductor:3",
+      "KingT3Core:2",
+      "Computer:4",
+      "SteelPlate:48"
+     ]
+    }
+   ],
+   "CubeBlocks|ShipGrinder/LG_King_T3_Grinder": [
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "eff5351a",
+     "name": "Golds Boosted Grinder",
+     "PCU": "12",
+     "BlockPairName": "KingsT3ShipGrinder",
+     "SensorRadius": "16.8",
+     "comp": [
+      "SteelPlate:15",
+      "Construction:25",
+      "LargeTube:1",
+      "MetalGrid:15",
+      "KingT3Core:3",
+      "Motor:4",
+      "Computer:2",
+      "Construction:5",
+      "SteelPlate:5"
+     ]
+    },
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "62a1c344",
+     "name": "Golds Boosted Grinder",
+     "PCU": "12",
+     "BlockPairName": "KingsT3ShipGrinder",
+     "SensorRadius": "16.8",
+     "comp": [
+      "SteelPlate:60",
+      "Construction:100",
+      "LargeTube:4",
+      "Motor:16",
+      "MetalGrid:30",
+      "Superconductor:12",
+      "KingT3Core:3",
+      "Computer:8",
+      "Construction:20",
+      "SteelPlate:20"
+     ]
+    }
+   ],
+   "CubeBlocks|ShipGrinder/SG_King_T3_Grinder": [
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "bc0da5d3",
+     "name": "Golds Boosted Grinder",
+     "PCU": "6",
+     "BlockPairName": "KingsT3ShipGrinder",
+     "SensorRadius": "8.96",
+     "comp": [
+      "SteelPlate:10",
+      "Construction:15",
+      "SmallTube:4",
+      "MetalGrid:5",
+      "KingT3Core:1",
+      "Motor:4",
+      "Computer:2",
+      "Construction:2",
+      "SteelPlate:2"
+     ]
+    },
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "8a6a1804",
+     "name": "Golds Boosted Grinder",
+     "PCU": "6",
+     "BlockPairName": "KingsT3ShipGrinder",
+     "SensorRadius": "8.96",
+     "comp": [
+      "SteelPlate:40",
+      "Construction:60",
+      "SmallTube:16",
+      "Motor:16",
+      "MetalGrid:10",
+      "Superconductor:3",
+      "KingT3Core:2",
+      "Computer:8",
+      "Construction:8",
+      "SteelPlate:8"
+     ]
+    }
+   ],
+   "CubeBlocks|ShipWelder/LG_King_T3_Welder": [
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "9ffd45eb",
+     "name": "Golds Boosted Welder",
+     "PCU": "15",
+     "BlockPairName": "KingsT3ShipWelder",
+     "SensorRadius": "14",
+     "comp": [
+      "SteelPlate:15",
+      "Construction:25",
+      "LargeTube:1",
+      "MetalGrid:15",
+      "KingT3Core:3",
+      "Motor:2",
+      "Computer:2",
+      "Construction:5",
+      "SteelPlate:5"
+     ]
+    },
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "0fe73361",
+     "name": "Golds Boosted Welder",
+     "PCU": "15",
+     "BlockPairName": "KingsT3ShipWelder",
+     "SensorRadius": "14",
+     "comp": [
+      "SteelPlate:60",
+      "Construction:100",
+      "LargeTube:4",
+      "Motor:8",
+      "MetalGrid:30",
+      "Superconductor:12",
+      "KingT3Core:3",
+      "Computer:8",
+      "Construction:20",
+      "SteelPlate:20"
+     ]
+    }
+   ],
+   "CubeBlocks|ShipWelder/SG_King_T3_Welder": [
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "7f2aa874",
+     "name": "Golds Boosted Welder",
+     "PCU": "5",
+     "BlockPairName": "KingsT3ShipWelder",
+     "SensorRadius": "7",
+     "comp": [
+      "SteelPlate:10",
+      "Construction:15",
+      "SmallTube:6",
+      "MetalGrid:5",
+      "KingT3Core:1",
+      "Motor:2",
+      "Computer:2",
+      "Construction:2",
+      "SteelPlate:2"
+     ]
+    },
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "145c832e",
+     "name": "Golds Boosted Welder",
+     "PCU": "5",
+     "BlockPairName": "KingsT3ShipWelder",
+     "SensorRadius": "7",
+     "comp": [
+      "SteelPlate:40",
+      "Construction:60",
+      "SmallTube:24",
+      "Motor:8",
+      "MetalGrid:10",
+      "Superconductor:3",
+      "KingT3Core:2",
+      "Computer:8",
+      "Construction:8",
+      "SteelPlate:8"
+     ]
+    }
+   ],
+   "CubeBlocks|OreDetector/LG_King_T3_OreDetector": [
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "e4f96c9e",
+     "name": "Golds Boosted Ore Detector",
+     "PCU": "30",
+     "BlockPairName": "KingT3OreDetector",
+     "MaximumRange": "2800",
+     "comp": [
+      "SteelPlate:30",
+      "Construction:40",
+      "MetalGrid:15",
+      "Thrust:5",
+      "Motor:5",
+      "Computer:25",
+      "Detector:20",
+      "SteelPlate:20"
+     ]
+    },
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "9818f730",
+     "name": "Golds Boosted Ore Detector",
+     "PCU": "30",
+     "BlockPairName": "KingT3OreDetector",
+     "MaximumRange": "2800",
+     "comp": [
+      "SteelPlate:120",
+      "Construction:160",
+      "Motor:20",
+      "MetalGrid:30",
+      "Superconductor:18",
+      "KingT3Core:3",
+      "Computer:100",
+      "Detector:80",
+      "SteelPlate:80"
+     ]
+    }
+   ],
+   "CubeBlocks|OreDetector/SG_King_T3_OreDetector": [
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "afc1c96f",
+     "name": "Golds Boosted Ore Detector",
+     "PCU": "15",
+     "BlockPairName": "KingT3OreDetector",
+     "MaximumRange": "1050",
+     "comp": [
+      "SteelPlate:1",
+      "Construction:2",
+      "MetalGrid:5",
+      "Thrust:2",
+      "Motor:1",
+      "Computer:1",
+      "Detector:1",
+      "SteelPlate:2"
+     ]
+    },
+    {
+     "kind": "CubeBlocks",
+     "file": "Data/CubeBlocks_Tools.sbc",
+     "hash": "6b359392",
+     "name": "Golds Boosted Ore Detector",
+     "PCU": "15",
+     "BlockPairName": "KingT3OreDetector",
+     "MaximumRange": "1050",
+     "comp": [
+      "SteelPlate:4",
+      "Construction:8",
+      "Motor:4",
+      "MetalGrid:10",
+      "Superconductor:3",
+      "KingT3Core:2",
+      "Computer:4",
+      "Detector:4",
+      "SteelPlate:8"
+     ]
+    }
+   ]
+  },
+  "missing": {
+   "BlockVariantGroups|BlockVariantGroup/KingsShipToolGroup": {
+    "kind": "BlockVariantGroups",
+    "file": "Data/BlockVariantGroups.sbc",
+    "hash": "1eed310d",
+    "name": "Golds Boosted Ship Tools Group"
+   },
+   "BlockVariantGroups|BlockVariantGroup/KingsOreDetectorGroup": {
+    "kind": "BlockVariantGroups",
+    "file": "Data/BlockVariantGroups.sbc",
+    "hash": "126b7f89",
+    "name": "Golds Boosted Ore Detector Group"
+   },
+   "Sounds|AudioDefinition/ArcToolLrgGrindMetal": {
+    "kind": "Sounds",
+    "file": "Data/Audio.sbc",
+    "hash": "bfd3a9e7",
+    "name": null
+   }
+  }
+ }
+}
