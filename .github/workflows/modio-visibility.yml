@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: if grep -q compare visibility/request.json; then python3 visibility/compare.py; else node visibility/run.mjs; fi
+      - run: if grep -q collection visibility/request.json; then node visibility/collection.mjs; elif grep -q compare visibility/request.json; then python3 visibility/compare.py; else node visibility/run.mjs; fi
       - name: Save the result
         if: always()
         run: |
