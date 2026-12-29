@@ -1,11 +1,11 @@
 {
- "mode": "check",
+ "mode": "release",
  "note": "planet 2.0: haze under water and the calmer sea, final shallows",
  "serverMods": [6565455, 6572679, 6581987, 6586776, 6577441, 6582918, 6595113, 6582801, 6555560, 6609814, 1568642, 6483494, 6610189, 6610193],
  "planet": {
   "id": 6577441,
   "expects": 8682810,
-  "content": "",
+  "content": "0284d3a2a5cfc90e15e8237989b540e9222fe613e9ffccf110ae0f7bf02af323",
   "name": "GW-Wasteland-Planet-2.0.zip",
   "version": "2.0",
   "changelog": "2.0 (built on 1.9, everything else is unchanged)\n- Haze under water: the deeper you go, the closer and darker it gets, until the bottom is gone. It needs GwWater 1.7 on the server. Without it the water stays clear.\n- New sea picture: wind ripples instead of the bright net of lines. Sand shows only in the shallows, and the hard edge far out is gone.\nDiscord: https://discord.gg/eTD9NEyC9s\nWebsite: https://greg071707.github.io/goldens-wasteland-hub/"
