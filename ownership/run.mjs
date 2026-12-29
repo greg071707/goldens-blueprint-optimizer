@@ -12,14 +12,14 @@ if (req.mode === "list") {
   const out = [];
   fs.mkdirSync("ownership/before", { recursive: true });
   for (const { id, line } of req.mods) {
-    const m = pub.find((x) => x.id === id);
-    if (!m) { out.push({ id, result: "not one of our public mods" }); continue; }
+    const m = mine.find((x) => x.id === id); // named ids may be hidden; hidden stays hidden
+    if (!m) { out.push({ id, result: "not one of our mods" }); continue; }
     const old = m.description || "";
     if (old.includes("property of Golden's Wasteland") || old.includes("property of Golden&#039;s Wasteland") || old.includes("property of Golden&#39;s Wasteland")) { out.push({ id, result: "already there" }); continue; }
     fs.writeFileSync(`ownership/before/${id}.html`, old);
     const r = await fetch(`${BASE}/games/264/mods/${id}`, { method: "PUT", headers: { ...H, "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ description: old + line }) });
     const after = r.ok ? (await get(`/games/264/mods/${id}`)) : null;
-    out.push({ id, name: m.name, result: r.ok ? "ok" : `failed ${r.status} ${(await r.text()).slice(0, 200)}`, before: old.length, after: after?.description?.length, sameFile: after ? after.modfile?.id === m.modfile?.id : null, tail: after?.description?.slice(-420) });
+    out.push({ id, name: m.name, result: r.ok ? "ok" : `failed ${r.status} ${(await r.text()).slice(0, 200)}`, before: old.length, after: after?.description?.length, visible: [m.visible, after?.visible], sameFile: after ? after.modfile?.id === m.modfile?.id : null, tail: after?.description?.slice(-420) });
   }
   fs.writeFileSync("ownership/result.json", JSON.stringify(out, null, 1));
   if (out.some((o) => /failed/.test(o.result))) process.exit(1);
