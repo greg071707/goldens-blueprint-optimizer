@@ -188,8 +188,9 @@ async function machines(what) {
 async function status() {
   const game = await call("GET", "/games/264");
   say(`the game's machines: ${(game.platforms || []).map((p) => `${p.platform}${p.moderated ? " (files need a yes)" : ""}${p.locked ? " (locked)" : ""}`).join(", ") || "none listed"}`);
-  for (const what of [req.planet, req.ballast]) await machines(what);
-  for (const what of [req.planet, req.ballast]) {
+  const both = [req.planet, req.ballast].filter(Boolean);
+  for (const what of both) await machines(what);
+  for (const what of both) {
     const m = await call("GET", `/games/264/mods/${what.id}`), f = m.modfile, scan = ["not scanned yet", "done", "running", "too large", "file not found", "error"][f.virus_status] ?? f.virus_status;
     const r = await get(f.download.binary_url, { Authorization: auth.Authorization }), zip = r.ok ? Buffer.from(await r.arrayBuffer()) : null;
     // the server and the players come without our sign-in
@@ -209,12 +210,13 @@ try {
     process.exit(0);
   }
   if (req.compare) await compare(req.compare);
-  const p = await planet(me), b = await ballast(me);
-  say(`ready: ${req.planet.name} ${p.length} bytes, ${req.ballast.name} ${b.length} bytes`);
-  if (req.serverMods) await sizes(req.serverMods, { [req.planet.id]: p, [req.ballast.id]: b });
+  // a request without "ballast" leaves the Ballast Tank mod alone
+  const p = await planet(me), b = req.ballast ? await ballast(me) : null;
+  say(`ready: ${req.planet.name} ${p.length} bytes${b ? `, ${req.ballast.name} ${b.length} bytes` : ""}`);
+  if (req.serverMods) await sizes(req.serverMods, { [req.planet.id]: p, ...(b && { [req.ballast.id]: b }) });
   if (req.mode === "release") {
     need(result.planet.content === req.planet.content, "the new planet is not the one that was checked");
-    await upload(req.ballast, "ballast", b);
+    if (b) await upload(req.ballast, "ballast", b);
     await upload(req.planet, "planet", p);
   } else say("check only: nothing was changed on mod.io");
 } catch (e) {

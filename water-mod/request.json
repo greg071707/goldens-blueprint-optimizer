@@ -1,26 +1,13 @@
 {
- "mode": "status",
- "note": "fifth look: the scan of the planet, and which file an Xbox gets",
+ "mode": "check",
+ "note": "planet 2.0: haze under water and the calmer sea",
  "serverMods": [6565455, 6572679, 6581987, 6586776, 6577441, 6582918, 6595113, 6582801, 6555560, 6609814, 1568642, 6483494, 6610189, 6610193],
  "planet": {
   "id": 6577441,
   "expects": 8682810,
-  "content": "42c99749658e2c6128d915c60f8165a6094f5175d1031f7dca73c034cc093503",
-  "name": "GW-Wasteland-Planet-1.9.zip",
-  "version": "1.9",
-  "changelog": "1.9 (built on 1.8, keeps the redwoods, the Sea Storm weather and the new ore pockets)\n- New sea, smooth and round: no hard line on the water, no swirls, no white blotches far away.\n- New look: steel grey water, like heavy weather at sea.\n- The water now stands at the level the map was drawn for. The dark mud on the beaches is gone, and at some beaches the waterline is further inland.\nDiscord: https://discord.gg/eTD9NEyC9s\nWebsite: https://greg071707.github.io/goldens-wasteland-hub/"
- },
- "ballast": {
-  "id": 6609814,
-  "expects": 8682808,
-  "sha256": "f715121bd1ab907c76d59b96e9092c0a465ede4056cac0b53c4df524f6381bda",
-  "name": "GW-Ballast-Tank-1.3.zip",
-  "version": "1.3",
-  "changelog": "1.3\n- 17 ship propeller designs in five sizes, 1x1x1 to 7x7x7, for large and small grid: ship screws, Kort nozzle, pump-jet, contra-rotating screws, Z-drive, azipod, bow thruster, Voith-Schneider, paddle wheel and more. The design is only looks: same size, same push.\n- Real waves for servers with GwWater 1.6. Without that plugin they never appear.\n- Ballast Tanks and the plain Propeller are unchanged.\nDiscord: https://discord.gg/eTD9NEyC9s\nWebsite: https://greg071707.github.io/goldens-wasteland-hub/",
-  "summary": "Ballast Tanks and electric ship propellers (17 designs, 5 sizes) for submarines and boats on Golden's Wasteland. Only the tanks make ships float and only propellers work under water. Needs the server's GwWater water. Xbox + PC, no scripts.",
-  "description": "ballast.html",
-  "images": [
-   "ship-propellers.jpg"
-  ]
+  "content": "",
+  "name": "GW-Wasteland-Planet-2.0.zip",
+  "version": "2.0",
+  "changelog": "2.0 (built on 1.9, everything else is unchanged)\n- Haze under water: the deeper you go, the closer and darker it gets, until the bottom is gone. It needs GwWater 1.7 on the server. Without it the water stays clear.\n- New sea picture: wind ripples instead of the bright net of lines. Sand shows only in the shallows, and the hard edge far out is gone.\nDiscord: https://discord.gg/eTD9NEyC9s\nWebsite: https://greg071707.github.io/goldens-wasteland-hub/"
  }
 }
