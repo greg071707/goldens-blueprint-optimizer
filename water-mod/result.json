@@ -1,14 +1,14 @@
 {
  "mode": "check",
- "at": "2026-12-29T02:26:21.179Z",
+ "at": "2026-12-29T03:42:45.952Z",
  "log": [
   "signed in as GoldensWasteland",
   "GW Wasteland Planet (Season 4 test): live is 1.9, gw-wasteland-planet-19-hiro.zip, 196996023 bytes, added 2026-12-28T13:36:22.000Z",
   "GW-Wasteland-Planet-2.0.zip: 88 files kept as they were, 13 new or changed, 0 old ones out (), 264 MB",
   "planet: gone nothing; new Models/GW/GW_SeaWaves.mwm, Models/GW/GW_SeaCoast.mwm, Textures/GW/Water/GW_SeaWaves_cm.dds, Textures/GW/Water/GW_SeaWaves_alphamask.dds, Textures/GW/Water/GW_SeaCoast_cm.dds, Textures/GW/Water/GW_SeaCoast_alphamask.dds, COPYRIGHT.txt, Data/GW_WaterHaze.sbc; changed Models/GW/GW_SeaSphere.mwm, Textures/GW/Water/GW_Sea_cm.dds, Data/GW_PlanetGeneratorDefinitions.sbc, metadata.mod",
-  "planet: 101 files, content fff04af277a3be6a7e01c4fe88cb8acbaf78d80abb8869eba4cf47c2b1732e4e",
-  "ready: GW-Wasteland-Planet-2.0.zip 263593168 bytes",
-  "all 14 mods of the server: download 717 MB before, 784 MB now; unpacked 2288 MB before, 2408 MB now; limit 3221 MB",
+  "planet: 101 files, content 0284d3a2a5cfc90e15e8237989b540e9222fe613e9ffccf110ae0f7bf02af323",
+  "ready: GW-Wasteland-Planet-2.0.zip 263999800 bytes",
+  "all 14 mods of the server: download 717 MB before, 784 MB now; unpacked 2288 MB before, 2409 MB now; limit 3221 MB",
   "check only: nothing was changed on mod.io"
  ],
  "planet": {
@@ -38,7 +38,7 @@
    "8618000 null gw-wasteland-planet-15-xbox-mo-6rhy.zip 2026-12-16T01:33:59.000Z"
   ],
   "definitionLines": "448 before, 494 now, 4 of the old ones gone",
-  "content": "fff04af277a3be6a7e01c4fe88cb8acbaf78d80abb8869eba4cf47c2b1732e4e"
+  "content": "0284d3a2a5cfc90e15e8237989b540e9222fe613e9ffccf110ae0f7bf02af323"
  },
  "sizes": [
   {
@@ -89,8 +89,8 @@
    "id": 6577441,
    "name": "GW Wasteland Planet (Season 4 test)",
    "version": "new",
-   "download": 263593168,
-   "unpacked": 499992270,
+   "download": 263999800,
+   "unpacked": 501381174,
    "before": [
     196996023,
     380929509
