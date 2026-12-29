@@ -1,0 +1,35 @@
+name: Hide our old mods on mod.io
+
+# "check" in visibility/request.json only reads. "hide" sets the listed ids to hidden (visible = 0).
+# Nothing is deleted, and no file, version or text is changed. "show" puts them back.
+on:
+  push:
+    branches: [modio-visibility]
+    paths: ['visibility/request.json']
+
+permissions:
+  contents: write
+
+concurrency: modio-visibility
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MODIO_WRITE_TOKEN: ${{ secrets.MODIO_WRITE_TOKEN }}
+      MODIO_API_BASE: https://g-264.modapi.io/v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node visibility/run.mjs
+      - name: Save the result
+        if: always()
+        run: |
+          git config user.name "optimizer-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add visibility || exit 0
+          git commit -m "mod.io visibility result [skip ci]" || exit 0
+          git push -q
