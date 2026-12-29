@@ -1,22 +1,36 @@
 {
- "mode": "status",
- "at": "2026-12-28T13:50:45.698Z",
+ "mode": "data",
+ "at": "2026-12-29T02:18:35.018Z",
  "log": [
   "signed in as GoldensWasteland",
-  "the game's machines: none listed",
-  "GW Wasteland Planet (Season 4 test): live file per machine: none listed",
-  "  file 8682810 1.9: no machine named",
-  "  file 8676032 1.8: no machine named",
-  "  file 8661839 1.7: no machine named",
-  "  asked as: Windows 1.9 (8682810), XboxOne 1.9 (8682810), XboxSeriesX 1.9 (8682810), PS5 1.9 (8682810)",
-  "GW Ballast Tanks &amp; Propellers (Submarines): live file per machine: none listed",
-  "  file 8682808 1.3: no machine named",
-  "  file 8653873 1.2: no machine named",
-  "  file 8642678 1.1: no machine named",
-  "  asked as: Windows 1.3 (8682808), XboxOne 1.3 (8682808), XboxSeriesX 1.3 (8682808), PS5 1.3 (8682808)",
-  "without a sign-in: 200, 196996023 bytes, whole; scans of the newest files: 1.9 done, 1.8 done, 1.7 done, 1.6 done",
-  "GW Wasteland Planet (Season 4 test): live is 1.9, file 8682810, scan done, download 200, 196996023 bytes, whole, metadata 1.9",
-  "without a sign-in: 200, 69630092 bytes, whole; scans of the newest files: 1.3 done, 1.2 done, 1.1 done",
-  "GW Ballast Tanks &amp; Propellers (Submarines): live is 1.3, file 8682808, scan done, download 200, 69630092 bytes, whole, metadata 1.3"
- ]
+  "GW Wasteland Planet (Season 4 test): live is 1.9, gw-wasteland-planet-19-hiro.zip, 196996023 bytes, added 2026-12-28T13:36:22.000Z",
+  "32 of 93 files of the live planet saved, without its pictures"
+ ],
+ "planet": {
+  "name": "GW Wasteland Planet (Season 4 test)",
+  "page": "https://mod.io/g/spaceengineers/m/gw-wasteland-planet-season-4-test",
+  "summary": "WW1 wasteland ocean planet for Golden's Wasteland Season 4. Test build 0.1. No scripts: works on Xbox and PC.",
+  "description": "<h2>GW Wasteland Planet: Season 4 (version 1.5)</h2>\n<p>The planet for the Golden's Wasteland Season 4 server. Golden's Wasteland, original work. No scripts (data only), so it loads on Xbox and PC.</p>\n<p><strong>⚠ Some features need the server's plugins.</strong> The sea you see is a visible surface layer only. Ships floating and water drag come from the GwWater plugin on the Golden's Wasteland server. In single player or on other servers grids sink straight through the sea to the seabed. Base-building cave systems (GwCaves) and the mining-hole refill with the Sunday ore reset (GwVoxelRefill) are also server plugins and don't happen in other worlds. Everything else (terrain, landmarks, ores, trees, weather, sky) works anywhere.</p>\n<p><strong>Sulfur, Aluminum and Titanium:</strong> these three ores come from the separate GW Modded Blocks &amp; Ores mod. Add that mod to your world too if you want them.</p>\n<h2>The world</h2>\n<ul>\n<li>A WW1 wasteland: front-line belts of shell-cratered mud and trench clay, dead-grass lowlands, burnt ground, radioactive blast craters, green oases with frozen ice ponds.</li>\n<li>Five continents and six islands, at least 8 km of sea between them. Sea floor about 1,000 m down.</li>\n<li>Tall hills, mesas, spires and sea cliffs; beaches, boulder shores and white chalk cliffs on the coasts.</li>\n<li>A shield volcano island over 3,500 m high, a spiral plateau with one ledge road, a 76 km canyon and a deep slot ravine.</li>\n<li>Landmarks to find: Sentinel Stones, Widow's Veil Falls (frozen), Rosewater Lagoon, Painted Ridges, Hundred Steps, Broken Gate, Silent Watch, Old Kings' Tombs, glowing grottoes, and one landmark on every small island.</li>\n<li>Dense dead forests and Thornwalls, long walls of dead forest and boulders you can only cross at a few passes.</li>\n<li>Ores: iron, nickel and silicon everywhere; cobalt and magnesium in hills and around the volcano; silver and gold in the mountains; uranium and platinum in the blast zones; ice under oasis ponds, the seabed and the poles; plus Sulfur, Aluminum and Titanium.</li>\n<li>Two huge open-pit mines on the equator: one only uranium, one only platinum.</li>\n<li>Breathable air up to about 12 km. Atmospheric thrusters work at full power up to about 4 km.</li>\n<li>Moonlit sky, and every weather lets wind turbines make power.</li>\n</ul>\n<h2>How to try it</h2>\n<p>Subscribe, make a Creative world with this mod added, open the spawn menu, choose Planets, pick the GW Wasteland planet and place it.</p>\n<hr>\n<h2>Golden's Wasteland</h2>\n<p>Join the community, report bugs and get help on our <strong>Discord</strong>: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a></p>\n<p>Server website (Season 4 news, to-do list, votes): <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>\n<p><strong>Ownership</strong><br>This mod is the property of Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). © 2026, all rights reserved. Play with it and use it on your own server as it is. Please don't re-upload it, use its parts in another mod, or sell it or a changed version without our written permission. Game assets by Keen Software House and other makers' work stay theirs.</p>",
+  "tags": [
+   "Mod",
+   "Planet",
+   "NoScripts"
+  ],
+  "images": [],
+  "file": {
+   "id": 8682810,
+   "version": "1.9",
+   "name": "gw-wasteland-planet-19-hiro.zip",
+   "bytes": 196996023,
+   "md5": "7d8b95387e97a413ecd0977ca3ea3dfb",
+   "added": "2026-12-28T13:36:22.000Z"
+  },
+  "earlier": [
+   "8682810 1.9 gw-wasteland-planet-19-hiro.zip 2026-12-28T13:36:22.000Z",
+   "8676032 1.8 gw-wasteland-planet-18-xbox-mo-5jwt.zip 2026-12-27T08:31:19.000Z",
+   "8661839 1.7 gw-wasteland-planet-17-xbox-mo-46bv.zip 2026-12-24T17:35:35.000Z",
+   "8659099 1.6 gw-wasteland-planet-16-xbox-mo-msef.zip 2026-12-24T02:37:53.000Z",
+   "8618000 null gw-wasteland-planet-15-xbox-mo-6rhy.zip 2026-12-16T01:33:59.000Z"
+  ]
+ }
 }
