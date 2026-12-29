@@ -1,63 +1,22 @@
 {
- "mode": "check",
- "at": "2026-12-29T19:06:54.254Z",
- "matching": [
+ "mode": "hide",
+ "at": "2026-12-29T19:07:33.974Z",
+ "results": [
   {
-   "id": 6633491,
-   "name": "GW Weapons, Blocks and more",
-   "by": "GoldensWasteland",
-   "visible": 1,
-   "status": 1,
-   "file": 8687395
-  },
-  {
-   "id": 6610193,
-   "name": "GW Tiered Power &amp; Tools",
-   "by": "GoldensWasteland",
-   "visible": 1,
-   "status": 1,
-   "file": 8643517
+   "id": 6582790,
+   "name": "GW Modded Blocks &amp; Ores",
+   "before": 1,
+   "after": 0,
+   "sameFile": true,
+   "result": "ok"
   },
   {
    "id": 6582801,
    "name": "GW Modded Guns &amp; Handhelds",
-   "by": "GoldensWasteland",
-   "visible": 1,
-   "status": 1,
-   "file": 8664053
-  },
-  {
-   "id": 6582790,
-   "name": "GW Modded Blocks &amp; Ores",
-   "by": "GoldensWasteland",
-   "visible": 1,
-   "status": 1,
-   "file": 8664065
-  },
-  {
-   "id": 6572679,
-   "name": "Golden's Building Blocks Mod",
-   "by": "GoldensWasteland",
-   "visible": 1,
-   "status": 1,
-   "file": 8568770
-  },
-  {
-   "id": 6572103,
-   "name": "gregs tools",
-   "by": "GoldensWasteland",
-   "visible": 0,
-   "status": 1,
-   "file": 8614125
+   "before": 1,
+   "after": 0,
+   "sameFile": true,
+   "result": "ok"
   }
- ],
- "usedBy": [
-  {
-   "mod": 6575048,
-   "name": "Golden's Wasteland Tank template (GW Tank Tracks)",
-   "needs": 6574187,
-   "needsName": "GW Tank Tracks"
-  }
- ],
- "packDependencies": []
+ ]
 }
