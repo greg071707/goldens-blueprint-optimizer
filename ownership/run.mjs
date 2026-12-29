@@ -24,3 +24,14 @@ if (req.mode === "list") {
   fs.writeFileSync("ownership/result.json", JSON.stringify(out, null, 1));
   if (out.some((o) => /failed/.test(o.result))) process.exit(1);
 }
+if (req.mode === "remove") {
+  // takes only our own ownership paragraph off again
+  const out = [];
+  for (const id of req.ids) {
+    const m = mine.find((x) => x.id === id), d = m.description, next = d.replace(/\n?<p><strong>Ownership<\/strong>[\s\S]*?<\/p>/, "");
+    const r = await fetch(`${BASE}/games/264/mods/${id}`, { method: "PUT", headers: { ...H, "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ description: next }) });
+    const after = await get(`/games/264/mods/${id}`);
+    out.push({ id, status: r.status, before: d.length, description: after.description, visible: after.visible, sameFile: after.modfile?.id === m.modfile?.id });
+  }
+  fs.writeFileSync("ownership/result.json", JSON.stringify(out, null, 1));
+}
