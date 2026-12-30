@@ -1,13 +1,24 @@
 {
  "mode": "check",
- "note": "planet 2.0: haze under water and the calmer sea, final shallows",
- "serverMods": [6565455, 6572679, 6581987, 6586776, 6577441, 6582918, 6595113, 6582801, 6555560, 6609814, 1568642, 6483494, 6610189, 6610193],
- "planet": {
-  "id": 6577441,
-  "expects": 8687559,
-  "content": "",
-  "name": "GW-Wasteland-Planet-2.0.zip",
-  "version": "2.0",
-  "changelog": "2.0 (built on 1.9, everything else is unchanged)\n- Haze under water: the deeper you go, the closer and darker it gets, until the bottom is gone. It needs GwWater 1.7 on the server. Without it the water stays clear.\n- New sea picture: wind ripples instead of the bright net of lines. Sand shows only in the shallows, and the hard edge far out is gone.\nDiscord: https://discord.gg/eTD9NEyC9s\nWebsite: https://greg071707.github.io/goldens-wasteland-hub/"
+ "note": "Ballast Tank 1.4: country looks, timer blocks",
+ "files": "ballast-models-dist",
+ "serverMods": [
+  6633491,
+  6577441,
+  6609814,
+  6582918,
+  6595113
+ ],
+ "ballast": {
+  "id": 6609814,
+  "expects": 8682808,
+  "sha256": "ffb60c193bb206bb122b0cc6b0f5d906dbb7f6c2a5867211071746c7d0c79a95",
+  "name": "GW-Ballast-Tank-1.4.zip",
+  "version": "1.4",
+  "changelog": "1.4\n- New models for all Ballast Tanks, and 24 new tanks that look like those of German, American, British, Soviet, Japanese and Dutch submarines. They lift exactly as much as the plain ones.\n- Timer blocks can set the tanks: put [Ballast 150], [Blow], [Float], [Hold] or [Dive] in the timer's name.\n- Propeller models take less memory and look the same.\n- Needs GwWater 1.8 on the server.\nDiscord: https://discord.gg/eTD9NEyC9s\nWebsite: https://greg071707.github.io/goldens-wasteland-hub/",
+  "description": "ballast.html",
+  "images": [
+   "ballast-1.4.png"
+  ]
  }
 }

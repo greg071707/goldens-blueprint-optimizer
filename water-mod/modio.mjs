@@ -229,14 +229,15 @@ try {
     process.exit(0);
   }
   if (req.compare) await compare(req.compare);
-  // a request without "ballast" leaves the Ballast Tank mod alone
-  const p = await planet(me), b = req.ballast ? await ballast(me) : null;
-  say(`ready: ${req.planet.name} ${p.length} bytes${b ? `, ${req.ballast.name} ${b.length} bytes` : ""}`);
-  if (req.serverMods) await sizes(req.serverMods, { [req.planet.id]: p, ...(b && { [req.ballast.id]: b }) });
+  // a request without "ballast" leaves the Ballast Tank mod alone, one without "planet" the planet
+  const p = req.planet ? await planet(me) : null, b = req.ballast ? await ballast(me) : null;
+  need(p || b, "request.json names no mod");
+  say("ready: " + [p && `${req.planet.name} ${p.length} bytes`, b && `${req.ballast.name} ${b.length} bytes`].filter(Boolean).join(", "));
+  if (req.serverMods) await sizes(req.serverMods, { ...(p && { [req.planet.id]: p }), ...(b && { [req.ballast.id]: b }) });
   if (req.mode === "release") {
-    need(result.planet.content === req.planet.content, "the new planet is not the one that was checked");
+    need(!p || result.planet.content === req.planet.content, "the new planet is not the one that was checked");
     if (b) await upload(req.ballast, "ballast", b);
-    await upload(req.planet, "planet", p);
+    if (p) await upload(req.planet, "planet", p);
   } else say("check only: nothing was changed on mod.io");
 } catch (e) {
   say("FAILED: " + e.message);

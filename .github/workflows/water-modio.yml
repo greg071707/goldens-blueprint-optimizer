@@ -30,7 +30,7 @@ jobs:
       - name: Get the tools and the new files
         run: |
           git clone -q --depth 1 -b gwwater-1.6 https://github.com/greg071707/goldens-wasteland-component-trade "$RUNNER_TEMP/tools"
-          git clone -q --depth 1 -b gwwater-1.6-dist https://github.com/greg071707/goldens-wasteland-component-trade "$RUNNER_TEMP/files"
+          git clone -q --depth 1 -b "$(jq -r '.files // "gwwater-1.6-dist"' water-mod/request.json)" https://github.com/greg071707/goldens-wasteland-component-trade "$RUNNER_TEMP/files"
       - name: Build, check and (only for a release) upload
         run: node water-mod/modio.mjs
       - name: Save the live planet without its pictures
