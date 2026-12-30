@@ -1,108 +1,75 @@
 {
- "mode": "release",
- "at": "2026-12-29T07:28:26.479Z",
+ "mode": "check",
+ "at": "2026-12-30T01:07:51.106Z",
  "log": [
   "signed in as GoldensWasteland",
-  "GW Wasteland Planet (Season 4 test): live is 1.9, gw-wasteland-planet-19-hiro.zip, 196996023 bytes, added 2026-12-28T13:36:22.000Z",
-  "GW-Wasteland-Planet-2.0.zip: 88 files kept as they were, 13 new or changed, 0 old ones out (), 264 MB",
-  "planet: gone nothing; new Models/GW/GW_SeaWaves.mwm, Models/GW/GW_SeaCoast.mwm, Textures/GW/Water/GW_SeaWaves_cm.dds, Textures/GW/Water/GW_SeaWaves_alphamask.dds, Textures/GW/Water/GW_SeaCoast_cm.dds, Textures/GW/Water/GW_SeaCoast_alphamask.dds, COPYRIGHT.txt, Data/GW_WaterHaze.sbc; changed Models/GW/GW_SeaSphere.mwm, Textures/GW/Water/GW_Sea_cm.dds, Data/GW_PlanetGeneratorDefinitions.sbc, metadata.mod",
-  "planet: 101 files, content 0284d3a2a5cfc90e15e8237989b540e9222fe613e9ffccf110ae0f7bf02af323",
-  "ready: GW-Wasteland-Planet-2.0.zip 263999800 bytes",
-  "all 14 mods of the server: download 717 MB before, 784 MB now; unpacked 2288 MB before, 2409 MB now; limit 3221 MB",
-  "planet: uploaded gw-wasteland-planet-20-2vnk.zip 2.0, file 8687559, 263999800 bytes",
-  "planet: live is now 2.0, file 8687559"
+  "GW Ballast Tanks &amp; Propellers (Submarines): live is 1.3, gw-ballast-tank-13-0e0q.zip, 69630092 bytes, added 2026-12-28T13:36:04.000Z",
+  "Ballast Tank mod: 1150 files before, 1320 now; all 192 definitions that are live today are still in it, 24 are new",
+  "ready: GW-Ballast-Tank-1.4.zip 70266423 bytes",
+  "all 5 mods of the server: download 1611 MB before, 1612 MB now; unpacked 4138 MB before, 4073 MB now; limit 3221 MB",
+  "check only: nothing was changed on mod.io"
  ],
- "planet": {
-  "name": "GW Wasteland Planet (Season 4 test)",
-  "page": "https://mod.io/g/spaceengineers/m/gw-wasteland-planet-season-4-test",
-  "summary": "WW1 wasteland ocean planet for Golden's Wasteland Season 4. Test build 0.1. No scripts: works on Xbox and PC.",
-  "description": "<h2>GW Wasteland Planet: Season 4 (version 1.5)</h2>\n<p>The planet for the Golden's Wasteland Season 4 server. Golden's Wasteland, original work. No scripts (data only), so it loads on Xbox and PC.</p>\n<p><strong>⚠ Some features need the server's plugins.</strong> The sea you see is a visible surface layer only. Ships floating and water drag come from the GwWater plugin on the Golden's Wasteland server. In single player or on other servers grids sink straight through the sea to the seabed. Base-building cave systems (GwCaves) and the mining-hole refill with the Sunday ore reset (GwVoxelRefill) are also server plugins and don't happen in other worlds. Everything else (terrain, landmarks, ores, trees, weather, sky) works anywhere.</p>\n<p><strong>Sulfur, Aluminum and Titanium:</strong> these three ores come from the separate GW Modded Blocks &amp; Ores mod. Add that mod to your world too if you want them.</p>\n<h2>The world</h2>\n<ul>\n<li>A WW1 wasteland: front-line belts of shell-cratered mud and trench clay, dead-grass lowlands, burnt ground, radioactive blast craters, green oases with frozen ice ponds.</li>\n<li>Five continents and six islands, at least 8 km of sea between them. Sea floor about 1,000 m down.</li>\n<li>Tall hills, mesas, spires and sea cliffs; beaches, boulder shores and white chalk cliffs on the coasts.</li>\n<li>A shield volcano island over 3,500 m high, a spiral plateau with one ledge road, a 76 km canyon and a deep slot ravine.</li>\n<li>Landmarks to find: Sentinel Stones, Widow's Veil Falls (frozen), Rosewater Lagoon, Painted Ridges, Hundred Steps, Broken Gate, Silent Watch, Old Kings' Tombs, glowing grottoes, and one landmark on every small island.</li>\n<li>Dense dead forests and Thornwalls, long walls of dead forest and boulders you can only cross at a few passes.</li>\n<li>Ores: iron, nickel and silicon everywhere; cobalt and magnesium in hills and around the volcano; silver and gold in the mountains; uranium and platinum in the blast zones; ice under oasis ponds, the seabed and the poles; plus Sulfur, Aluminum and Titanium.</li>\n<li>Two huge open-pit mines on the equator: one only uranium, one only platinum.</li>\n<li>Breathable air up to about 12 km. Atmospheric thrusters work at full power up to about 4 km.</li>\n<li>Moonlit sky, and every weather lets wind turbines make power.</li>\n</ul>\n<h2>How to try it</h2>\n<p>Subscribe, make a Creative world with this mod added, open the spawn menu, choose Planets, pick the GW Wasteland planet and place it.</p>\n<hr>\n<h2>Golden's Wasteland</h2>\n<p>Join the community, report bugs and get help on our <strong>Discord</strong>: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a></p>\n<p>Server website (Season 4 news, to-do list, votes): <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>\n<p><strong>Ownership</strong><br>This mod is the property of Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). © 2026, all rights reserved. Play with it and use it on your own server as it is. Please don't re-upload it, use its parts in another mod, or sell it or a changed version without our written permission. Game assets by Keen Software House and other makers' work stay theirs.</p>",
+ "ballast": {
+  "name": "GW Ballast Tanks &amp; Propellers (Submarines)",
+  "page": "https://mod.io/g/spaceengineers/m/gw-ballast-tanks-propellers-submarines",
+  "summary": "Ballast Tanks and electric ship propellers *** designs, 5 sizes) for submarines and boats on Golden's Wasteland. Only the tanks make ships float and only propellers work under water. Needs the server's GwWater water. Xbox + PC, no scripts.",
+  "description": "<p><strong>Build submarines and boats on Golden's Wasteland.</strong></p>\n<p>This mod adds the blocks you need to sail and dive in the Season 4 ocean (build menu, category \"GW Submarine\"):</p>\n<ul>\n<li><strong>Ballast Tank</strong> (1x1x1, large and small grid): lifts 40 t (large) or 1 t (small) of ship.</li>\n<li><strong>Ballast Tank 3x3x3</strong> (large and small grid): lifts <strong>2,560 t</strong> (large) or <strong>64 t</strong> (small). It takes 27 times the space of a 1x1x1 tank but lifts <strong>64 times</strong> as much, so one big tank beats a pile of small ones.</li>\n<li><strong>Propeller</strong> (large and small grid): an electric propeller that runs on power. <strong>Under water every other thruster stops</strong>, so boats and subs need propellers to move. Near the sea it only runs in the water; away from the sea it is a weak atmospheric thruster, and in space it does nothing.</li>\n</ul>\n<h3>17 ship propellers (new in 1.3)</h3>\n<p>Ship screws with 3, 4 or 5 blades, a controllable pitch screw, a seven-bladed submarine screw, skewed, tip-raked and surface-piercing screws, a Kort nozzle, a pump-jet, contra-rotating screws, a Z-drive, an azipod, a tunnel bow thruster, a rim-drive, a Voith-Schneider propeller and a paddle wheel. All original models with turning blades, in five sizes for large and small grid.</p>\n<p><strong>The design is only looks: same size, same push.</strong> One propeller moves this much at 30 m/s in the Golden's Wasteland sea:</p>\n<ul>\n<li>1x1x1: 25 t (large grid), 1.5 t (small grid)</li>\n<li>2x2x2: 120 t, 7 t</li>\n<li>3x3x3: 800 t, 17 t</li>\n<li>5x5x5: 6,000 t, 50 t</li>\n<li>7x7x7: 20,000 t, 120 t</li>\n</ul>\n<p>They need power. Like the plain Propeller, near the sea they only run in the water.</p>\n<h3>Real waves (new in 1.3)</h3>\n<p>The mod also holds the moving waves that the server's water plugin (GwWater 1.6) puts around players, so boats rock on the very waves you see. You can't build them, and without the plugin they never appear.</p>\n<p><strong>Only Ballast Tanks make a ship float.</strong> A ship without working tanks sinks, and a ship heavier than its tanks can lift sinks too (the Submarine panel says \"TOO HEAVY, add tanks\"). A wrecked tank floods, so shooting a sub's tanks sinks it.</p>\n<h3>The tank slider</h3>\n<p>Open a tank's terminal and move its slider:</p>\n<ul>\n<li><strong>0</strong>: blow the tanks: rise fast and ride high</li>\n<li><strong>100</strong> (default): a normal boat, floats half under water</li>\n<li><strong>140 to 160</strong>: <strong>hold depth</strong>: the sub stays where it is (the tanks trim themselves)</li>\n<li><strong>200</strong>: dive (full)</li>\n<li><strong>Turn the tank off</strong>: it keeps its air and floats like a normal boat</li>\n</ul>\n<p>The change is smooth, like water being pumped in or out. While you sit in the sub, a small \"Submarine\" panel shows your depth, the sea floor below, rising or sinking, tank lift against ship weight, and your propellers (type <code>!water hud off</code> to hide it).</p>\n<p>Tip: put the slider on your toolbar (+ and - actions) to dive and climb while you pilot.</p>\n<blockquote>\n<p><strong>Needs the GwWater water, version 1.3 or newer.</strong> The tanks, the propellers and the \"thrusters stop under water\" rule only work where GwWater runs: on the Golden's Wasteland server (GwWater server plugin). Anywhere else the tank is just a Space Ball with a new name and the propeller is a weak atmospheric thruster.</p>\n</blockquote>\n<p>Data only, no scripts: works on Xbox, PlayStation and PC.</p>\n<p><strong>Experimental:</strong> new for Season 4 and still being tested on the server. Numbers may change. Please report bugs in the Golden's Wasteland Discord.</p>\n<hr>\n<p><strong>Golden's Wasteland</strong><br>Discord: <a href=\"https://discord.gg/eTD9NEyC9s\">https://discord.gg/eTD9NEyC9s</a><br>Website: <a href=\"https://greg071707.github.io/goldens-wasteland-hub/\">https://greg071707.github.io/goldens-wasteland-hub/</a></p>\n<p><strong>Ownership</strong><br>This mod is the property of Golden's Wasteland (Greg, Napoleon and Golden/Agginreggin). © 2026, all rights reserved. Play with it and use it on your own server as it is. Please don't re-upload it, use its parts in another mod, or sell it or a changed version without our written permission.</p>",
   "tags": [
    "Mod",
-   "Planet",
+   "Experimental",
+   "Block",
    "NoScripts"
   ],
-  "images": [],
+  "images": [
+   "ship-propellers.jpg"
+  ],
   "file": {
-   "id": 8682810,
-   "version": "1.9",
-   "name": "gw-wasteland-planet-19-hiro.zip",
-   "bytes": 196996023,
-   "md5": "7d8b95387e97a413ecd0977ca3ea3dfb",
-   "added": "2026-12-28T13:36:22.000Z"
+   "id": 8682808,
+   "version": "1.3",
+   "name": "gw-ballast-tank-13-0e0q.zip",
+   "bytes": 69630092,
+   "md5": "1bf518ba90d85c53cf1a6aecc6abfd25",
+   "added": "2026-12-28T13:36:04.000Z"
   },
   "earlier": [
-   "8682810 1.9 gw-wasteland-planet-19-hiro.zip 2026-12-28T13:36:22.000Z",
-   "8676032 1.8 gw-wasteland-planet-18-xbox-mo-5jwt.zip 2026-12-27T08:31:19.000Z",
-   "8661839 1.7 gw-wasteland-planet-17-xbox-mo-46bv.zip 2026-12-24T17:35:35.000Z",
-   "8659099 1.6 gw-wasteland-planet-16-xbox-mo-msef.zip 2026-12-24T02:37:53.000Z",
-   "8618000 null gw-wasteland-planet-15-xbox-mo-6rhy.zip 2026-12-16T01:33:59.000Z"
+   "8682808 1.3 gw-ballast-tank-13-0e0q.zip 2026-12-28T13:36:04.000Z",
+   "8653873 1.2 gw-ballast-tank-12-modio-uploa-6hcx.zip 2026-12-23T04:34:39.000Z",
+   "8642678 1.1 gw-ballast-tank-11-modio-uploa-2xtb.zip 2026-12-21T03:56:19.000Z"
   ],
-  "definitionLines": "448 before, 494 now, 4 of the old ones gone",
-  "content": "0284d3a2a5cfc90e15e8237989b540e9222fe613e9ffccf110ae0f7bf02af323",
-  "now": {
-   "id": 8687559,
-   "version": "2.0",
-   "name": "gw-wasteland-planet-20-2vnk.zip",
-   "bytes": 263999800,
-   "virusStatus": 0,
-   "virusPositive": 0
-  }
+  "content": "ffb60c193bb206bb122b0cc6b0f5d906dbb7f6c2a5867211071746c7d0c79a95"
  },
  "sizes": [
   {
-   "id": 6565455,
-   "name": "Golden's Basic sytnethic ingots",
-   "version": "2",
-   "download": 111675,
-   "unpacked": 166505,
+   "id": 6633491,
+   "name": "GW Weapons, Blocks and more",
+   "version": "1",
+   "download": 1125025287,
+   "unpacked": 2506032938,
    "before": [
-    111675,
-    166505
-   ]
-  },
-  {
-   "id": 6572679,
-   "name": "Golden's Building Blocks Mod",
-   "version": null,
-   "download": 7002733,
-   "unpacked": 27409825,
-   "before": [
-    7002733,
-    27409825
-   ]
-  },
-  {
-   "id": 6581987,
-   "name": "Golden's Generators",
-   "version": "2",
-   "download": 34128879,
-   "unpacked": 122190040,
-   "before": [
-    34128879,
-    122190040
-   ]
-  },
-  {
-   "id": 6586776,
-   "name": "Golden's 100m sensor range",
-   "version": "2",
-   "download": 1599,
-   "unpacked": 7398,
-   "before": [
-    1599,
-    7398
+    1125025287,
+    2506032938
    ]
   },
   {
    "id": 6577441,
    "name": "GW Wasteland Planet (Season 4 test)",
-   "version": "new",
+   "version": "2.0",
    "download": 263999800,
    "unpacked": 501381174,
    "before": [
-    196996023,
-    380929509
+    263999800,
+    501381174
+   ]
+  },
+  {
+   "id": 6609814,
+   "name": "GW Ballast Tanks &amp; Propellers (Submarines)",
+   "version": "new",
+   "download": 70266423,
+   "unpacked": 168900900,
+   "before": [
+    69630092,
+    233875990
    ]
   },
   {
@@ -125,83 +92,6 @@
    "before": [
     655735,
     4249559
-   ]
-  },
-  {
-   "id": 6582801,
-   "name": "GW Modded Guns &amp; Handhelds",
-   "version": "25",
-   "download": 248225246,
-   "unpacked": 597553213,
-   "before": [
-    248225246,
-    597553213
-   ]
-  },
-  {
-   "id": 6555560,
-   "name": "Golden's Boosted Tools",
-   "version": "9",
-   "download": 1546466,
-   "unpacked": 3298397,
-   "before": [
-    1546466,
-    3298397
-   ]
-  },
-  {
-   "id": 6609814,
-   "name": "GW Ballast Tanks &amp; Propellers (Submarines)",
-   "version": "1.3",
-   "download": 69630092,
-   "unpacked": 233875990,
-   "before": [
-    69630092,
-    233875990
-   ]
-  },
-  {
-   "id": 1568642,
-   "name": "Armored Hangar Doors",
-   "version": "v1.401",
-   "download": 1965331,
-   "unpacked": 5884141,
-   "before": [
-    1965331,
-    5884141
-   ]
-  },
-  {
-   "id": 6483494,
-   "name": "Golden's Armor mod",
-   "version": "1",
-   "download": 4666894,
-   "unpacked": 14207319,
-   "before": [
-    4666894,
-    14207319
-   ]
-  },
-  {
-   "id": 6610189,
-   "name": "GW Speed 1.5x",
-   "version": "1.0",
-   "download": 81812,
-   "unpacked": 115954,
-   "before": [
-    81812,
-    115954
-   ]
-  },
-  {
-   "id": 6610193,
-   "name": "GW Tiered Power &amp; Tools",
-   "version": "1.0",
-   "download": 323688,
-   "unpacked": 5988287,
-   "before": [
-    323688,
-    5988287
    ]
   }
  ]
