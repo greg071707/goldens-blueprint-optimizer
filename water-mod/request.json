@@ -1,5 +1,5 @@
 {
- "mode": "release",
+ "mode": "status",
  "note": "Ballast Tank 1.4: country looks, timer blocks",
  "files": "ballast-models-dist",
  "serverMods": [
@@ -11,7 +11,7 @@
  ],
  "ballast": {
   "id": 6609814,
-  "expects": 8682808,
+  "expects": 8693895,
   "sha256": "ffb60c193bb206bb122b0cc6b0f5d906dbb7f6c2a5867211071746c7d0c79a95",
   "name": "GW-Ballast-Tank-1.4.zip",
   "version": "1.4",
