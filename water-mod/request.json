@@ -1,5 +1,5 @@
 {
- "mode": "check",
+ "mode": "release",
  "note": "Ballast Tank 1.4: country looks, timer blocks",
  "files": "ballast-models-dist",
  "serverMods": [
